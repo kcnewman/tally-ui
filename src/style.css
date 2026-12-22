@@ -79,14 +79,74 @@ body {
   animation-delay: var(--d, 0ms);
 }
 
-/* Afua's messages floating behind the page: faint, some blurred for depth, each drifting at its own pace.
-   transform is used by the entrance, translate by the drift, rotate for the tilt, so they don't clash. */
+/* The chat cards around the phone. The outer .float drifts gently (translate); the inner .msg plays
+   the live chat on a shared 16s loop, offset by --at: it pops in, stays 8s, leaves; once all six are
+   gone there is a short pause and the story starts again. Afua's cards show "typing" for 0.9s first. */
 .float {
   position: absolute;
-  animation:
-    rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-    drift var(--t, 9s) ease-in-out infinite alternate;
-  animation-delay: var(--d, 0ms), 0ms;
+  animation: drift var(--t, 9s) ease-in-out infinite alternate;
+}
+.msg {
+  animation: chat 16s var(--at, 0s) infinite both;
+}
+@keyframes chat {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  3% {
+    opacity: 1;
+    transform: none;
+  }
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+  54%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+.typing {
+  opacity: 0;
+  animation: typing 16s calc(var(--at, 0s) - 0.9s) infinite;
+}
+@keyframes typing {
+  0% {
+    opacity: 0;
+  }
+  0.8%,
+  5% {
+    opacity: 1;
+  }
+  5.6%,
+  100% {
+    opacity: 0;
+  }
+}
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-mute);
+  animation: blink 1s infinite;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes blink {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
 }
 
 /* The logo slash draws itself once, like a pen making the tally mark. */
@@ -124,8 +184,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .float,
+  .msg,
   .logo-ll path {
     animation: none;
+  }
+  .typing {
+    display: none;
   }
   #privacy,
   #privacy::backdrop {

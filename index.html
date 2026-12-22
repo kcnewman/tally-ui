@@ -49,34 +49,50 @@
           <div class="relative flex h-full justify-center overflow-hidden rounded-[36px] border border-line bg-soft py-4 sm:py-6">
             <div class="relative aspect-[9/19.5] h-full">
               <!-- The chat spilling out from behind the phone, in story order: Afua on the left, you on the right
-                   (as in Telegram). Positioned from the phone, so it holds at every size. Desktop and tablet
+                   (as in Telegram). They arrive one by one like a live chat (Afua types first), then leave oldest
+                   first and the story replays. Positioned from the phone, so it holds at every size. Desktop and tablet
                    only: on phones there is no room beside it, and the video shows these messages anyway. -->
               <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-left text-[13px] leading-snug select-none max-md:hidden">
-                <div class="float right-[calc(100%-16px)] top-[2%] w-[228px] opacity-85" style="--d: 900ms; --t: 9s">
-                  <div class="rounded-2xl bg-white py-2.5 pl-3.5 pr-7 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">
-                    <p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p>
-                    <p class="text-mute italic">Paid · 1:12 PM</p>
-                  </div>
-                  <div class="mt-1 rounded-xl bg-white/70 py-1.5 pr-4 text-center text-[12px] font-medium text-ink/60">🏷 What for?</div>
-                </div>
-                <div class="float left-[calc(100%-16px)] top-[17%] w-max opacity-85" style="--d: 1050ms; --t: 10s; --drift: 12px">
-                  <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] py-2.5 pl-7 pr-3.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.25)]">food, lunch with Kofi <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
-                </div>
-                <div class="float left-[calc(100%-16px)] top-[32%] w-[210px] lg:translate-x-10 scale-95 opacity-50 blur-[1px]" style="--d: 1200ms; --t: 11s; --drift: 10px">
-                  <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] py-2.5 pl-7 pr-3.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.25)]">How much did I spend on food this month? <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
-                </div>
-                <div class="float right-[calc(100%-16px)] top-[37%] w-[200px] opacity-85" style="--d: 1350ms; --t: 8s">
-                  <div class="rounded-2xl bg-white py-2.5 pl-3.5 pr-7 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">
-                    <p>Food this month 💬</p>
-                    <p class="mt-0.5 text-[15px] font-semibold">GH₵412.50</p>
+                <div class="float right-[calc(100%-16px)] top-[2%] w-[228px] opacity-85" style="--at: 1.6s; --t: 9s">
+                  <div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div>
+                  <div class="msg">
+                    <div class="rounded-2xl bg-white py-2.5 pl-3.5 pr-7 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">
+                      <p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p>
+                      <p class="text-mute italic">Paid · 1:12 PM</p>
+                    </div>
+                    <div class="mt-1 rounded-xl bg-white/70 py-1.5 pr-4 text-center text-[12px] font-medium text-ink/60">🏷 What for?</div>
                   </div>
                 </div>
-                <div class="float left-[calc(100%-16px)] top-[54%] w-max opacity-85" style="--d: 1500ms; --t: 10s; --drift: 12px">
-                  <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] py-2.5 pl-7 pr-3.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.25)]">Set my food budget to 500 <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
+                <div class="float left-[calc(100%-16px)] top-[17%] w-max opacity-85" style="--at: 2.8s; --t: 10s; --drift: 12px">
+                  <div class="msg">
+                    <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] py-2.5 pl-7 pr-3.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.25)]">food, lunch with Kofi <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
+                  </div>
                 </div>
-                <div class="float right-[calc(100%-16px)] top-[60%] w-[228px] lg:-translate-x-10 scale-95 opacity-50 blur-[1px]" style="--d: 1650ms; --t: 12s">
-                  <div class="rounded-2xl bg-white py-2.5 pl-3.5 pr-7 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">Budget set: 🍲 Food, <b>GH₵500.00</b> 💰</div>
-                  <div class="mt-1 rounded-xl bg-white/70 py-1.5 pr-4 text-center text-[12px] font-medium text-ink/60">↩️ Undo</div>
+                <div class="float left-[calc(100%-16px)] top-[32%] w-[210px] lg:translate-x-10 scale-95 opacity-50 blur-[1px]" style="--at: 4s; --t: 11s; --drift: 10px">
+                  <div class="msg">
+                    <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] py-2.5 pl-7 pr-3.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.25)]">How much did I spend on food this month? <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
+                  </div>
+                </div>
+                <div class="float right-[calc(100%-16px)] top-[37%] w-[200px] opacity-85" style="--at: 5.2s; --t: 8s">
+                  <div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div>
+                  <div class="msg">
+                    <div class="rounded-2xl bg-white py-2.5 pl-3.5 pr-7 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">
+                      <p>Food this month 💬</p>
+                      <p class="mt-0.5 text-[15px] font-semibold">GH₵412.50</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="float left-[calc(100%-16px)] top-[54%] w-max opacity-85" style="--at: 6.4s; --t: 10s; --drift: 12px">
+                  <div class="msg">
+                    <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] py-2.5 pl-7 pr-3.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.25)]">Set my food budget to 500 <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
+                  </div>
+                </div>
+                <div class="float right-[calc(100%-16px)] top-[62%] w-[228px] opacity-85" style="--at: 7.6s; --t: 12s">
+                  <div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div>
+                  <div class="msg">
+                    <div class="rounded-2xl bg-white py-2.5 pl-3.5 pr-7 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">Budget set: 🍲 Food, <b>GH₵500.00</b> 💰</div>
+                    <div class="mt-1 rounded-xl bg-white/70 py-1.5 pr-4 text-center text-[12px] font-medium text-ink/60">↩️ Undo</div>
+                  </div>
                 </div>
               </div>
 
