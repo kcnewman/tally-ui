@@ -2,6 +2,10 @@
 /* Self-hosted, one variable file: weight and optical size (big text gets the chunkier cut). */
 @import "@fontsource-variable/bricolage-grotesque/opsz.css";
 
+/* Screen height decides which chat set fits around the phone: the full cards need a tall phone. */
+@custom-variant tall (@media (min-height: 760px));
+@custom-variant short (@media (max-height: 759px));
+
 @theme {
   --color-ink: #0c0c0d;
   --color-mute: #6e6e73;
@@ -431,6 +435,20 @@ body {
 }
 
 
+
+/* Browsers without popover (Safari before 17): the notice stays hidden until main.js opens it. */
+@supports not selector(:popover-open) {
+  #privacy {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.4);
+  }
+  #privacy.open {
+    display: block;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,

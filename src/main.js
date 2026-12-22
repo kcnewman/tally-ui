@@ -1,4 +1,11 @@
-// The page's only script: small motion touches for mouse users. Nothing here is needed to use the page.
+// The page's script: small touches. The page works without it, apart from the fallback just below.
+
+// Browsers without popover (Safari before 17): open and close the privacy notice here instead.
+if (!HTMLElement.prototype.hasOwnProperty("popover")) {
+  const notice = document.getElementById("privacy");
+  for (const button of document.querySelectorAll("[popovertarget=privacy]"))
+    button.addEventListener("click", () => notice.classList.toggle("open", button.getAttribute("popovertargetaction") !== "hide"));
+}
 // shortcut: ?theme=latte previews the runner-up colours; remove once the colours are final.
 const theme = new URLSearchParams(location.search).get("theme");
 if (theme) document.documentElement.dataset.theme = theme;
@@ -36,6 +43,9 @@ if (qr && matchMedia("(pointer: fine)").matches) {
   // shortcut: the bot link is not set yet (href="#"), so this encodes t.me until it is.
   const link = qr.closest(".group").querySelector("a").href;
   const url = link.startsWith("https://t.me/") ? link : "https://t.me/";
+  const shown = document.getElementById("qr-link");
+  shown.href = url;
+  shown.textContent = url.replace("https://", "");
   import("uqr").then(({ renderSVG }) => {
     qr.innerHTML = renderSVG(url, { border: 0, blackColor: "#0c0c0d" });
     qr.firstElementChild.setAttribute("class", "size-full");
