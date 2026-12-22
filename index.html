@@ -6,6 +6,7 @@
     <title>tally · Know where your money goes</title>
     <meta name="description" content="Afua reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
     <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <!-- One screen, no scroll: logo, the hook, one action, then the demo board filling the rest. -->
@@ -30,7 +31,7 @@
           <!-- shortcut: the bot link is not ready yet. Set href to the t.me link of the Afua bot. -->
           <a
             href="#"
-            class="inline-flex h-14 items-center rounded-full bg-ink px-9 text-[17px] font-semibold text-white outline-none transition hover:-translate-y-0.5 hover:bg-ink/85 hover:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 active:scale-[0.98]"
+            class="shine inline-flex h-14 items-center rounded-full bg-ink px-9 text-[17px] font-semibold text-white outline-none transition hover:-translate-y-0.5 hover:bg-ink/85 hover:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 active:scale-[0.98]"
             >Try now</a
           >
           <button
@@ -68,7 +69,7 @@
                     <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] py-2.5 pl-7 pr-3.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.25)]">food, lunch with Kofi <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
                   </div>
                 </div>
-                <div class="float left-[calc(100%-16px)] top-[32%] w-[210px] lg:translate-x-10 scale-95 opacity-50 blur-[1px]" style="--at: 4s; --t: 11s; --drift: 10px">
+                <div class="float left-[calc(100%-16px)] top-[32%] w-[210px] scale-95 opacity-50 blur-[1px]" style="--z: 4px; --at: 4s; --t: 11s; --drift: 10px">
                   <div class="msg">
                     <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] py-2.5 pl-7 pr-3.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.25)]">How much did I spend on food this month? <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
                   </div>
@@ -98,7 +99,7 @@
 
               <!-- shortcut: placeholder until the recording exists. Swap the inner div for
                    <video src="..." autoplay muted loop playsinline class="size-full object-cover"></video> -->
-              <div class="absolute inset-0 z-10 overflow-hidden rounded-[36px] border-[6px] border-ink bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)]">
+              <div class="phone absolute inset-0 z-10 overflow-hidden rounded-[36px] border-[6px] border-ink bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)]">
                 <div class="grid h-full place-items-center text-center">
                   <div>
                     <span class="mx-auto grid size-12 place-items-center rounded-full bg-soft">

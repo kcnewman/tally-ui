@@ -85,6 +85,35 @@ body {
 .float {
   position: absolute;
   animation: drift var(--t, 9s) ease-in-out infinite alternate;
+  /* Mouse depth (src/main.js sets --mx/--my): --z is how far a card moves; near cards move more. */
+  transform: translate3d(calc(var(--mx, 0) * var(--z, 9px)), calc(var(--my, 0) * var(--z, 9px)), 0);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The phone tilts a little toward the mouse. */
+.phone {
+  transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 6deg)) rotateX(calc(var(--my, 0) * -4deg));
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* A soft light sweeps across Try now every few seconds, to draw the eye to the one action. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
+  translate: -120% 0;
+  animation: shine 6s 2.4s infinite;
+}
+@keyframes shine {
+  16%,
+  100% {
+    translate: 120% 0;
+  }
 }
 .msg {
   animation: chat 16s var(--at, 0s) infinite both;
@@ -185,6 +214,7 @@ body {
   .reveal,
   .float,
   .msg,
+  .shine::after,
   .logo-ll path {
     animation: none;
   }
