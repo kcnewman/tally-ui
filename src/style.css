@@ -84,77 +84,238 @@ body {
   animation-delay: var(--d, 0ms);
 }
 
-/* The chat cards around the phone. The outer .float drifts gently (translate); the inner .msg plays
-   the live chat on a shared 16s loop, offset by --at: it pops in, stays 8s, leaves; once all six are
-   gone there is a short pause and the story starts again. Afua's cards show "typing" for 0.9s first. */
+/* The chat cards around the phone play as one conversation on a 16s loop: messages arrive one after
+   another (Afua's after a short "typing" bubble), all stay together, then clear at once and it replays.
+   The nth card in a layer arrives at the nth time below. The outer .float drifts gently (translate). */
 .float {
   position: absolute;
   animation: drift var(--t, 9s) ease-in-out infinite alternate;
-  /* Mouse depth (src/main.js sets --mx/--my): --z is how far a card moves; near cards move more. */
-  transform: translate3d(calc(var(--mx, 0) * var(--z, 4px)), calc(var(--my, 0) * var(--z, 4px)), 0);
-  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* The phone tilts a little toward the mouse. */
-.phone {
-  transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 2deg)) rotateX(calc(var(--my, 0) * -1.5deg));
-  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* A soft light sweeps across Try now every few seconds, to draw the eye to the one action. */
-.shine {
-  position: relative;
-  overflow: hidden;
-}
-.shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
-  translate: -120% 0;
-  animation: shine 6s 2.4s infinite;
-}
-@keyframes shine {
-  16%,
-  100% {
-    translate: 120% 0;
-  }
 }
 .msg {
-  animation: chat 16s var(--at, 0s) infinite both;
+  animation: 16s 0.6s ease-out infinite both;
 }
-@keyframes chat {
-  0% {
+.typing {
+  opacity: 0;
+  animation: 16s 0.6s infinite both;
+}
+.float:nth-child(1) > .msg {
+  animation-name: chat-1;
+}
+.float:nth-child(1) > .typing {
+  animation-name: typing-1;
+}
+@keyframes chat-1 {
+  0%,
+  6.25% {
     opacity: 0;
     transform: translateY(12px) scale(0.94);
   }
-  3% {
+  9.06%,
+  84% {
     opacity: 1;
     transform: none;
   }
-  50% {
-    opacity: 1;
-    transform: none;
-  }
-  54%,
+  88%,
   100% {
     opacity: 0;
     transform: translateY(-8px) scale(0.98);
   }
 }
-.typing {
-  opacity: 0;
-  animation: typing 16s calc(var(--at, 0s) - 0.9s) infinite;
-}
-@keyframes typing {
-  0% {
+@keyframes typing-1 {
+  0%,
+  0.62% {
     opacity: 0;
   }
-  0.8%,
-  5% {
+  1.56%,
+  5.62% {
     opacity: 1;
   }
-  5.6%,
+  6.25%,
+  100% {
+    opacity: 0;
+  }
+}
+.float:nth-child(2) > .msg {
+  animation-name: chat-2;
+}
+.float:nth-child(2) > .typing {
+  animation-name: typing-2;
+}
+@keyframes chat-2 {
+  0%,
+  16.25% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  19.06%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+@keyframes typing-2 {
+  0%,
+  10.63% {
+    opacity: 0;
+  }
+  11.56%,
+  15.62% {
+    opacity: 1;
+  }
+  16.25%,
+  100% {
+    opacity: 0;
+  }
+}
+.float:nth-child(3) > .msg {
+  animation-name: chat-3;
+}
+.float:nth-child(3) > .typing {
+  animation-name: typing-3;
+}
+@keyframes chat-3 {
+  0%,
+  26.25% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  29.06%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+@keyframes typing-3 {
+  0%,
+  20.62% {
+    opacity: 0;
+  }
+  21.56%,
+  25.63% {
+    opacity: 1;
+  }
+  26.25%,
+  100% {
+    opacity: 0;
+  }
+}
+.float:nth-child(4) > .msg {
+  animation-name: chat-4;
+}
+.float:nth-child(4) > .typing {
+  animation-name: typing-4;
+}
+@keyframes chat-4 {
+  0%,
+  36.25% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  39.06%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+@keyframes typing-4 {
+  0%,
+  30.62% {
+    opacity: 0;
+  }
+  31.56%,
+  35.62% {
+    opacity: 1;
+  }
+  36.25%,
+  100% {
+    opacity: 0;
+  }
+}
+.float:nth-child(5) > .msg {
+  animation-name: chat-5;
+}
+.float:nth-child(5) > .typing {
+  animation-name: typing-5;
+}
+@keyframes chat-5 {
+  0%,
+  46.25% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  49.06%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+@keyframes typing-5 {
+  0%,
+  40.62% {
+    opacity: 0;
+  }
+  41.56%,
+  45.63% {
+    opacity: 1;
+  }
+  46.25%,
+  100% {
+    opacity: 0;
+  }
+}
+.float:nth-child(6) > .msg {
+  animation-name: chat-6;
+}
+.float:nth-child(6) > .typing {
+  animation-name: typing-6;
+}
+@keyframes chat-6 {
+  0%,
+  56.25% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  59.06%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+@keyframes typing-6 {
+  0%,
+  50.62% {
+    opacity: 0;
+  }
+  51.56%,
+  55.62% {
+    opacity: 1;
+  }
+  56.25%,
   100% {
     opacity: 0;
   }
