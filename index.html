@@ -39,13 +39,24 @@
         <p style="--d: 220ms" class="reveal mt-4 max-w-[520px] lg:max-w-[860px] text-[17px] leading-relaxed text-mute sm:text-[19px]">
           tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram.
         </p>
-        <div style="--d: 340ms" class="reveal mt-6 flex items-center gap-6 lg:mt-7">
-          <!-- shortcut: the bot link is not ready yet. Set href to the t.me link of the Afua bot. -->
-          <a
-            href="#"
-            class="shine inline-flex h-14 items-center rounded-full bg-brand px-9 text-[17px] font-semibold text-on-brand outline-none transition hover:-translate-y-0.5 hover:bg-brand/85 hover:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 active:scale-[0.98]"
-            >Try now</a
-          >
+        <div style="--d: 340ms" class="reveal relative z-30 mt-6 flex items-center gap-6 lg:mt-7">
+          <span class="group relative">
+            <!-- shortcut: the bot link is not ready yet. Set href to the t.me link of the Afua bot. -->
+            <a
+              href="#"
+              class="shine inline-flex h-14 items-center rounded-full bg-brand px-9 text-[17px] font-semibold text-on-brand outline-none transition hover:-translate-y-0.5 hover:bg-brand/85 hover:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 active:scale-[0.98]"
+              >Try now</a
+            >
+            <!-- Computers only: tally lives on the phone, where the SMS arrive, so hovering Try now offers a QR
+                 of the same link (drawn by main.js from the link's href). -->
+            <span
+              aria-hidden="true"
+              class="pointer-events-none invisible absolute top-full left-1/2 z-20 mt-3 hidden w-[232px] -translate-x-1/2 translate-y-1 rounded-2xl bg-white p-4 text-center opacity-0 shadow-[0_24px_48px_-20px_rgba(0,0,0,0.35)] ring-1 ring-black/5 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 pointer-fine:block"
+            >
+              <span id="qr" class="mx-auto block size-[140px]"></span>
+              <span class="mt-2 block text-[13px] leading-snug text-mute">tally lives on your phone.<br /><b class="font-semibold text-ink">Scan to open in Telegram</b></span>
+            </span>
+          </span>
           <button
             type="button"
             popovertarget="privacy"

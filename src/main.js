@@ -29,3 +29,15 @@ if (!still && mouse) {
     });
   }
 }
+
+// The QR on the Try now hover card (computers only, so phones never load the QR code).
+const qr = document.getElementById("qr");
+if (qr && matchMedia("(pointer: fine)").matches) {
+  // shortcut: the bot link is not set yet (href="#"), so this encodes t.me until it is.
+  const link = qr.closest(".group").querySelector("a").href;
+  const url = link.startsWith("https://t.me/") ? link : "https://t.me/";
+  import("uqr").then(({ renderSVG }) => {
+    qr.innerHTML = renderSVG(url, { border: 0, blackColor: "#0c0c0d" });
+    qr.firstElementChild.setAttribute("class", "size-full");
+  });
+}
