@@ -1,4 +1,4 @@
-const CLICKABLE = "a, button";
+const CLICKABLE = ".chip";
 
 export function setUpTracker(tracker, spotlight) {
   const moveTo = (element, x, y) => {

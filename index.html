@@ -29,11 +29,18 @@
         <path d="M1 5 4 8 9.5 1.5" />
         <path d="M6.2 6.2 8 8 13.5 1.5" />
       </symbol>
+      <symbol id="icon-payments" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12h-15zM8.5 8V7a3.5 3.5 0 0 1 7 0v1" /></symbol>
+      <symbol id="icon-transfers" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4z" /></symbol>
+      <symbol id="icon-money-in" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4 16v4h16v-4" /></symbol>
+      <symbol id="icon-bills" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9.5 8.5h5M9.5 12.5h5" /></symbol>
+      <symbol id="icon-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6.5 12h.01M17.5 12h.01" /></symbol>
+      <symbol id="icon-own" viewBox="0 0 24 24"><path d="M4 9.5h15l-3.5-4M20 14.5H5l3.5 4" /></symbol>
+      <symbol id="icon-fees" viewBox="0 0 24 24"><path d="M18 6 6 18" /><circle cx="7.5" cy="7.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" /></symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24"><path d="M12 4c5 0 8.5 3.200 8.5 7.300S17 18.5 12 18.5c-1 0-2-.1-2.900-.4L5 20l.8-3.5c-1.5-1.300-2.300-3.100-2.300-5.200C3.5 7.200 7 4 12 4z" /></symbol>
     </svg>
 
     <main class="relative isolate flex h-svh min-h-[620px] flex-col overflow-hidden">
       <div class="pattern" aria-hidden="true">
-        <div class="tally-marks"></div>
         <div class="spotlight"><div class="tally-marks"></div></div>
       </div>
 
@@ -41,28 +48,28 @@
         <span class="logo text-[26px] text-brand" role="img" aria-label="tally">
           <span aria-hidden="true">ta</span><span aria-hidden="true" class="logo-ll">ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span aria-hidden="true">y</span>
         </span>
-        <button type="button" class="theme-toggle" aria-label="Dark mode" title="Switch theme">
-          <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
-          <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1" /></svg>
-        </button>
+        <div class="flex items-center gap-4">
+          <button type="button" popovertarget="privacy" class="link-button">Privacy</button>
+          <button type="button" class="theme-toggle" aria-label="Dark mode" title="Switch theme">
+            <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+            <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1" /></svg>
+          </button>
+        </div>
       </header>
 
-      <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] text-center md:px-10">
-        <h1 class="text-[min(36px,9vw)] leading-[1.05] font-bold tracking-[-0.03em] text-balance sm:text-[46px] lg:text-[clamp(42px,6.6svh,60px)]">
+      <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] lg:pt-[4.5svh] text-center md:px-10">
+        <h1 class="text-[min(36px,9vw)] leading-[1.05] font-[650] tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[clamp(42px,6.6svh,60px)]">
           <span class="word">Know</span> <span class="word">where</span> <span class="word">your</span>
           <span class="word struck text-brand italic">money</span> <span class="word">goes.</span>
         </h1>
-        <p class="reveal mt-3 max-w-[440px] text-[14.5px] leading-normal text-mute sm:text-[16px] lg:max-w-[860px]" style="--delay: 420ms">
+        <p class="reveal mt-3 lg:mt-4 max-w-[440px] text-[14.5px] leading-normal text-mute sm:text-[16px] lg:max-w-[860px]" style="--delay: 420ms">
           tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram.
         </p>
 
-        <div class="reveal relative z-30 mt-4 flex items-center gap-5 lg:mt-5" style="--delay: 520ms">
+        <div class="reveal relative z-30 mt-4 flex items-center gap-3 lg:mt-6" style="--delay: 520ms">
           <!-- TODO: set href to the bot's t.me link -->
-          <a href="#" class="button-primary shine">Try now</a>
-          <button type="button" popovertarget="phone-qr" class="icon-button" aria-label="Open on your phone" title="Open on your phone">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18v2M18 14h2" /></svg>
-          </button>
-          <button type="button" popovertarget="privacy" class="link-button">Privacy</button>
+          <a href="#" class="button-primary">Try now</a>
+          <button type="button" popovertarget="phone-qr" class="button-secondary">Open on your phone</button>
         </div>
 
         <p class="reveal mt-3 max-md:short:hidden text-[11.5px] whitespace-nowrap text-mute sm:text-[12.5px]" style="--delay: 600ms">
@@ -73,15 +80,15 @@
 
           <div class="chips" role="group" aria-label="See how tally reads each kind of payment">
             <div class="chips-side">
-              <button type="button" class="chip" data-play="payments"><span aria-hidden="true">💸</span> Payments</button>
-              <button type="button" class="chip" data-play="transfers"><span aria-hidden="true">💸</span> Transfers</button>
-              <button type="button" class="chip" data-play="money-in"><span aria-hidden="true">💰</span> Money in</button>
-              <button type="button" class="chip" data-play="bills"><span aria-hidden="true">🧾</span> Airtime &amp; bills</button>
+              <button type="button" class="chip" data-play="payments"><svg class="icon" aria-hidden="true"><use href="#icon-payments" /></svg>Payments</button>
+              <button type="button" class="chip" data-play="transfers"><svg class="icon" aria-hidden="true"><use href="#icon-transfers" /></svg>Transfers</button>
+              <button type="button" class="chip" data-play="money-in"><svg class="icon" aria-hidden="true"><use href="#icon-money-in" /></svg>Money in</button>
+              <button type="button" class="chip" data-play="bills"><svg class="icon" aria-hidden="true"><use href="#icon-bills" /></svg>Airtime &amp; bills</button>
             </div>
             <div class="chips-side">
-              <button type="button" class="chip" data-play="cash"><span aria-hidden="true">🏧</span> Cash in and out</button>
-              <button type="button" class="chip" data-play="own"><span aria-hidden="true">🔁</span> Own transfers</button>
-              <button type="button" class="chip" data-play="fees"><span aria-hidden="true">💸</span> Fees</button>
+              <button type="button" class="chip" data-play="cash"><svg class="icon" aria-hidden="true"><use href="#icon-cash" /></svg>Cash in and out</button>
+              <button type="button" class="chip" data-play="own"><svg class="icon" aria-hidden="true"><use href="#icon-own" /></svg>Own transfers</button>
+              <button type="button" class="chip" data-play="fees"><svg class="icon" aria-hidden="true"><use href="#icon-fees" /></svg>Fees</button>
             </div>
           </div>
 
@@ -114,7 +121,7 @@
 
     <template id="scenes">
       <div data-scene="payments">
-        <div class="chat-message sms"><p class="sms-from">SMS · MobileMoney</p><p>Your payment of <mark>GHS 85.00</mark> to <mark>KFC OSU</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820017763.</p></div>
+        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Your payment of <mark>GHS 85.00</mark> to <mark>KFC OSU</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820017763.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💸 <b data-count>GH₵85.00</b> – KFC Osu</p><p class="text-mute italic">Paid · <time></time></p></div><button type="button" class="bubble-action" data-play="file">🏷 What for?</button></div>
       </div>
       <div data-scene="file">
@@ -122,27 +129,27 @@
         <div class="chat-message from-bot"><div class="bubble">Filed under 🍲 Food ✅</div></div>
       </div>
       <div data-scene="transfers">
-        <div class="chat-message sms"><p class="sms-from">SMS · MobileMoney</p><p>Payment made for <mark>GHS 50.00</mark> to <mark>AMA OWUSU</mark> Current Balance: GHS 1,282.00. Reference: lunch. Transaction ID: 4820018124. Fee charged: GHS0.00.</p></div>
+        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Payment made for <mark>GHS 50.00</mark> to <mark>AMA OWUSU</mark> Current Balance: GHS 1,282.00. Reference: lunch. Transaction ID: 4820018124. Fee charged: GHS0.00.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💸 <b data-count>GH₵50.00</b> – Ama Owusu</p><p class="text-mute italic">Sent · <time></time></p></div></div>
       </div>
       <div data-scene="money-in">
-        <div class="chat-message sms"><p class="sms-from">SMS · MobileMoney</p><p>Payment received for <mark>GHS 1,200.00</mark> from <mark>KWAME MENSAH</mark>. Current Balance: GHS 2,532.00. Reference: rent. Transaction ID: 4820019350.</p></div>
+        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Payment received for <mark>GHS 1,200.00</mark> from <mark>KWAME MENSAH</mark>. Current Balance: GHS 2,532.00. Reference: rent. Transaction ID: 4820019350.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💰 <b data-count>GH₵1,200.00</b> – Kwame Mensah</p><p class="text-mute italic">Received · <time></time></p></div></div>
       </div>
       <div data-scene="bills">
-        <div class="chat-message sms"><p class="sms-from">SMS · MobileMoney</p><p>Payment for <mark>GHS20.00</mark> to <mark>MTN BUNDLE</mark>. Current Balance: GHS 1,312.00. Transaction Id: 4820020417. Fee charged: GHS0.00.</p></div>
+        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Payment for <mark>GHS20.00</mark> to <mark>MTN BUNDLE</mark>. Current Balance: GHS 1,312.00. Transaction Id: 4820020417. Fee charged: GHS0.00.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>🧾 <b data-count>GH₵20.00</b> – Data bundle</p><p class="text-mute italic">Airtime &amp; bills · <time></time></p></div></div>
       </div>
       <div data-scene="cash">
-        <div class="chat-message sms"><p class="sms-from">SMS · MobileMoney</p><p>Cash Out made for <mark>GHS300.00</mark> to <mark>ADOM VENTURES</mark>. Current Balance: GHS 1,032.00. Financial Transaction Id: 4820021588. Fee charged: GHS3.00.</p></div>
+        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Cash Out made for <mark>GHS300.00</mark> to <mark>ADOM VENTURES</mark>. Current Balance: GHS 1,032.00. Financial Transaction Id: 4820021588. Fee charged: GHS3.00.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>🏧 <b data-count>GH₵300.00</b> – Adom Ventures</p><p class="text-mute italic">Cash out · fee GH₵3.00 · <time></time></p></div></div>
       </div>
       <div data-scene="own">
-        <div class="chat-message sms"><p class="sms-from">SMS · MobileMoney</p><p>Payment received for <mark>GHS 400.00</mark> from YOUR NAME. Current Balance: GHS 1,732.00. Reference: <mark>Transfer From Ecobank Mobile</mark>.</p></div>
+        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Payment received for <mark>GHS 400.00</mark> from YOUR NAME. Current Balance: GHS 1,732.00. Reference: <mark>Transfer From Ecobank Mobile</mark>.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>🔁 <b data-count>GH₵400.00</b> – Ecobank to MTN MoMo</p><p class="text-mute italic">Own transfer · <time></time></p></div></div>
       </div>
       <div data-scene="fees">
-        <div class="chat-message sms"><p class="sms-from">SMS · MobileMoney</p><p>Payment made for <mark>GHS 500.00</mark> to <mark>YAW BOATENG</mark> Current Balance: GHS 828.25. Transaction ID: 4820022741. Fee charged: <mark>GHS3.75</mark>.</p></div>
+        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Payment made for <mark>GHS 500.00</mark> to <mark>YAW BOATENG</mark> Current Balance: GHS 828.25. Transaction ID: 4820022741. Fee charged: <mark>GHS3.75</mark>.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💸 <b data-count>GH₵500.00</b> – Yaw Boateng</p><p class="text-mute italic">Sent · fee GH₵3.75 · <time></time></p></div></div>
       </div>
       <div data-scene="food">

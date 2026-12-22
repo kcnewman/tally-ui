@@ -19,7 +19,7 @@ export function setUpDemo(demo, scenes) {
         const chip = demo.querySelector(`.chip[data-play="${name}"]`);
         const flies = chip && !reducedMotion;
         demo.querySelector(".is-playing")?.classList.remove("is-playing");
-        if (flies) sendToPhone(chip.firstElementChild, demo.querySelector(".phone"), chat);
+        if (flies) sendToPhone(chip.firstElementChild, demo.querySelector(".phone"));
         chip?.classList.add("is-playing");
         if (flies) await wait(FLIGHT_MS, signal);
         await play(name, signal);
@@ -39,14 +39,14 @@ export function setUpDemo(demo, scenes) {
   start(INTRO, INTRO_PAUSE_MS);
 }
 
-function sendToPhone(icon, phone, chat) {
+function sendToPhone(icon, phone) {
   const from = icon.getBoundingClientRect();
-  const to = chat.getBoundingClientRect();
+  const to = phone.getBoundingClientRect();
   const x = to.left + 28 - from.left;
-  const y = to.bottom - 48 - from.top;
+  const y = to.top + to.width * 0.16 - from.top;
 
   const flyer = icon.cloneNode(true);
-  flyer.className = "flyer";
+  flyer.setAttribute("class", "icon flyer");
   flyer.style.left = `${from.left}px`;
   flyer.style.top = `${from.top}px`;
   document.body.append(flyer);

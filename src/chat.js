@@ -2,9 +2,9 @@ import { countUp } from "./count-up.js";
 
 const REPLY_AFTER_MS = 350;
 const TYPING_MS = 900;
-const SMS_READ_AFTER_MS = 700;
-const SMS_FOLD_AFTER_MS = 1300;
-const FOLD_MS = 550;
+const NOTICE_READ_AFTER_MS = 650;
+const NOTICE_STAYS_MS = 1500;
+const NOTICE_MS = 450;
 const SPRING_MS = 900;
 const SPRING = springCurve({ damping: 0.82, frequency: 1.6 });
 
@@ -18,9 +18,8 @@ export function createChat(chat, scenes) {
 
   return async function play(name, signal) {
     const messages = [...scenes.content.querySelector(`[data-scene="${name}"]`).children].map(prepare);
-    for (let i = 0; i < messages.length; i++) {
-      const message = messages[i];
-      if (message.classList.contains("sms")) await readSms(conversation, message, messages[++i], signal);
+    for (const message of messages) {
+      if (message.classList.contains("notice")) await showNotice(chat.parentElement, message, signal);
       else if (message.classList.contains("from-bot")) await reply(conversation, message, signal);
       else add(conversation, message, () => track.append(message));
     }
@@ -61,32 +60,18 @@ async function reply(conversation, message, signal) {
   countAmounts(message);
 }
 
-async function readSms(conversation, sms, card, signal) {
-  add(conversation, sms, () => conversation.track.append(sms));
+async function showNotice(screen, notice, signal) {
+  const hidden = reducedMotion ? { opacity: 0 } : { opacity: 0, transform: "translateY(-120%) scale(0.92)" };
+  const shown = { opacity: 1, transform: "none" };
+  screen.append(notice);
+  notice.animate([hidden, shown], { duration: NOTICE_MS, easing: "cubic-bezier(0.2, 0.9, 0.3, 1.1)" });
   try {
-    await wait(SMS_READ_AFTER_MS, signal);
-    sms.classList.add("is-read");
-    await wait(SMS_FOLD_AFTER_MS, signal);
+    await wait(NOTICE_READ_AFTER_MS, signal);
+    notice.classList.add("is-read");
+    await wait(NOTICE_STAYS_MS, signal);
   } finally {
-    fold(sms, card);
+    notice.animate([shown, hidden], { duration: NOTICE_MS * 0.7, easing: "ease-in", fill: "forwards" }).onfinish = () => notice.remove();
   }
-}
-
-function fold(sms, card) {
-  const { offsetWidth: width, offsetHeight: height } = sms;
-  sms.replaceWith(card);
-  countAmounts(card);
-  if (reducedMotion) return;
-
-  const timing = { duration: FOLD_MS, easing: "cubic-bezier(0.4, 0, 0.2, 1)" };
-  card.animate([{ height: `${height}px` }, { height: `${card.offsetHeight}px` }], timing);
-  for (const part of card.children) part.animate([{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], timing);
-
-  sms.setAttribute("aria-hidden", "true");
-  sms.classList.add("is-folding");
-  sms.style.width = `${width}px`;
-  card.append(sms);
-  sms.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(0.8, 0.4)" }], { ...timing, fill: "forwards" }).onfinish = () => sms.remove();
 }
 
 function countAmounts(message) {
