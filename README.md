@@ -5,9 +5,9 @@ The landing page for tally: one screen to join the bot in Telegram.
 Static HTML with Tailwind CSS, built with Vite.
 
 ```sh
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # static site in dist/
+bun install
+bun run dev      # http://localhost:3000
+bun run build    # static site in dist/
 ```
 
 ## Layout
@@ -27,6 +27,6 @@ npm run build    # static site in dist/
 With the dev server running:
 
 ```sh
-npm run logo   # rebuild brand/*.svg from the font (needs Python fontTools)
-npm run og     # rebuild public/og.png
+bun run logo   # rebuild brand/*.svg from the font (needs Python fontTools)
+bun run og     # rebuild public/og.png
 ```
