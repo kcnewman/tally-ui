@@ -33,6 +33,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Tally marks as a background pattern, in the brand colour: the SVG is a mask, so the colour follows the theme. */
+.tally-marks {
+  background: var(--color-brand);
+  opacity: 0.06;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 14v26M22 14v26M30 14v26M38 14v26M8 36 44 18'/%3E%3Cpath d='M92 66v26M100 66v26M108 66v26M86 88l28-18' transform='rotate(-6 100 79)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 150px 110px;
+}
+
 /* The tally logo: the wordmark with the double l crossed like a tally mark.
    One color (currentColor). --logo-bg is the color behind it: the slash gets a halo in it,
    so it reads as crossing in front of the l's. */

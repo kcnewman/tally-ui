@@ -5,19 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tally · Know where your money goes</title>
     <meta name="description" content="Afua reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
+    <meta name="theme-color" content="#f7faf7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- The preview card when the link is shared (Telegram, WhatsApp, X).
+         shortcut: og:image is relative until the site has its domain; set the full https URL then, as some apps need it. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="tally · Know where your money goes" />
+    <meta property="og:description" content="Afua reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <!-- One screen, no scroll: logo, the hook, one action, then the demo board filling the rest. -->
     <main class="relative flex h-svh min-h-[560px] flex-col overflow-hidden">
-      <header class="relative mx-auto w-full max-w-[1200px] px-6 py-5 md:px-10">
+      <header class="relative mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
         <span class="logo text-[30px] text-brand" role="img" aria-label="tally"
           ><span aria-hidden="true">ta</span
           ><span aria-hidden="true" class="logo-ll"
             >ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span
           ><span aria-hidden="true">y</span></span
         >
+        <span class="rounded-full border border-brand/15 bg-white/70 px-3 py-1 text-[12.5px] font-medium text-brand">Early testing, invite only</span>
       </header>
 
       <section class="relative mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] text-center md:px-10">
@@ -42,11 +54,18 @@
             Privacy
           </button>
         </div>
+        <p style="--d: 420ms" class="reveal mt-4 text-[13.5px] text-mute lg:mt-5">
+          Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">Ecobank</b>
+        </p>
 
         <!-- The demo: the biggest thing on the page. The phone is sized to the space left,
              so the whole recording is always in view; nothing is cropped. -->
         <div style="--d: 460ms; --rise: 80px" class="reveal relative mt-7 mb-5 min-h-0 w-full max-w-[1040px] flex-1 lg:mt-10">
           <div aria-hidden="true" class="absolute inset-x-[10%] top-[8%] bottom-0 rounded-full bg-[radial-gradient(closest-side,var(--color-glow),transparent)] blur-2xl"></div>
+          <!-- Faint tally marks (the logo's idea) filling the sides behind the demo. Desktop and tablet only. -->
+          <div aria-hidden="true" class="absolute -inset-x-[20%] -top-[6%] bottom-0 [mask-image:radial-gradient(closest-side,#000_35%,transparent)] max-md:hidden">
+            <div class="tally-marks size-full"></div>
+          </div>
           <div class="relative flex h-full justify-center py-2">
             <div class="relative aspect-[9/19.5] h-full">
               <!-- The chat around the phone, in story order: Afua on the left, you on the right (as in Telegram),
