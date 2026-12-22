@@ -7,12 +7,17 @@
   --color-mute: #6e6e73;
   --color-line: #e8e8ed;
   --color-soft: #f5f5f7;
+  /* The brand colours. A palette only changes these four. */
+  --color-page: #ffffff;
+  --color-brand: #0c0c0d; /* the Try now button */
+  --color-on-brand: #ffffff;
+  --color-glow: #ededf0; /* the glow behind the phone */
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans);
 }
 
 body {
-  background: #fff;
+  background: var(--color-page);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -21,7 +26,7 @@ body {
    One color (currentColor). --logo-bg is the color behind it: the slash gets a halo in it,
    so it reads as crossing in front of the l's. */
 .logo {
-  --logo-bg: #fff;
+  --logo-bg: var(--color-page);
   display: inline-flex;
   align-items: baseline;
   font-family: var(--font-display);
@@ -50,7 +55,7 @@ body {
   stroke-width: 0.1em;
 }
 .logo-ll path:last-child {
-  stroke: currentColor;
+  stroke: var(--logo-slash, currentColor);
   stroke-width: 0.045em;
 }
 
