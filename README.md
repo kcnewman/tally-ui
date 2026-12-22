@@ -17,7 +17,7 @@ npm run build    # static site in dist/
 - `src/main.js`: wires up the modules below
   - `chat.js`: plays the chat around the phone as a conversation
   - `pointer-depth.js`: tilt on mouse move, logo redraw on hover
-  - `try-qr.js`: QR code for the Try now link on desktop
+  - `phone-qr.js`: QR code dialog to open the bot on a phone (desktop)
   - `popover-fallback.js`: privacy notice in browsers without popover
 - `brand/`: the logo as outlined SVG (Sage, black, white)
 - `public/`: favicon and share image
