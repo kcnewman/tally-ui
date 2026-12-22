@@ -306,23 +306,35 @@
     flex: none;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.125rem;
+    min-height: 2.5rem;
     border-radius: 9999px;
-    background: var(--color-surface);
-    padding-inline: 0.75rem;
-    font-size: 12.5px;
+    background: linear-gradient(var(--color-brand), var(--color-brand)) no-repeat var(--fill-from, 0) 0 / 0 100% var(--color-surface);
+    padding-inline: 0.875rem;
+    font-size: 13.5px;
     font-weight: 500;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-brand) 40%, transparent);
     outline: none;
     transition:
-      translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
       scale 0.2s,
+      background-size 0.4s cubic-bezier(0.4, 0, 0.2, 1),
       background-color 0.25s,
+      box-shadow 0.25s,
       color 0.25s;
   }
+  .chip span {
+    transition:
+      scale 0.5s cubic-bezier(0.3, 2.2, 0.5, 1),
+      rotate 0.5s cubic-bezier(0.3, 2.2, 0.5, 1);
+  }
   .chip.is-playing {
-    background: var(--color-brand);
+    background-size: 100% 100%;
     color: var(--color-on-brand);
+  }
+  .chip.is-playing span {
+    opacity: 0;
+    scale: 0.3;
+    transition: none;
   }
   .chip:active,
   .quick-replies button:active {
@@ -353,7 +365,12 @@
       gap: 1rem;
       padding-bottom: 2rem;
     }
+    .chips-side:first-child {
+      --lean: 10px;
+    }
     .chips-side:last-child {
+      --lean: -10px;
+      --fill-from: 100%;
       grid-column: 3;
       align-items: flex-start;
     }
@@ -361,8 +378,9 @@
       grid-area: 1 / 2;
     }
     .chip {
-      padding-inline: 0.875rem;
-      font-size: 13px;
+      min-height: 3rem;
+      padding-inline: 1.25rem;
+      font-size: 16px;
     }
     .chip {
       animation: bob 5s ease-in-out infinite;
@@ -382,9 +400,15 @@
   }
   @media (hover: hover) {
     .chip:hover {
-      translate: 0 -2px;
+      translate: var(--lean, 0) -2px;
+      box-shadow:
+        0 0 0 1.5px var(--color-brand),
+        0 12px 24px -12px color-mix(in srgb, var(--color-brand) 70%, transparent);
     }
-    .chip:not(.is-playing):hover,
+    .chip:not(.is-playing):hover span {
+      scale: 1.3;
+      rotate: -12deg;
+    }
     .quick-replies button:hover {
       background: var(--color-bubble);
     }
@@ -396,31 +420,6 @@
     background: radial-gradient(closest-side, var(--color-glow), transparent);
     filter: blur(40px);
   }
-  .sms-stream {
-    position: absolute;
-    inset: 0 calc(50% - 50vw);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    overflow: hidden;
-    font-size: 15px;
-    white-space: nowrap;
-    color: var(--color-brand);
-    opacity: 0.13;
-    mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
-    pointer-events: none;
-    user-select: none;
-  }
-  .sms-stream p {
-    width: max-content;
-    animation: stream 120s linear infinite;
-  }
-  .sms-stream p:nth-child(even) {
-    animation-direction: reverse;
-  }
-  .sms-stream span {
-    padding-right: 3rem;
-  }
   .pattern,
   .spotlight {
     position: absolute;
@@ -428,6 +427,10 @@
   }
   .pattern {
     z-index: -1;
+    mask-image: linear-gradient(transparent 28%, #000 55%);
+  }
+  .pattern > .tally-marks {
+    opacity: 0.07;
   }
   .spotlight {
     opacity: 0;
@@ -1015,11 +1018,6 @@
       transform: scale(1);
     }
   }
-  @keyframes stream {
-    to {
-      transform: translateX(-50%);
-    }
-  }
   @keyframes bob {
     50% {
       transform: translateY(-4px);
@@ -1053,9 +1051,12 @@
     .word {
       animation-name: fade-in;
     }
-    .chip,
-    .sms-stream p {
+    .chip {
       animation: none;
+    }
+    .chip.is-playing span {
+      opacity: 1;
+      scale: 1;
     }
     .meter::before,
     .struck::after,

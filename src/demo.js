@@ -16,13 +16,14 @@ export function setUpDemo(demo, scenes) {
     try {
       for (const name of names) {
         await wait(pause, signal);
-        markPlaying(demo, name);
         const chip = demo.querySelector(`.chip[data-play="${name}"]`);
-        if (chip && !reducedMotion) {
-          sendToPhone(chip.firstElementChild, demo.querySelector(".phone"), chat);
-          await wait(FLIGHT_MS, signal);
-        }
+        const flies = chip && !reducedMotion;
+        demo.querySelector(".is-playing")?.classList.remove("is-playing");
+        if (flies) sendToPhone(chip.firstElementChild, demo.querySelector(".phone"), chat);
+        chip?.classList.add("is-playing");
+        if (flies) await wait(FLIGHT_MS, signal);
         await play(name, signal);
+        chip?.classList.remove("is-playing");
       }
     } catch (error) {
       if (!signal.aborted) throw error;
@@ -60,8 +61,4 @@ function sendToPhone(icon, phone, chat) {
     flyer.remove();
     phone.animate([{ translate: "0" }, { translate: "0 5px" }, { translate: "0" }], { duration: 320, easing: "ease-out" });
   };
-}
-
-function markPlaying(demo, name) {
-  for (const chip of demo.querySelectorAll(".chip")) chip.classList.toggle("is-playing", chip.dataset.play === name);
 }
