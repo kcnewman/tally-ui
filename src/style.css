@@ -490,6 +490,14 @@
       scale 0.5s cubic-bezier(0.3, 2.2, 0.5, 1),
       rotate 0.5s cubic-bezier(0.3, 2.2, 0.5, 1);
   }
+  .chip span {
+    transition: translate 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  /* The icon has been thrown: centre what is left */
+  .chip.is-playing:not(.chip-ask) span {
+    translate: calc((1.25em + 0.5rem) / -2);
+    transition-delay: 0.12s;
+  }
   .chip.is-playing {
     background-size: 100% 100%;
     color: var(--color-on-brand);
@@ -1236,6 +1244,9 @@
       opacity: 1;
       color: inherit;
       scale: 1;
+    }
+    .chip.is-playing:not(.chip-ask) span {
+      translate: none;
     }
     .meter::before,
     .struck::after {
