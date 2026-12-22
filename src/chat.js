@@ -1,28 +1,32 @@
-const TYPING_MS = 1100;
-const READ_MS = 2600;
+const TYPING_MS = 1200;
 const VISIBLE = 3;
-const LEAVE_MS = 500;
-const SHIFT_MS = 550;
-const EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const FADE_MS = 800;
+const SPRING_MS = 900;
+const SPRING = springCurve({ damping: 0.82, frequency: 1.6 });
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function playChat(chat, script) {
+  const track = document.createElement("div");
+  track.className = "chat-track";
+  chat.append(track);
+
+  const visible = Number(chat.dataset.visible ?? VISIBLE);
   const messages = [...script.content.children];
+  const conversation = { track, visible, offset: 0, slide: null };
+
   for (let i = 0; ; i = (i + 1) % messages.length) {
     const message = messages[i].cloneNode(true);
-    if (message.classList.contains("from-bot")) {
+    await wait(Number(message.dataset.pause));
+    if (message.hasAttribute("data-typing")) {
       const typing = typingBubble();
-      update(chat, () => chat.append(typing));
-      enter(typing);
+      add(conversation, typing, () => track.append(typing));
       await wait(TYPING_MS);
-      update(chat, () => typing.replaceWith(message));
+      add(conversation, message, () => typing.replaceWith(message));
     } else {
-      update(chat, () => chat.append(message));
+      add(conversation, message, () => track.append(message));
     }
-    enter(message);
-    await wait(READ_MS);
   }
 }
 
@@ -33,29 +37,50 @@ function typingBubble() {
   return message;
 }
 
-function update(chat, change) {
-  const before = new Map([...chat.children].map((el) => [el, el.getBoundingClientRect().top]));
+function add(conversation, message, change) {
+  const { track, visible } = conversation;
+  const heightBefore = track.offsetHeight;
   change();
-  const current = [...chat.children].filter((el) => !el.classList.contains("is-leaving")).reverse();
+  const rise = track.offsetHeight - heightBefore;
+
+  const current = [...track.children].filter((el) => !el.classList.contains("is-leaving")).reverse();
   current.forEach((el, age) => {
     el.dataset.age = age;
-    if (age >= VISIBLE) leave(el);
+    if (age >= visible) fadeOut(el);
   });
-  if (reducedMotion) return;
-  for (const [el, top] of before) {
-    const shift = top - el.getBoundingClientRect().top;
-    if (el.isConnected && shift) {
-      el.animate([{ transform: `translateY(${shift}px)` }, { transform: "none" }], { duration: SHIFT_MS, easing: EASE });
-    }
-  }
+
+  message.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "ease-out" });
+  if (!reducedMotion && rise) slide(conversation, rise);
 }
 
-function enter(el) {
-  const from = reducedMotion ? { opacity: 0 } : { opacity: 0, transform: "translateY(14px) scale(0.94)" };
-  el.animate([from, { opacity: 1, transform: "none" }], { duration: 450, easing: EASE });
+function slide(conversation, rise) {
+  const from = currentOffset(conversation) + rise;
+  conversation.slide?.cancel();
+  conversation.slide = conversation.track.animate(
+    SPRING.map((progress) => ({ transform: `translateY(${from * (1 - progress)}px)` })),
+    { duration: SPRING_MS },
+  );
+  conversation.offset = from;
+  conversation.startedAt = performance.now();
 }
 
-function leave(el) {
+function currentOffset({ slide, offset, startedAt }) {
+  if (!slide || slide.playState === "finished") return 0;
+  const step = Math.min(SPRING.length - 1, Math.round(((performance.now() - startedAt) / SPRING_MS) * (SPRING.length - 1)));
+  return offset * (1 - SPRING[step]);
+}
+
+function fadeOut(el) {
   el.classList.add("is-leaving");
-  setTimeout(() => el.remove(), LEAVE_MS);
+  setTimeout(() => el.remove(), FADE_MS);
+}
+
+function springCurve({ damping, frequency, steps = 60 }) {
+  const omega = 2 * Math.PI * frequency;
+  const damped = omega * Math.sqrt(1 - damping ** 2);
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const t = (i / steps) * (SPRING_MS / 1000);
+    const decay = Math.exp(-damping * omega * t);
+    return i === steps ? 1 : 1 - decay * (Math.cos(damped * t) + ((damping * omega) / damped) * Math.sin(damped * t));
+  });
 }

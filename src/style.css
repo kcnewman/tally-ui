@@ -82,7 +82,7 @@
     top: 0;
     left: 50%;
     white-space: nowrap;
-    translate: -50% -110%;
+    translate: -50% -160%;
     transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .word-swap > span:not(.is-active, .is-leaving) {
@@ -92,7 +92,7 @@
     translate: -50% 0;
   }
   .word-swap > .is-leaving {
-    translate: -50% 110%;
+    translate: -50% 160%;
   }
 
   /* Payment types under the actions, desktop only */
@@ -256,7 +256,7 @@
       mask-image: linear-gradient(transparent, #000 15%, #000 80%, transparent);
     }
     .tally-marks {
-      opacity: 0.1;
+      opacity: 0.06;
       mask-size: 105px 77px;
     }
   }
@@ -267,7 +267,7 @@
   }
   @media (width < 48rem) {
     .phone-frame {
-      height: min(100%, calc((100vw - 220px) * 19.5 / 9));
+      height: min(100%, calc((100vw - 248px) * 19.5 / 9));
     }
   }
   .phone-frame {
@@ -333,10 +333,10 @@
     right: calc(-1 * (var(--side) + var(--gap)));
     bottom: 32%;
     left: calc(-1 * (var(--side) + var(--gap)));
+    clip-path: inset(0 -50vw -50vh -50vw);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    gap: 0.625rem;
     font-size: 13px;
     line-height: 1.375;
     text-align: left;
@@ -346,21 +346,28 @@
     transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .chat-compact {
-    --side: 100px;
-    --gap: 6px;
-    font-size: 11px;
+    --side: 112px;
+    --gap: 8px;
+    bottom: 12%;
+    font-size: 10.5px;
+  }
+  .chat-track {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    will-change: transform;
   }
   .chat-message {
     width: var(--side);
     transition:
-      opacity 0.5s,
-      filter 0.5s;
+      opacity 0.8s ease,
+      filter 0.8s ease;
   }
   .chat-message[data-age="1"] {
-    opacity: 0.8;
+    opacity: 0.75;
   }
   .chat-message[data-age="2"] {
-    opacity: 0.4;
+    opacity: 0.35;
     filter: blur(1.5px);
   }
   .chat-message.is-leaving {
@@ -393,6 +400,7 @@
   .chat-compact .bubble {
     padding: 0.5rem 0.75rem;
   }
+
   .bubble-time {
     float: right;
     display: inline-flex;
