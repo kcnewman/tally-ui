@@ -1,4 +1,8 @@
 // The page's only script: small motion touches for mouse users. Nothing here is needed to use the page.
+// shortcut: ?theme=sage previews the runner-up colours; remove once the colours are final.
+const theme = new URLSearchParams(location.search).get("theme");
+if (theme) document.documentElement.dataset.theme = theme;
+
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
