@@ -1,7 +1,8 @@
 import { createChat, reducedMotion, wait } from "./chat.js";
 import { throwIcon } from "./throw.js";
 
-const INTRO = ["payments", "file", "food"];
+const chipRow = matchMedia("(width < 64rem)").matches;
+const INTRO = ["payments", "file", chipRow ? "summary" : "food"];
 const INTRO_PAUSE_MS = 1200;
 
 export function setUpDemo(demo, scenes) {
@@ -13,18 +14,21 @@ export function setUpDemo(demo, scenes) {
     run.abort();
     run = new AbortController();
     const { signal } = run;
+    demo.classList.add("is-talking");
     try {
       for (const name of names) {
         await wait(pause, signal);
         const chips = [...demo.querySelectorAll(`.chip[data-play="${name}"]`)];
         const source = tapped ?? chips.find(isOnScreen);
         for (const chip of demo.querySelectorAll(".is-playing")) chip.classList.remove("is-playing");
-        const landed = source && !reducedMotion && throwIcon(source.firstElementChild, demo.querySelector(".phone-screen"), signal);
+        const isPayment = scenes.content.querySelector(`[data-scene="${name}"] .notice`);
+        const landed = isPayment && source && !reducedMotion && throwIcon(source.firstElementChild, demo.querySelector(".phone-screen"), signal);
         for (const chip of chips) chip.classList.add("is-playing");
         await landed;
         await play(name, signal);
         for (const chip of chips) chip.classList.remove("is-playing");
       }
+      demo.classList.remove("is-talking");
     } catch (error) {
       if (!signal.aborted) throw error;
     }
