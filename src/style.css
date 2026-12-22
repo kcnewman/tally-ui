@@ -216,21 +216,11 @@ body {
 }
 
 
-/* Phones: the chat messages drift past as a strip. Moves half its width (one copy of the list), then loops. */
-.ticker {
-  animation: ticker 32s linear infinite;
-}
-@keyframes ticker {
-  to {
-    translate: calc(-50% - 4px) 0;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .float,
   .msg,
-  .ticker,
   .shine::after,
   .logo-ll path {
     animation: none;

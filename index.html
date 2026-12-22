@@ -11,6 +11,16 @@
   <body>
     <!-- One screen, no scroll: logo, the hook, one action, then the demo board filling the rest. -->
     <main class="relative flex h-svh min-h-[560px] flex-col overflow-hidden">
+      <!-- Phones only: Afua's messages floating faintly behind the page, peeking in from the screen edges beside the text
+           (fixed offsets: the text above the phone has fixed sizes),
+           arriving live in story order like on desktop. Decoration only; content sits in front. -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-left text-[12px] leading-snug select-none md:hidden">
+        <div class="float -right-8 top-[20px] rotate-[3deg] opacity-30" style="--at: 1.6s; --t: 10s"><div class="msg rounded-2xl bg-white px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)]">💸 <b>GH₵85.00</b> – KFC Osu</div></div>
+        <div class="float -left-12 top-[122px] rotate-[-3deg] opacity-25 blur-[1px]" style="--at: 2.8s; --t: 12s"><div class="msg rounded-2xl rounded-br-md bg-[#e6f6d9] px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.3)]">food, lunch with Kofi <span class="text-[10px] text-[#4fae4e]">✓✓</span></div></div>
+        <div class="float -right-14 top-[196px] rotate-[2deg] opacity-25 blur-[1px]" style="--at: 4s; --t: 11s"><div class="msg rounded-2xl rounded-br-md bg-[#e6f6d9] px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.3)]">How much did I spend on food? <span class="text-[10px] text-[#4fae4e]">✓✓</span></div></div>
+        <div class="float -left-16 top-[284px] rotate-[3deg] opacity-30" style="--at: 5.2s; --t: 9s"><div class="msg rounded-2xl bg-white px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)]">Food this month: <b>GH₵412.50</b></div></div>
+        <div class="float -right-14 top-[306px] rotate-[-2deg] opacity-30" style="--at: 6.4s; --t: 10s"><div class="msg rounded-2xl rounded-br-md bg-[#e6f6d9] px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.3)]">Set my food budget to 500 <span class="text-[10px] text-[#4fae4e]">✓✓</span></div></div>
+      </div>
       <header class="relative mx-auto w-full max-w-[1200px] px-6 py-5 md:px-10">
         <span class="logo text-[30px]" role="img" aria-label="tally"
           ><span aria-hidden="true">ta</span
@@ -43,17 +53,9 @@
           </button>
         </div>
 
-        <!-- Phones only: no room beside the phone for the chat cards, so the same messages drift past
-             as a slim strip above it instead of covering the video. The list is doubled for a seamless loop. -->
-        <div aria-hidden="true" style="--d: 400ms" class="reveal -mx-6 mt-6 w-[calc(100%+3rem)] overflow-hidden py-1 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] md:hidden">
-          <div class="ticker flex w-max gap-2 text-[12.5px] whitespace-nowrap">
-            <span class="shrink-0 rounded-full bg-white px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.3)]">💸 <b>GH₵85.00</b> – KFC Osu</span><span class="shrink-0 rounded-full bg-[#e6f6d9] px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.25)]">food, lunch with Kofi <span class="text-[#4fae4e]">✓✓</span></span><span class="shrink-0 rounded-full bg-[#e6f6d9] px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.25)]">How much did I spend on food? <span class="text-[#4fae4e]">✓✓</span></span><span class="shrink-0 rounded-full bg-white px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.3)]">Food this month: <b>GH₵412.50</b></span><span class="shrink-0 rounded-full bg-[#e6f6d9] px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.25)]">Set my food budget to 500 <span class="text-[#4fae4e]">✓✓</span></span><span class="shrink-0 rounded-full bg-white px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.3)]">Budget set: 🍲 Food <b>GH₵500</b> 💰</span><span aria-hidden="true" class="shrink-0 rounded-full bg-white px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.3)]">💸 <b>GH₵85.00</b> – KFC Osu</span><span aria-hidden="true" class="shrink-0 rounded-full bg-[#e6f6d9] px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.25)]">food, lunch with Kofi <span aria-hidden="true" class="text-[#4fae4e]">✓✓</span></span><span aria-hidden="true" class="shrink-0 rounded-full bg-[#e6f6d9] px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.25)]">How much did I spend on food? <span aria-hidden="true" class="text-[#4fae4e]">✓✓</span></span><span aria-hidden="true" class="shrink-0 rounded-full bg-white px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.3)]">Food this month: <b>GH₵412.50</b></span><span aria-hidden="true" class="shrink-0 rounded-full bg-[#e6f6d9] px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.25)]">Set my food budget to 500 <span aria-hidden="true" class="text-[#4fae4e]">✓✓</span></span><span aria-hidden="true" class="shrink-0 rounded-full bg-white px-3.5 py-1.5 shadow-[0_6px_16px_-8px_rgba(0,0,0,0.3)]">Budget set: 🍲 Food <b>GH₵500</b> 💰</span>
-          </div>
-        </div>
-
         <!-- The demo board: the biggest thing on the page. The phone is sized to the space left,
              so the whole recording is always in view; nothing is cropped. -->
-        <div style="--d: 460ms; --rise: 80px" class="reveal relative mt-4 mb-5 min-h-0 md:mt-7 w-full max-w-[1040px] flex-1 lg:mt-10">
+        <div style="--d: 460ms; --rise: 80px" class="reveal relative mt-7 mb-5 min-h-0 w-full max-w-[1040px] flex-1 lg:mt-10">
           <div aria-hidden="true" class="absolute inset-x-[8%] -top-10 h-3/4 rounded-full bg-[radial-gradient(closest-side,#ececef,transparent)] blur-2xl"></div>
           <div class="relative flex h-full justify-center overflow-hidden rounded-[36px] border border-line bg-soft py-4 sm:py-6">
             <div class="relative aspect-[9/19.5] h-full">
