@@ -1,8 +1,8 @@
 # tally-ui
 
-The landing page for Afua from Tally: one screen to join the bot in Telegram.
+The landing page for tally: one screen to join the bot in Telegram.
 
-Plain HTML with Tailwind, built with Vite. No framework, no client JavaScript.
+Static HTML with Tailwind CSS, built with Vite.
 
 ```sh
 npm install
@@ -10,10 +10,23 @@ npm run dev      # http://localhost:3000
 npm run build    # static site in dist/
 ```
 
-## Logo files
+## Layout
 
-`brand/` holds the logo as outlined SVG (Sage, black, white), for Figma, the bot's profile
-picture and anywhere outside the page. To rebuild them after changing the logo: run the dev
-server, then from `brand/` run `node logo-measure.mjs > logo-m.json` and
-`python3 logo-svg.py ../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2 .`
-(needs Playwright and fontTools).
+- `index.html`: the page and the privacy notice
+- `src/style.css`: theme tokens, components and motion
+- `src/main.js`: wires up the modules below
+  - `chat.js`: plays the chat around the phone as a conversation
+  - `pointer-depth.js`: tilt on mouse move, logo redraw on hover
+  - `try-qr.js`: QR code for the Try now link on desktop
+  - `popover-fallback.js`: privacy notice in browsers without popover
+- `brand/`: the logo as outlined SVG (Sage, black, white)
+- `public/`: favicon and share image
+
+## Assets
+
+With the dev server running:
+
+```sh
+npm run logo   # rebuild brand/*.svg from the font (needs Python fontTools)
+npm run og     # rebuild public/og.png
+```

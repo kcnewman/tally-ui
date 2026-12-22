@@ -1,8 +1,6 @@
 @import "tailwindcss";
-/* Self-hosted, one variable file: weight and optical size (big text gets the chunkier cut). */
 @import "@fontsource-variable/bricolage-grotesque/opsz.css";
 
-/* Screen height decides which chat set fits around the phone: the full cards need a tall phone. */
 @custom-variant tall (@media (min-height: 760px));
 @custom-variant short (@media (max-height: 759px));
 
@@ -11,24 +9,14 @@
   --color-mute: #6e6e73;
   --color-line: #e8e8ed;
   --color-soft: #f5f5f7;
-  /* The brand colours: Sage (gentle green). The button, the logo, your chat messages and the glow. */
   --color-page: #f7faf7;
-  --color-brand: #3d7a5b; /* the Try now button and the logo */
+  --color-brand: #3d7a5b;
   --color-on-brand: #ffffff;
-  --color-glow: #e0efe5; /* the glow behind the phone */
-  --color-bubble: #e2efe6; /* your messages in the chat */
-  --color-tick: #3d7a5b; /* their time and read ticks */
+  --color-glow: #e0efe5;
+  --color-bubble: #e2efe6;
+  --color-tick: #3d7a5b;
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sans);
-}
-
-/* Latte (gentle brown), the runner-up: open the page with ?theme=latte to compare. */
-:root[data-theme="latte"] {
-  --color-page: #fcf9f5;
-  --color-brand: #8a6449;
-  --color-glow: #f3e6d8;
-  --color-bubble: #f1e5d8;
-  --color-tick: #8a6449;
+  --shadow-card: 0 14px 34px -14px rgb(0 0 0 / 0.3);
 }
 
 body {
@@ -37,7 +25,433 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* The privacy notice in the popup. */
+/* Logo */
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.logo-ll {
+  position: relative;
+}
+.logo-ll svg {
+  position: absolute;
+  left: 0;
+  top: 31%;
+  width: 104%;
+  height: 37%;
+  overflow: visible;
+}
+.logo-ll path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+}
+.logo-ll path:first-child {
+  stroke: var(--color-page);
+  stroke-width: 0.1em;
+}
+.logo-ll path:last-child {
+  stroke: currentColor;
+  stroke-width: 0.045em;
+}
+
+/* Actions */
+
+.button-primary {
+  display: inline-flex;
+  height: 3.5rem;
+  align-items: center;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  padding-inline: 2.25rem;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-on-brand);
+  outline: none;
+  transition:
+    translate 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.button-primary:hover {
+  translate: 0 -2px;
+  background: color-mix(in srgb, var(--color-brand), #000 15%);
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.45);
+}
+.button-primary:active {
+  scale: 0.98;
+}
+.button-primary:focus-visible,
+.link-button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-page),
+    0 0 0 4px var(--color-ink);
+}
+.link-button {
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  text-underline-offset: 4px;
+  outline: none;
+  transition: text-decoration-color 0.2s;
+}
+.link-button:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
+  translate: -100% 0;
+  animation: shine 6s 2.4s ease-in-out infinite;
+}
+
+/* QR card under Try now, on devices with a mouse */
+
+.try-now {
+  position: relative;
+}
+.qr-card {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 20;
+  display: none;
+  padding-top: 0.75rem;
+  translate: -50% 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    translate 0.2s,
+    visibility 0.2s;
+}
+@media (pointer: fine) {
+  .qr-card {
+    display: block;
+  }
+}
+.try-now:hover .qr-card,
+.try-now:focus-within .qr-card {
+  translate: -50% 0;
+  opacity: 1;
+  visibility: visible;
+}
+.qr-card-body {
+  width: 232px;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 1rem;
+  text-align: center;
+  box-shadow:
+    0 24px 48px -20px rgb(0 0 0 / 0.35),
+    0 0 0 1px rgb(0 0 0 / 0.05);
+}
+.qr-code {
+  margin-inline: auto;
+  width: 140px;
+  height: 140px;
+}
+.qr-code svg {
+  width: 100%;
+  height: 100%;
+}
+.qr-link {
+  display: block;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--color-soft);
+  padding: 0.375rem 0.5rem;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-brand);
+}
+.qr-link:hover {
+  text-decoration: underline;
+}
+
+/* Demo: the phone with the chat around it */
+
+.demo {
+  position: relative;
+  margin-top: 1.75rem;
+  margin-bottom: 1.25rem;
+  min-height: 0;
+  width: 100%;
+  max-width: 1040px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding-block: 0.5rem;
+}
+@media (width >= 64rem) {
+  .demo {
+    margin-top: 2.5rem;
+  }
+}
+.demo-glow {
+  position: absolute;
+  inset: 8% 10% 0;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--color-glow), transparent);
+  filter: blur(40px);
+}
+.demo-pattern {
+  position: absolute;
+  inset: -6% -20% 0;
+  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+}
+.tally-marks {
+  width: 100%;
+  height: 100%;
+  background: var(--color-brand);
+  opacity: 0.06;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 14v26M22 14v26M30 14v26M38 14v26M8 36 44 18'/%3E%3Cpath d='M92 66v26M100 66v26M108 66v26M86 88l28-18' transform='rotate(-6 100 79)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 150px 110px;
+}
+@media (width < 48rem) {
+  .demo-pattern {
+    inset: 0 -1.5rem;
+    mask-image: linear-gradient(transparent, #000 15%, #000 80%, transparent);
+  }
+  .tally-marks {
+    opacity: 0.1;
+    mask-size: 105px 77px;
+  }
+}
+.phone-frame {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 9 / 19.5;
+}
+@media (width < 48rem) {
+  .phone-frame {
+    height: min(100%, calc((100vw - 220px) * 19.5 / 9));
+  }
+}
+.phone {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  border: 6px solid var(--color-ink);
+  border-radius: 36px;
+  background: #fff;
+  box-shadow:
+    0 50px 90px -30px rgb(0 0 0 / 0.45),
+    0 18px 36px -18px rgb(0 0 0 / 0.3);
+  transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 2deg)) rotateX(calc(var(--my, 0) * -1.5deg));
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.chat {
+  --gap: 14px;
+  position: absolute;
+  inset: 0;
+  font-size: 13px;
+  line-height: 1.375;
+  text-align: left;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.9;
+}
+.chat-compact {
+  --gap: 6px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.chat-message {
+  position: absolute;
+  animation: drift 10s ease-in-out infinite alternate;
+  transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 4px), 0);
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.chat-message:nth-child(3n + 1) {
+  animation-duration: 9s;
+}
+.chat-message:nth-child(3n + 2) {
+  animation-duration: 11s;
+}
+.from-bot {
+  right: calc(100% + var(--gap));
+  width: 232px;
+}
+.from-me {
+  left: calc(100% + var(--gap));
+  width: max-content;
+  max-width: 270px;
+}
+.chat-compact .from-bot {
+  width: 100px;
+}
+.chat-compact .from-me {
+  width: 98px;
+}
+
+.bubble {
+  border-radius: 1rem;
+  background: #fff;
+  padding: 0.625rem 0.875rem;
+  box-shadow: var(--shadow-card);
+}
+.bubble-mine {
+  border-bottom-right-radius: 6px;
+  background: var(--color-bubble);
+  padding-block: 0.5rem;
+}
+.chat-compact .bubble {
+  padding: 0.5rem 0.75rem;
+}
+.bubble-time {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.375rem 0 0 0.625rem;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--color-tick);
+}
+.chat-compact .bubble-time {
+  float: none;
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.125rem 0 0;
+  font-size: 9px;
+}
+.bubble-time svg {
+  width: 1.5em;
+  height: 0.9em;
+}
+.bubble-action {
+  margin-top: 0.25rem;
+  border-radius: 0.75rem;
+  background: #ececef;
+  padding-block: 0.375rem;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+.typing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 0.25rem;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 0.75rem 0.875rem;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-mute);
+  animation: blink 1s infinite;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* chat.js adds .is-live, then .is-typing and .is-shown per message */
+.chat.is-live .chat-message > :not(.typing) {
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out;
+}
+.chat.is-live .chat-message.is-shown > :not(.typing) {
+  opacity: 1;
+  transform: none;
+}
+.chat-message.is-typing .typing {
+  opacity: 1;
+}
+
+/* Privacy notice */
+
+.privacy {
+  margin: auto;
+  max-height: 85svh;
+  width: min(680px, calc(100vw - 32px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1.5rem;
+  background: #fff;
+  padding: 1.75rem;
+  color: var(--color-ink);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.privacy::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+@media (width >= 40rem) {
+  .privacy {
+    padding: 2.5rem;
+  }
+}
+.privacy-close {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  float: right;
+  margin-left: 1rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-soft);
+  box-shadow: 0 0 0 6px #fff;
+  outline: none;
+  transition: background-color 0.2s;
+}
+.privacy-close:hover {
+  background: var(--color-line);
+}
+.privacy-close:focus-visible {
+  box-shadow:
+    0 0 0 6px #fff,
+    0 0 0 8px var(--color-ink);
+}
+.privacy-summary {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.625rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-bubble) 70%, transparent);
+  padding: 1.25rem;
+  font-size: 15px;
+  line-height: 1.375;
+}
+@media (width >= 40rem) {
+  .privacy-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 .privacy-text h3 {
   margin-top: 1.75rem;
   font-size: 17px;
@@ -53,7 +467,6 @@ body {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* Blanks still open in the notice: visible on purpose, so they can't ship unnoticed. */
 .todo {
   border-radius: 6px;
   background: #fff1c2;
@@ -61,68 +474,74 @@ body {
   color: #7a5b00;
 }
 
-/* Tally marks as a background pattern, in the brand colour: the SVG is a mask, so the colour follows the theme. */
-.tally-marks {
-  background: var(--color-brand);
-  opacity: 0.06;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 14v26M22 14v26M30 14v26M38 14v26M8 36 44 18'/%3E%3Cpath d='M92 66v26M100 66v26M108 66v26M86 88l28-18' transform='rotate(-6 100 79)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 150px 110px;
+.privacy,
+.privacy::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    scale 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
 }
-/* Phones: smaller and a little stronger, as they only show in the strips beside the phone. */
-@media (width < 48rem) {
-  .tally-marks {
-    opacity: 0.1;
-    mask-size: 105px 77px;
+.privacy {
+  scale: 0.96;
+}
+.privacy:popover-open,
+.privacy:popover-open::backdrop {
+  opacity: 1;
+}
+.privacy:popover-open {
+  scale: 1;
+}
+@starting-style {
+  .privacy:popover-open,
+  .privacy:popover-open::backdrop {
+    opacity: 0;
+  }
+  .privacy:popover-open {
+    scale: 0.96;
   }
 }
 
-/* The tally logo: the wordmark with the double l crossed like a tally mark.
-   One color (currentColor). --logo-bg is the color behind it: the slash gets a halo in it,
-   so it reads as crossing in front of the l's. */
-.logo {
-  --logo-bg: var(--color-page);
-  display: inline-flex;
-  align-items: baseline;
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-.logo-ll {
-  position: relative;
-}
-.logo-ll svg {
-  position: absolute;
-  left: 0%;
-  top: 31%;
-  width: 104%;
-  height: 37%;
-  overflow: visible;
-}
-.logo-ll path {
-  fill: none;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.logo-ll path:first-child {
-  stroke: var(--logo-bg);
-  stroke-width: 0.1em;
-}
-.logo-ll path:last-child {
-  stroke: var(--logo-slash, currentColor);
-  stroke-width: 0.045em;
+/* Browsers without popover support: popover-fallback.js toggles .is-open */
+@supports not selector(:popover-open) {
+  .privacy {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    opacity: 1;
+    scale: 1;
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.4);
+  }
+  .privacy.is-open {
+    display: block;
+  }
 }
 
-/* ---------- Motion. All CSS; everything is shown still for reduced motion. ---------- */
+/* Motion */
+
+.reveal {
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both;
+}
+.logo-ll path {
+  animation: draw 0.5s 0.6s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(var(--rise, 16px));
+    transform: translateY(var(--rise-distance, 16px));
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
 @keyframes drift {
   to {
-    translate: 0 var(--drift, -14px);
+    translate: 0 -14px;
   }
 }
 @keyframes draw {
@@ -130,261 +549,11 @@ body {
     stroke-dashoffset: 1;
   }
 }
-
-/* Page content rises into place one piece after another (--d sets each delay). */
-.reveal {
-  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-
-/* The chat cards around the phone play as one conversation on a 16s loop: messages arrive one after
-   another (Afua's after a short "typing" bubble), all stay together, then clear at once and it replays.
-   The nth card in a layer arrives at the nth time below. The outer .float drifts gently (translate). */
-.float {
-  position: absolute;
-  animation: drift var(--t, 9s) ease-in-out infinite alternate;
-}
-.msg {
-  animation: 16s 0.6s ease-out infinite both;
-}
-.typing {
-  opacity: 0;
-  animation: 16s 0.6s infinite both;
-}
-.float:nth-child(1) > .msg {
-  animation-name: chat-1;
-}
-.float:nth-child(1) > .typing {
-  animation-name: typing-1;
-}
-@keyframes chat-1 {
-  0%,
-  6.25% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-  }
-  9.06%,
-  84% {
-    opacity: 1;
-    transform: none;
-  }
-  88%,
+@keyframes shine {
+  25%,
   100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
+    translate: 100% 0;
   }
-}
-@keyframes typing-1 {
-  0%,
-  0.62% {
-    opacity: 0;
-  }
-  1.56%,
-  5.62% {
-    opacity: 1;
-  }
-  6.25%,
-  100% {
-    opacity: 0;
-  }
-}
-.float:nth-child(2) > .msg {
-  animation-name: chat-2;
-}
-.float:nth-child(2) > .typing {
-  animation-name: typing-2;
-}
-@keyframes chat-2 {
-  0%,
-  16.25% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-  }
-  19.06%,
-  84% {
-    opacity: 1;
-    transform: none;
-  }
-  88%,
-  100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
-}
-@keyframes typing-2 {
-  0%,
-  10.63% {
-    opacity: 0;
-  }
-  11.56%,
-  15.62% {
-    opacity: 1;
-  }
-  16.25%,
-  100% {
-    opacity: 0;
-  }
-}
-.float:nth-child(3) > .msg {
-  animation-name: chat-3;
-}
-.float:nth-child(3) > .typing {
-  animation-name: typing-3;
-}
-@keyframes chat-3 {
-  0%,
-  26.25% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-  }
-  29.06%,
-  84% {
-    opacity: 1;
-    transform: none;
-  }
-  88%,
-  100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
-}
-@keyframes typing-3 {
-  0%,
-  20.62% {
-    opacity: 0;
-  }
-  21.56%,
-  25.63% {
-    opacity: 1;
-  }
-  26.25%,
-  100% {
-    opacity: 0;
-  }
-}
-.float:nth-child(4) > .msg {
-  animation-name: chat-4;
-}
-.float:nth-child(4) > .typing {
-  animation-name: typing-4;
-}
-@keyframes chat-4 {
-  0%,
-  36.25% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-  }
-  39.06%,
-  84% {
-    opacity: 1;
-    transform: none;
-  }
-  88%,
-  100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
-}
-@keyframes typing-4 {
-  0%,
-  30.62% {
-    opacity: 0;
-  }
-  31.56%,
-  35.62% {
-    opacity: 1;
-  }
-  36.25%,
-  100% {
-    opacity: 0;
-  }
-}
-.float:nth-child(5) > .msg {
-  animation-name: chat-5;
-}
-.float:nth-child(5) > .typing {
-  animation-name: typing-5;
-}
-@keyframes chat-5 {
-  0%,
-  46.25% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-  }
-  49.06%,
-  84% {
-    opacity: 1;
-    transform: none;
-  }
-  88%,
-  100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
-}
-@keyframes typing-5 {
-  0%,
-  40.62% {
-    opacity: 0;
-  }
-  41.56%,
-  45.63% {
-    opacity: 1;
-  }
-  46.25%,
-  100% {
-    opacity: 0;
-  }
-}
-.float:nth-child(6) > .msg {
-  animation-name: chat-6;
-}
-.float:nth-child(6) > .typing {
-  animation-name: typing-6;
-}
-@keyframes chat-6 {
-  0%,
-  56.25% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-  }
-  59.06%,
-  84% {
-    opacity: 1;
-    transform: none;
-  }
-  88%,
-  100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
-}
-@keyframes typing-6 {
-  0%,
-  50.62% {
-    opacity: 0;
-  }
-  51.56%,
-  55.62% {
-    opacity: 1;
-  }
-  56.25%,
-  100% {
-    opacity: 0;
-  }
-}
-.typing i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-mute);
-  animation: blink 1s infinite;
-}
-.typing i:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.typing i:nth-child(3) {
-  animation-delay: 0.3s;
 }
 @keyframes blink {
   0%,
@@ -397,72 +566,20 @@ body {
   }
 }
 
-/* The logo slash draws itself once, like a pen making the tally mark. */
-.logo-ll path {
-  stroke-dasharray: 1;
-  animation: draw 0.5s 0.6s cubic-bezier(0.6, 0, 0.3, 1) both;
-}
-
-/* The privacy popup fades and scales in, and out. */
-#privacy,
-#privacy::backdrop {
-  transition:
-    opacity 0.25s ease,
-    scale 0.25s ease,
-    overlay 0.25s allow-discrete,
-    display 0.25s allow-discrete;
-  opacity: 0;
-}
-#privacy {
-  scale: 0.96;
-}
-/* Only the popup scales; the backdrop just fades (scaling it would flash the page edges). */
-#privacy:popover-open,
-#privacy:popover-open::backdrop {
-  opacity: 1;
-}
-#privacy:popover-open {
-  scale: 1;
-}
-@starting-style {
-  #privacy:popover-open,
-  #privacy:popover-open::backdrop {
-    opacity: 0;
-  }
-  #privacy:popover-open {
-    scale: 0.96;
-  }
-}
-
-
-
-/* Browsers without popover (Safari before 17): the notice stays hidden until main.js opens it. */
-@supports not selector(:popover-open) {
-  #privacy {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.4);
-  }
-  #privacy.open {
-    display: block;
-  }
-}
-
+/* Reduced motion keeps the fades and drops all movement */
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .float,
-  .msg,
-  .shine::after,
-  .logo-ll path {
+  .reveal {
+    animation-name: fade-in;
+  }
+  .chat-message,
+  .shine::after {
     animation: none;
   }
-  .typing {
-    display: none;
+  .chat.is-live .chat-message > :not(.typing) {
+    transform: none;
   }
-  #privacy,
-  #privacy::backdrop {
-    transition: none;
+  .privacy,
+  .privacy::backdrop {
+    transition-property: opacity, overlay, display;
   }
 }

@@ -7,11 +7,10 @@
     <meta name="description" content="tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
     <meta name="theme-color" content="#f7faf7" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!-- The preview card when the link is shared (Telegram, WhatsApp, X).
-         shortcut: og:image is relative until the site has its domain; set the full https URL then, as some apps need it. -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="tally · Know where your money goes" />
     <meta property="og:description" content="tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
+    <!-- TODO: use the absolute URL once the site has a domain -->
     <meta property="og:image" content="/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -20,133 +19,101 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <!-- One screen, no scroll: logo, the hook, one action, then the demo board filling the rest. -->
+    <svg hidden>
+      <symbol id="tick" viewBox="0 0 14.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 5 4 8 9.5 1.5" />
+        <path d="M6.2 6.2 8 8 13.5 1.5" />
+      </symbol>
+    </svg>
+
     <main class="relative flex h-svh min-h-[560px] flex-col overflow-hidden">
-      <header class="relative mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
-        <span class="logo text-[30px] text-brand" role="img" aria-label="tally"
-          ><span aria-hidden="true">ta</span
-          ><span aria-hidden="true" class="logo-ll"
-            >ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span
-          ><span aria-hidden="true">y</span></span
-        >
-        <span class="rounded-full border border-brand/15 bg-white/70 px-3 py-1 max-sm:hidden text-[12.5px] font-medium text-brand">Early testing, invite only</span>
+      <header class="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
+        <span class="logo text-[30px] text-brand" role="img" aria-label="tally">
+          <span aria-hidden="true">ta</span><span aria-hidden="true" class="logo-ll">ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span aria-hidden="true">y</span>
+        </span>
+        <span class="rounded-full border border-brand/15 bg-white/70 px-3 py-1 text-[12.5px] font-medium text-brand max-sm:hidden">Early testing, invite only</span>
       </header>
 
-      <section class="relative mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] text-center md:px-10">
-        <h1 style="--d: 100ms" class="reveal font-display text-[44px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] sm:text-[64px] lg:text-[clamp(56px,9.4svh,84px)]">
+      <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] text-center md:px-10">
+        <h1 class="reveal text-[44px] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-[64px] lg:text-[clamp(56px,9.4svh,84px)]" style="--delay: 100ms">
           Know where your money goes.
         </h1>
-        <p style="--d: 220ms" class="reveal mt-4 max-w-[520px] lg:max-w-[860px] text-[17px] leading-relaxed text-mute sm:text-[19px]">
+        <p class="reveal mt-4 max-w-[520px] text-[17px] leading-relaxed text-mute sm:text-[19px] lg:max-w-[860px]" style="--delay: 220ms">
           tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram.
         </p>
-        <div style="--d: 340ms" class="reveal relative z-30 mt-6 flex items-center gap-6 lg:mt-7">
-          <span class="group relative">
-            <!-- shortcut: the bot link is not ready yet. Set href to the t.me link of the Afua bot. -->
-            <a
-              href="#"
-              class="shine inline-flex h-14 items-center rounded-full bg-brand px-9 text-[17px] font-semibold text-on-brand outline-none transition hover:-translate-y-0.5 hover:bg-[color-mix(in_srgb,var(--color-brand),#000_15%)] hover:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 active:scale-[0.98]"
-              >Try now</a
-            >
-            <!-- Computers only: tally lives on the phone, where the SMS arrive, so hovering Try now offers a QR
-                 of the same link (drawn by main.js from the link's href). -->
-            <!-- The outer span's top padding bridges the gap, so the card stays open while the mouse moves onto it. -->
-            <span
-              class="invisible absolute top-full left-1/2 z-20 hidden -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 pointer-fine:block"
-            >
-              <span class="block w-[232px] rounded-2xl bg-white p-4 text-center shadow-[0_24px_48px_-20px_rgba(0,0,0,0.35)] ring-1 ring-black/5">
-                <span id="qr" aria-hidden="true" class="mx-auto block size-[140px]"></span>
-                <span class="mt-2 block text-[13px] leading-snug text-mute">tally lives on your phone.<br /><b class="font-semibold text-ink">Scan to open in Telegram</b></span>
-                <a id="qr-link" class="mt-2 block truncate rounded-lg bg-soft px-2 py-1.5 text-[12.5px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand"></a>
-              </span>
-            </span>
-          </span>
-          <button
-            type="button"
-            popovertarget="privacy"
-            class="rounded text-[15px] font-medium underline decoration-ink/30 underline-offset-4 outline-none transition hover:decoration-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
-          >
-            Privacy
-          </button>
+
+        <div class="reveal relative z-30 mt-6 flex items-center gap-6 lg:mt-7" style="--delay: 340ms">
+          <div class="try-now">
+            <!-- TODO: set href to the bot's t.me link -->
+            <a href="#" class="button-primary shine">Try now</a>
+            <div class="qr-card">
+              <div class="qr-card-body">
+                <div class="qr-code" aria-hidden="true"></div>
+                <p class="mt-2 text-[13px] leading-snug text-mute">tally lives on your phone.<br /><b class="font-semibold text-ink">Scan to open in Telegram</b></p>
+                <a class="qr-link"></a>
+              </div>
+            </div>
+          </div>
+          <button type="button" popovertarget="privacy" class="link-button">Privacy</button>
         </div>
-        <p style="--d: 420ms" class="reveal mt-4 text-[12px] whitespace-nowrap text-mute sm:text-[13.5px] lg:mt-5">
+
+        <p class="reveal mt-4 text-[12px] whitespace-nowrap text-mute sm:text-[13.5px] lg:mt-5" style="--delay: 420ms">
           Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">Ecobank</b>
         </p>
 
-        <!-- The demo: the biggest thing on the page. The phone is sized to the space left,
-             so the whole recording is always in view; nothing is cropped. -->
-        <div style="--d: 460ms; --rise: 80px" class="reveal relative mt-7 mb-5 min-h-0 w-full max-w-[1040px] flex-1 lg:mt-10">
-          <div aria-hidden="true" class="absolute inset-x-[10%] top-[8%] bottom-0 rounded-full bg-[radial-gradient(closest-side,var(--color-glow),transparent)] blur-2xl"></div>
-          <!-- Faint tally marks (the logo's idea) filling the sides behind the demo. -->
-          <div aria-hidden="true" class="absolute -inset-x-[20%] -top-[6%] bottom-0 [mask-image:radial-gradient(closest-side,#000_35%,transparent)] max-md:-inset-x-6 max-md:[mask-image:linear-gradient(transparent,#000_15%,#000_80%,transparent)]">
-            <div class="tally-marks size-full"></div>
+        <div class="reveal demo" style="--delay: 460ms; --rise-distance: 80px">
+          <div class="demo-glow" aria-hidden="true"></div>
+          <div class="demo-pattern" aria-hidden="true"><div class="tally-marks"></div></div>
+          <div class="phone-frame">
+            <div class="chat chat-full max-md:hidden short:hidden" aria-hidden="true">
+          <div class="chat-message from-bot" style="top: 2%">
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="bubble"><p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p><p class="text-mute italic">Paid · 1:12 PM</p></div>
+            <div class="bubble-action">🏷 What for?</div>
           </div>
-          <div class="relative flex h-full justify-center py-2">
-            <div class="relative aspect-[9/19.5] h-full">
-              <!-- The chat around the phone, in story order: Afua on the left, you on the right (as in Telegram),
-                   a small gap from the phone. Three exchanges that each make sense on their own:
-                   a payment and what it was for, a question and its answer, a summary.
-                   They play as one conversation: arriving in order (Afua types first),
-                   staying together, then clearing and replaying (timings in style.css, by position). Tablet and desktop when tall enough;
-                   phones and short screens get the compact set below.
-                   Later these can become user feedback. -->
-              <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-left text-[13px] leading-snug select-none max-md:hidden short:hidden">
-                <div class="float right-[calc(100%+14px)] top-[2%] w-[232px] opacity-90" style="--t: 9s">
-                  <div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div>
-                  <div class="msg">
-                    <div class="rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">
-                      <p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p>
-                      <p class="text-mute italic">Paid · 1:12 PM</p>
-                    </div>
-                    <div class="mt-1 rounded-xl bg-[#ececef] py-1.5 text-center text-[12px] font-medium text-ink/60">🏷 What for?</div>
-                  </div>
-                </div>
-                <div class="float left-[calc(100%+14px)] top-[13%] w-max opacity-90" style="--t: 10s">
-                  <div class="msg rounded-2xl rounded-br-md bg-bubble px-3.5 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">food, lunch with Kofi<span class="float-right mt-1.5 ml-2.5 inline-flex items-center gap-1 text-[10px] leading-none text-tick">1:13<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div>
-                </div>
-                <div class="float left-[calc(100%+14px)] top-[30%] w-[230px] opacity-90" style="--t: 11s">
-                  <div class="msg rounded-2xl rounded-br-md bg-bubble px-3.5 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">How much did I spend on food this month?<span class="float-right mt-1.5 ml-2.5 inline-flex items-center gap-1 text-[10px] leading-none text-tick">1:14<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div>
-                </div>
-                <div class="float right-[calc(100%+14px)] top-[36%] w-[232px] opacity-90" style="--t: 8s">
-                  <div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div>
-                  <div class="msg">
-                    <div class="rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div>
-                  </div>
-                </div>
-                <div class="float left-[calc(100%+14px)] top-[56%] w-max opacity-90" style="--t: 10s">
-                  <div class="msg rounded-2xl rounded-br-md bg-bubble px-3.5 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">Show me this month's summary<span class="float-right mt-1.5 ml-2.5 inline-flex items-center gap-1 text-[10px] leading-none text-tick">1:15<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div>
-                </div>
-                <div class="float right-[calc(100%+14px)] top-[60%] w-[232px] opacity-90" style="--t: 12s">
-                  <div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div>
-                  <div class="msg">
-                    <div class="rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">
-                      <p class="font-semibold">Your money 📊 December</p>
-                      <p class="mt-1 text-mute">In <b class="text-ink">GH₵4,250</b> · Out <b class="text-ink">GH₵2,918</b></p>
-                      <p class="text-mute">Fees <b class="text-ink">GH₵23</b></p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="chat-message from-me" style="top: 13%">
+            <div class="bubble bubble-mine">food, lunch with Kofi<span class="bubble-time">1:13<svg><use href="#tick" /></svg></span></div>
+          </div>
+          <div class="chat-message from-me" style="top: 30%">
+            <div class="bubble bubble-mine">How much did I spend on food this month?<span class="bubble-time">1:14<svg><use href="#tick" /></svg></span></div>
+          </div>
+          <div class="chat-message from-bot" style="top: 36%">
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="bubble">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div>
+          </div>
+          <div class="chat-message from-me" style="top: 56%">
+            <div class="bubble bubble-mine">Show me this month's summary<span class="bubble-time">1:15<svg><use href="#tick" /></svg></span></div>
+          </div>
+          <div class="chat-message from-bot" style="top: 60%">
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="bubble"><p class="font-semibold">Your money 📊 December</p><p class="mt-1 text-mute">In <b class="text-ink">GH₵4,250</b> · Out <b class="text-ink">GH₵2,918</b></p><p class="text-mute">Fees <b class="text-ink">GH₵23</b></p></div>
+          </div>
+            </div>
+            <div class="chat chat-compact md:tall:hidden" aria-hidden="true">
+          <div class="chat-message from-me" style="top: 3%">
+            <div class="bubble bubble-mine">/summary<span class="bubble-time">1:15<svg><use href="#tick" /></svg></span></div>
+          </div>
+          <div class="chat-message from-bot" style="top: 15%">
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="bubble"><p class="font-semibold">Your money</p><p class="mt-0.5 text-mute">Balance</p><p class="text-[12.5px] font-bold">GH₵1,332</p><p class="text-[10px] text-mute">MoMo GH₵980<br />Bank GH₵352</p></div>
+          </div>
+          <div class="chat-message from-me" style="top: 44%">
+            <div class="bubble bubble-mine">How much on food this month?<span class="bubble-time">1:16<svg><use href="#tick" /></svg></span></div>
+          </div>
+          <div class="chat-message from-bot" style="top: 64%">
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="bubble">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div>
+          </div>
+            </div>
 
-              <!-- Phones and short screens: two short exchanges in the desktop chat style, in conversation order (you on the right,
-                   Afua answers on the left): /summary and its reply, then a spending question and its answer.
-                   Each fits fully beside the phone. -->
-              <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-left text-[11px] leading-snug select-none md:tall:hidden">
-                <div class="float left-[calc(100%+6px)] top-[3%] w-[98px] opacity-75" style="--t: 10s"><div class="msg rounded-2xl rounded-br-md bg-bubble px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">/summary<span class="mt-0.5 flex items-center justify-end gap-1 text-[9px] leading-none text-tick">1:15<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div></div>
-                <div class="float right-[calc(100%+6px)] top-[15%] w-[100px] opacity-75" style="--t: 9s"><div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div><div class="msg rounded-2xl bg-white px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><p class="font-semibold">Your money</p><p class="mt-0.5 text-mute">Balance</p><p class="text-[12.5px] font-bold">GH₵1,332</p><p class="text-[10px] text-mute">MoMo GH₵980<br />Bank GH₵352</p></div></div>
-                <div class="float left-[calc(100%+6px)] top-[44%] w-[98px] opacity-75" style="--t: 11s"><div class="msg rounded-2xl rounded-br-md bg-bubble px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">How much on food this month?<span class="mt-0.5 flex items-center justify-end gap-1 text-[9px] leading-none text-tick">1:16<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div></div>
-                <div class="float right-[calc(100%+6px)] top-[64%] w-[100px] opacity-75" style="--t: 8s"><div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div><div class="msg rounded-2xl bg-white px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div></div>
-              </div>
-
-              <!-- shortcut: placeholder until the recording exists. Swap the inner div for
-                   <video src="..." autoplay muted loop playsinline class="size-full object-cover"></video> -->
-              <div class="phone absolute inset-0 z-10 overflow-hidden rounded-[36px] border-[6px] border-ink bg-white shadow-[0_50px_90px_-30px_rgba(0,0,0,0.45),0_18px_36px_-18px_rgba(0,0,0,0.3)]">
-                <div class="grid h-full place-items-center text-center">
-                  <div>
-                    <span class="mx-auto grid size-12 place-items-center rounded-full bg-soft">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" class="ml-0.5 size-5" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
-                    </span>
-                    <p class="mt-3 px-4 text-[14px] text-mute">Demo video coming soon</p>
-                  </div>
+            <!-- TODO: replace the placeholder with <video src="..." autoplay muted loop playsinline class="size-full object-cover"></video> -->
+            <div class="phone">
+              <div class="grid h-full place-items-center text-center">
+                <div>
+                  <span class="mx-auto grid size-12 place-items-center rounded-full bg-soft">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="ml-0.5 size-5" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+                  </span>
+                  <p class="mt-3 px-4 text-[14px] text-mute">Demo video coming soon</p>
                 </div>
               </div>
             </div>
@@ -155,29 +122,14 @@
       </section>
     </main>
 
-    <!-- The full privacy notice. The Telegram bot will link here too. -->
-    <div
-      id="privacy"
-      popover
-      class="m-auto max-h-[85svh] w-[min(680px,calc(100vw-32px))] overflow-y-auto overscroll-contain rounded-3xl bg-white p-7 text-ink shadow-2xl backdrop:bg-black/40 sm:p-10"
-    >
-      <button
-            type="button"
-            popovertarget="privacy"
-            popovertargetaction="hide"
-            aria-label="Close"
-            class="sticky top-0 z-10 float-right ml-4 grid size-10 shrink-0 place-items-center rounded-full bg-soft shadow-[0_0_0_6px_#fff] outline-none transition hover:bg-line focus-visible:ring-2 focus-visible:ring-ink"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
-      <h2 class="font-display text-[32px] font-bold leading-tight">Privacy</h2>
-      <!-- The bot's privacy notice (~/dev/tally/PRIVACY.md, version 4), with tally for Afua.
-           shortcut: the highlighted blanks are still open in the notice itself; fill them when it is final,
-           and keep this in step with PRIVACY.md. -->
+    <div id="privacy" popover class="privacy">
+      <button type="button" popovertarget="privacy" popovertargetaction="hide" aria-label="Close" class="privacy-close">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <h2 class="text-[32px] leading-tight font-bold">Privacy</h2>
+      <!-- Mirrors PRIVACY.md in the bot repo. TODO: fill the highlighted blanks when the notice is final. -->
       <p class="mt-1 text-[14px] text-mute">Version 4</p>
-      <ul class="mt-6 grid gap-2.5 rounded-2xl bg-bubble/70 p-5 text-[15px] leading-snug sm:grid-cols-2">
+      <ul class="privacy-summary">
         <li><b>Only you see your money.</b> No ads, never sold, never shared with other users.</li>
         <li><b>Your amounts stay on our server.</b> Payees, notes, balances and SMS are never sent with a question.</li>
         <li><b>Nothing changes without a Yes.</b> You see every change first.</li>
