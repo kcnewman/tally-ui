@@ -29,7 +29,7 @@
             >ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span
           ><span aria-hidden="true">y</span></span
         >
-        <span class="rounded-full border border-brand/15 bg-white/70 px-3 py-1 text-[12.5px] font-medium text-brand">Early testing, invite only</span>
+        <span class="rounded-full border border-brand/15 bg-white/70 px-3 py-1 max-sm:hidden text-[12.5px] font-medium text-brand">Early testing, invite only</span>
       </header>
 
       <section class="relative mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] text-center md:px-10">
@@ -65,7 +65,7 @@
             Privacy
           </button>
         </div>
-        <p style="--d: 420ms" class="reveal mt-4 text-[13.5px] text-mute lg:mt-5">
+        <p style="--d: 420ms" class="reveal mt-4 text-[12px] whitespace-nowrap text-mute sm:text-[13.5px] lg:mt-5">
           Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">Ecobank</b>
         </p>
 
@@ -73,8 +73,8 @@
              so the whole recording is always in view; nothing is cropped. -->
         <div style="--d: 460ms; --rise: 80px" class="reveal relative mt-7 mb-5 min-h-0 w-full max-w-[1040px] flex-1 lg:mt-10">
           <div aria-hidden="true" class="absolute inset-x-[10%] top-[8%] bottom-0 rounded-full bg-[radial-gradient(closest-side,var(--color-glow),transparent)] blur-2xl"></div>
-          <!-- Faint tally marks (the logo's idea) filling the sides behind the demo. Desktop and tablet only. -->
-          <div aria-hidden="true" class="absolute -inset-x-[20%] -top-[6%] bottom-0 [mask-image:radial-gradient(closest-side,#000_35%,transparent)] max-md:hidden">
+          <!-- Faint tally marks (the logo's idea) filling the sides behind the demo. -->
+          <div aria-hidden="true" class="absolute -inset-x-[20%] -top-[6%] bottom-0 [mask-image:radial-gradient(closest-side,#000_35%,transparent)] max-md:-inset-x-6 max-md:[mask-image:linear-gradient(transparent,#000_15%,#000_80%,transparent)]">
             <div class="tally-marks size-full"></div>
           </div>
           <div class="relative flex h-full justify-center py-2">
@@ -127,10 +127,10 @@
                    Afua answers on the left): /summary and its reply, then a spending question and its answer.
                    Each fits fully beside the phone. -->
               <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-left text-[11px] leading-snug select-none md:hidden">
-                <div class="float left-[calc(100%+6px)] top-[3%] w-[98px] opacity-90" style="--t: 10s"><div class="msg rounded-2xl rounded-br-md bg-bubble px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">/summary<span class="mt-0.5 flex items-center justify-end gap-1 text-[9px] leading-none text-tick">1:15<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div></div>
-                <div class="float right-[calc(100%+6px)] top-[15%] w-[100px] opacity-90" style="--t: 9s"><div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div><div class="msg rounded-2xl bg-white px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><p class="font-semibold">Your money</p><p class="mt-0.5 text-mute">Balance</p><p class="text-[12.5px] font-bold">GH₵1,332</p><p class="text-[10px] text-mute">MoMo GH₵980<br />Bank GH₵352</p></div></div>
-                <div class="float left-[calc(100%+6px)] top-[44%] w-[98px] opacity-90" style="--t: 11s"><div class="msg rounded-2xl rounded-br-md bg-bubble px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">How much on food this month?<span class="mt-0.5 flex items-center justify-end gap-1 text-[9px] leading-none text-tick">1:16<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div></div>
-                <div class="float right-[calc(100%+6px)] top-[64%] w-[100px] opacity-90" style="--t: 8s"><div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div><div class="msg rounded-2xl bg-white px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div></div>
+                <div class="float left-[calc(100%+6px)] top-[3%] w-[98px] opacity-75" style="--t: 10s"><div class="msg rounded-2xl rounded-br-md bg-bubble px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">/summary<span class="mt-0.5 flex items-center justify-end gap-1 text-[9px] leading-none text-tick">1:15<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div></div>
+                <div class="float right-[calc(100%+6px)] top-[15%] w-[100px] opacity-75" style="--t: 9s"><div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div><div class="msg rounded-2xl bg-white px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><p class="font-semibold">Your money</p><p class="mt-0.5 text-mute">Balance</p><p class="text-[12.5px] font-bold">GH₵1,332</p><p class="text-[10px] text-mute">MoMo GH₵980<br />Bank GH₵352</p></div></div>
+                <div class="float left-[calc(100%+6px)] top-[44%] w-[98px] opacity-75" style="--t: 11s"><div class="msg rounded-2xl rounded-br-md bg-bubble px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">How much on food this month?<span class="mt-0.5 flex items-center justify-end gap-1 text-[9px] leading-none text-tick">1:16<svg aria-hidden="true" viewBox="0 0 14.5 9.5" class="h-[0.9em] w-auto" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5 4 8 9.5 1.5" /><path d="M6.2 6.2 8 8 13.5 1.5" /></svg></span></div></div>
+                <div class="float right-[calc(100%+6px)] top-[64%] w-[100px] opacity-75" style="--t: 8s"><div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3 py-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div><div class="msg rounded-2xl bg-white px-3 py-2 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div></div>
               </div>
 
               <!-- shortcut: placeholder until the recording exists. Swap the inner div for
