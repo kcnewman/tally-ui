@@ -20,7 +20,6 @@
   --color-todo: #fff1c2;
   --color-on-todo: #7a5b00;
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --shadow-card: 0 14px 34px -14px rgb(0 0 0 / 0.3);
 }
 
 @layer base {
@@ -43,8 +42,7 @@
     --color-tick: #8fd3b0;
     --color-todo: #46380f;
     --color-on-todo: #ffdc85;
-    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 34px -14px rgb(0 0 0 / 0.7);
-  }
+    }
 }
 
 @layer components {
@@ -146,27 +144,38 @@
     }
   }
 
-  /* Payment types under the actions, desktop only */
+  /* Headline */
 
-  .payment-types {
-    display: none;
-    margin-top: 0.75rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.375rem;
-    font-size: 12.5px;
-    color: color-mix(in srgb, var(--color-ink) 75%, transparent);
+  .word {
+    display: inline-block;
+    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 60ms) both;
+    --rise-distance: 0.5em;
   }
-  .payment-types li {
-    border-radius: 9999px;
-    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
-    padding: 0.25rem 0.625rem;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-brand) 12%, transparent);
+  .word:nth-child(2) {
+    --delay: 130ms;
   }
-  @media (width >= 48rem) {
-    .payment-types {
-      display: flex;
-    }
+  .word:nth-child(3) {
+    --delay: 200ms;
+  }
+  .word:nth-child(4) {
+    --delay: 270ms;
+  }
+  .word:nth-child(5) {
+    --delay: 340ms;
+  }
+  .struck {
+    position: relative;
+  }
+  .struck::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 0.055em;
+    border-radius: 1em;
+    background: currentColor;
+    rotate: -2deg;
+    transform-origin: 0 50%;
+    animation: grow 0.5s 0.9s cubic-bezier(0.6, 0, 0.3, 1) both;
   }
 
   /* Actions */
@@ -263,23 +272,115 @@
     }
   }
 
-  /* Demo: the phone with the chat around it */
+  @media (width < 48rem) and (height < 760px) {
+    .button-primary {
+      height: 3rem;
+    }
+  }
+
+  /* Demo: a phone rising from the bottom edge, with the chips that drive it */
 
   .demo {
     position: relative;
-    margin-top: 1.75rem;
-    margin-bottom: 1.25rem;
+    margin-top: 0.75rem;
     min-height: 0;
     width: 100%;
-    max-width: 1040px;
     flex: 1;
     display: flex;
-    justify-content: center;
-    padding-block: 0.5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .chips {
+    z-index: 1;
+    display: flex;
+    max-width: 100vw;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.25rem 1.5rem;
+    scrollbar-width: none;
+  }
+  .chips-side {
+    display: contents;
+  }
+  .chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    border-radius: 9999px;
+    background: var(--color-surface);
+    padding-inline: 0.875rem;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-brand) 16%, transparent);
+    outline: none;
+    transition:
+      translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 0.2s,
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .chip.is-playing {
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+  .chip:active,
+  .quick-replies button:active {
+    scale: 0.95;
+  }
+  .chip:focus-visible,
+  .quick-replies button:focus-visible,
+  .bubble-action:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-ink);
   }
   @media (width >= 64rem) {
     .demo {
-      margin-top: 2.5rem;
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template: 100% / 1fr auto 1fr;
+      align-items: stretch;
+      gap: 3.5rem;
+    }
+    .chips {
+      display: contents;
+    }
+    .chips-side {
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 2rem;
+    }
+    .chips-side:last-child {
+      grid-column: 3;
+      align-items: flex-start;
+    }
+    .phone-frame {
+      grid-area: 1 / 2;
+    }
+    .chip {
+      min-height: 3rem;
+      padding-inline: 1.25rem;
+      font-size: 16px;
+    }
+    .chips-side:first-child .chip:nth-child(even) {
+      margin-right: 2.5rem;
+    }
+    .chips-side:last-child .chip:nth-child(even) {
+      margin-left: 2.5rem;
+    }
+  }
+  @media (hover: hover) {
+    .chip:hover {
+      translate: 0 -2px;
+    }
+    .chip:not(.is-playing):hover,
+    .quick-replies button:hover {
+      background: var(--color-bubble);
     }
   }
   .demo-glow {
@@ -291,7 +392,7 @@
   }
   .demo-pattern {
     position: absolute;
-    inset: -6% -20% 0;
+    inset: -6% 0 0;
     mask-image: radial-gradient(closest-side, #000 35%, transparent);
   }
   .tally-marks {
@@ -313,29 +414,19 @@
   }
   .phone-frame {
     position: relative;
-    height: 100%;
-    aspect-ratio: 9 / 19.5;
-  }
-  @media (width < 48rem) {
-    .phone-frame {
-      height: min(100%, calc((100vw - 248px) * 19.5 / 9));
-    }
-  }
-  .phone-frame {
+    width: clamp(280px, 38svh, 460px);
+    max-width: 100%;
+    min-height: 0;
+    flex: 1;
     container-type: size;
   }
   .phone {
     position: absolute;
     inset: 0;
-    z-index: 10;
-    border-radius: 17.6cqw;
-    padding: 0.7cqw;
+    border-radius: 17.6cqw 17.6cqw 0 0;
+    padding: 0.7cqw 0.7cqw 0;
     background: linear-gradient(135deg, #dcdce0, #8e8e93 28%, #f2f2f5 50%, #8e8e93 72%, #c9c9ce);
-    box-shadow:
-      0 50px 90px -30px rgb(0 0 0 / 0.45),
-      0 18px 36px -18px rgb(0 0 0 / 0.3);
-    transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 2deg)) rotateX(calc(var(--my, 0) * -1.5deg));
-    transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 0 70px -20px rgb(0 0 0 / 0.4);
   }
   .phone::before,
   .phone::after {
@@ -345,30 +436,42 @@
     border-radius: 1cqw;
   }
   .phone::before {
-    top: 17%;
+    top: 36cqw;
     left: -0.8cqw;
-    height: 33%;
+    height: 70cqw;
     background: linear-gradient(#a1a1a6 0 18%, transparent 18% 27%, #a1a1a6 27% 60%, transparent 60% 67%, #a1a1a6 67%);
   }
   .phone::after {
-    top: 28%;
+    top: 60cqw;
     right: -0.8cqw;
-    height: 17%;
+    height: 36cqw;
     background: #a1a1a6;
   }
   .phone-screen {
     position: relative;
+    display: flex;
     height: 100%;
+    flex-direction: column;
     overflow: hidden;
     border: 1.8cqw solid #0b0b0c;
-    border-radius: 16.9cqw;
+    border-bottom: 0;
+    border-radius: 16.9cqw 16.9cqw 0 0;
     background: var(--color-surface);
+  }
+  .phone-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 22cqw;
+    background: linear-gradient(var(--color-surface) 55%, transparent);
+    pointer-events: none;
   }
   .phone-screen::before {
     content: "";
     position: absolute;
     top: 2.2cqw;
     left: 50%;
+    z-index: 1;
     width: 31cqw;
     height: 9.2cqw;
     translate: -50% 0;
@@ -377,78 +480,120 @@
   }
 
   .chat {
-    --side: 240px;
-    --gap: 14px;
-    position: absolute;
-    top: 0;
-    right: calc(-1 * (var(--side) + var(--gap)));
-    bottom: 32%;
-    left: calc(-1 * (var(--side) + var(--gap)));
-    clip-path: inset(0 -50vw -50vh -50vw);
     display: flex;
+    min-height: 0;
+    flex: 1;
     flex-direction: column;
     justify-content: flex-end;
-    font-size: 13px;
+    overflow: hidden;
+    padding-inline: 0.75rem;
+    font-size: 13.5px;
     line-height: 1.375;
     text-align: left;
-    pointer-events: none;
-    user-select: none;
-    transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 4px), 0);
-    transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .chat-compact {
-    --side: 112px;
-    --gap: 8px;
-    bottom: 12%;
-    font-size: 10.5px;
   }
   .chat-track {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: 0.5rem;
     will-change: transform;
   }
   .chat-message {
-    width: var(--side);
-    transition:
-      opacity 0.8s ease,
-      filter 0.8s ease;
-  }
-  .chat-message[data-age="1"] {
-    opacity: 0.75;
-  }
-  .chat-message[data-age="2"] {
-    opacity: 0.35;
-    filter: blur(1.5px);
-  }
-  .chat-message.is-leaving {
-    opacity: 0;
-    filter: blur(4px);
+    position: relative;
+    max-width: 88%;
   }
   .from-bot {
     align-self: flex-start;
   }
   .from-me {
-    display: flex;
     align-self: flex-end;
   }
-  .chat-compact .from-me > .bubble {
-    flex: 1;
+  .sms {
+    border-radius: 1rem;
+    background: var(--color-raised);
+    padding: 0.625rem 0.875rem;
+    font-size: 12px;
+    color: var(--color-mute);
+  }
+  .sms-from {
+    margin-bottom: 0.125rem;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .sms mark {
+    border-radius: 4px;
+    background: linear-gradient(var(--color-brand), var(--color-brand)) no-repeat 0 0 / 0% 100%;
+    color: inherit;
+    transition:
+      background-size 0.4s ease-out,
+      color 0.3s;
+  }
+  .sms mark ~ mark {
+    transition-delay: 0.25s;
+  }
+  .sms.is-read mark {
+    background-size: 100% 100%;
+    color: var(--color-on-brand);
+  }
+  .sms.is-folding {
+    position: absolute;
+    inset: 0 auto auto 0;
+    max-width: none;
+    transform-origin: 0 0;
+  }
+  .meter {
+    margin-block: 0.375rem;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-brand) 20%, transparent);
+  }
+  .meter::before {
+    content: "";
+    display: block;
+    width: var(--share);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-brand);
+    transform-origin: 0 0;
+    animation: grow 1s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  [data-count] {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+  .quick-replies {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.25rem max(0.875rem, env(safe-area-inset-bottom));
+  }
+  .quick-replies button {
+    min-height: 2.5rem;
+    border-radius: 9999px;
+    padding-inline: 0.625rem;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-brand);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-brand) 35%, transparent);
+    outline: none;
+    transition:
+      scale 0.2s,
+      background-color 0.2s;
   }
 
   .bubble {
     border-radius: 1rem;
-    background: var(--color-surface);
+    border-bottom-left-radius: 6px;
+    background: var(--color-soft);
     padding: 0.625rem 0.875rem;
-    box-shadow: var(--shadow-card);
   }
   .bubble-mine {
+    display: flow-root;
+    border-bottom-left-radius: 1rem;
     border-bottom-right-radius: 6px;
     background: var(--color-bubble);
     padding-block: 0.5rem;
-  }
-  .chat-compact .bubble {
-    padding: 0.5rem 0.75rem;
   }
 
   .bubble-time {
@@ -461,23 +606,18 @@
     line-height: 1;
     color: var(--color-tick);
   }
-  .chat-compact .bubble-time {
-    float: none;
-    display: flex;
-    justify-content: flex-end;
-    margin: 0.125rem 0 0;
-    font-size: 9px;
-  }
   .bubble-time svg {
     width: 1.5em;
     height: 0.9em;
   }
   .bubble-action {
+    width: 100%;
     margin-top: 0.25rem;
     border-radius: 0.75rem;
     background: var(--color-raised);
-    padding-block: 0.375rem;
+    min-height: 2.25rem;
     text-align: center;
+    outline: none;
     font-size: 12px;
     font-weight: 500;
     color: color-mix(in srgb, var(--color-ink) 60%, transparent);
@@ -486,9 +626,8 @@
     display: inline-flex;
     gap: 0.25rem;
     border-radius: 1rem;
-    background: var(--color-surface);
+    background: var(--color-soft);
     padding: 0.75rem 0.875rem;
-    box-shadow: var(--shadow-card);
   }
   .typing i {
     width: 6px;
@@ -694,6 +833,11 @@
       stroke-dashoffset: 1;
     }
   }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
   @keyframes shine {
     25%,
     100% {
@@ -713,9 +857,12 @@
 
   /* Reduced motion keeps the fades and drops all movement */
   @media (prefers-reduced-motion: reduce) {
-    .reveal {
+    .reveal,
+    .word {
       animation-name: fade-in;
     }
+    .meter::before,
+    .struck::after,
     .shine::after {
       animation: none;
     }

@@ -1,52 +1,114 @@
-const TYPING_MS = 1200;
-const FADE_MS = 800;
+import { countUp } from "./count-up.js";
+
+const REPLY_AFTER_MS = 350;
+const TYPING_MS = 900;
+const SMS_READ_AFTER_MS = 700;
+const SMS_FOLD_AFTER_MS = 1300;
+const FOLD_MS = 550;
 const SPRING_MS = 900;
 const SPRING = springCurve({ damping: 0.82, frequency: 1.6 });
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function playChat(chat, script) {
+export function createChat(chat, scenes) {
   const track = document.createElement("div");
   track.className = "chat-track";
   chat.append(track);
+  const conversation = { chat, track, offset: 0, startedAt: 0, slide: null };
 
-  const messages = [...script.content.children];
-  const conversation = { chat, track, offset: 0, slide: null };
-
-  for (let i = 0; ; i = (i + 1) % messages.length) {
-    const message = messages[i].cloneNode(true);
-    await wait(Number(message.dataset.pause));
-    if (message.hasAttribute("data-typing")) {
-      const typing = typingBubble();
-      add(conversation, typing, () => track.append(typing));
-      await wait(TYPING_MS);
-      add(conversation, message, () => typing.replaceWith(message));
-    } else {
-      add(conversation, message, () => track.append(message));
+  return async function play(name, signal) {
+    const messages = [...scenes.content.querySelector(`[data-scene="${name}"]`).children].map(prepare);
+    for (let i = 0; i < messages.length; i++) {
+      const message = messages[i];
+      if (message.classList.contains("sms")) await readSms(conversation, message, messages[++i], signal);
+      else if (message.classList.contains("from-bot")) await reply(conversation, message, signal);
+      else add(conversation, message, () => track.append(message));
     }
-  }
+  };
 }
 
-function typingBubble() {
-  const message = document.createElement("div");
-  message.className = "chat-message from-bot";
-  message.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>';
+export function wait(ms, signal) {
+  return new Promise((resolve, reject) => {
+    signal.throwIfAborted();
+    const timer = setTimeout(resolve, ms);
+    signal.addEventListener("abort", () => (clearTimeout(timer), reject(signal.reason)), { once: true });
+  });
+}
+
+function prepare(template) {
+  const message = template.cloneNode(true);
+  const now = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  for (const time of message.querySelectorAll("time")) time.textContent = now;
   return message;
 }
 
+async function reply(conversation, message, signal) {
+  const { track } = conversation;
+  const typing = document.createElement("div");
+  typing.className = "chat-message from-bot";
+  typing.setAttribute("aria-hidden", "true");
+  typing.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>';
+
+  try {
+    await wait(REPLY_AFTER_MS, signal);
+    add(conversation, typing, () => track.append(typing));
+    await wait(TYPING_MS, signal);
+  } catch (error) {
+    typing.remove();
+    throw error;
+  }
+  add(conversation, message, () => typing.replaceWith(message));
+  countAmounts(message);
+}
+
+async function readSms(conversation, sms, card, signal) {
+  add(conversation, sms, () => conversation.track.append(sms));
+  try {
+    await wait(SMS_READ_AFTER_MS, signal);
+    sms.classList.add("is-read");
+    await wait(SMS_FOLD_AFTER_MS, signal);
+  } finally {
+    fold(sms, card);
+  }
+}
+
+function fold(sms, card) {
+  const { offsetWidth: width, offsetHeight: height } = sms;
+  sms.replaceWith(card);
+  countAmounts(card);
+  if (reducedMotion) return;
+
+  const timing = { duration: FOLD_MS, easing: "cubic-bezier(0.4, 0, 0.2, 1)" };
+  card.animate([{ height: `${height}px` }, { height: `${card.offsetHeight}px` }], timing);
+  for (const part of card.children) part.animate([{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], timing);
+
+  sms.setAttribute("aria-hidden", "true");
+  sms.classList.add("is-folding");
+  sms.style.width = `${width}px`;
+  card.append(sms);
+  sms.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(0.8, 0.4)" }], { ...timing, fill: "forwards" }).onfinish = () => sms.remove();
+}
+
+function countAmounts(message) {
+  if (!reducedMotion) for (const amount of message.querySelectorAll("[data-count]")) countUp(amount);
+}
+
 function add(conversation, message, change) {
-  const { chat, track } = conversation;
+  const { track } = conversation;
   const heightBefore = track.offsetHeight;
   change();
   const rise = track.offsetHeight - heightBefore;
 
-  const current = [...track.children].filter((el) => !el.classList.contains("is-leaving")).reverse();
-  current.forEach((el, age) => (el.dataset.age = Math.min(age, 2)));
-  makeRoom(current, chat.clientHeight, parseFloat(getComputedStyle(track).rowGap));
-
-  message.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "ease-out" });
+  message.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
   if (!reducedMotion && rise) slide(conversation, rise);
+  setTimeout(() => dropHidden(conversation), SPRING_MS);
+}
+
+function dropHidden({ chat, track }) {
+  const top = chat.getBoundingClientRect().top;
+  for (const message of [...track.children]) {
+    if (message.getBoundingClientRect().bottom < top) message.remove();
+  }
 }
 
 function slide(conversation, rise) {
@@ -64,19 +126,6 @@ function currentOffset({ slide, offset, startedAt }) {
   if (!slide || slide.playState === "finished") return 0;
   const step = Math.min(SPRING.length - 1, Math.round(((performance.now() - startedAt) / SPRING_MS) * (SPRING.length - 1)));
   return offset * (1 - SPRING[step]);
-}
-
-function makeRoom(newestFirst, room, gap) {
-  let used = -gap;
-  for (const el of newestFirst) {
-    used += el.offsetHeight + gap;
-    if (used > room && el !== newestFirst[0]) fadeOut(el);
-  }
-}
-
-function fadeOut(el) {
-  el.classList.add("is-leaving");
-  setTimeout(() => el.remove(), FADE_MS);
 }
 
 function springCurve({ damping, frequency, steps = 60 }) {

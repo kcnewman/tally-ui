@@ -1,6 +1,6 @@
-import { playChat } from "./chat.js";
+import { setUpDemo } from "./demo.js";
+import { redrawOnHover } from "./logo.js";
 import { polyfillPopovers, supportsPopover } from "./popover-fallback.js";
-import { followPointer, redrawOnHover } from "./pointer-depth.js";
 import { setUpPhoneQr } from "./phone-qr.js";
 import { setUpThemeToggle } from "./theme.js";
 
@@ -11,12 +11,10 @@ if (!supportsPopover()) polyfillPopovers();
 
 setUpThemeToggle(document.querySelector(".theme-toggle"), { animate: !reducedMotion });
 
-const chatScript = document.getElementById("chat-script");
-for (const chat of document.querySelectorAll(".chat")) playChat(chat, chatScript);
+setUpDemo(document.querySelector(".demo"), document.getElementById("scenes"));
 
 setUpPhoneQr(document.getElementById("phone-qr"), document.querySelector(".button-primary"));
 
 if (finePointer && !reducedMotion) {
-  followPointer();
   for (const logo of document.querySelectorAll(".logo")) redrawOnHover(logo);
 }
