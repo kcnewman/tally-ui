@@ -146,20 +146,18 @@
       popover
       class="m-auto max-h-[85svh] w-[min(680px,calc(100vw-32px))] overflow-y-auto overscroll-contain rounded-3xl bg-white p-7 text-ink shadow-2xl backdrop:bg-black/40 sm:p-10"
     >
-      <div class="flex items-start justify-between gap-6">
-        <h2 class="font-display text-[32px] font-bold leading-tight">Privacy</h2>
-        <button
-          type="button"
-          popovertarget="privacy"
-          popovertargetaction="hide"
-          aria-label="Close"
-          class="sticky top-0 z-10 grid size-10 shrink-0 place-items-center rounded-full bg-soft shadow-[0_0_0_6px_#fff] outline-none transition hover:bg-line focus-visible:ring-2 focus-visible:ring-ink"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
-      </div>
+      <button
+            type="button"
+            popovertarget="privacy"
+            popovertargetaction="hide"
+            aria-label="Close"
+            class="sticky top-0 z-10 float-right ml-4 grid size-10 shrink-0 place-items-center rounded-full bg-soft shadow-[0_0_0_6px_#fff] outline-none transition hover:bg-line focus-visible:ring-2 focus-visible:ring-ink"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+      <h2 class="font-display text-[32px] font-bold leading-tight">Privacy</h2>
       <!-- The bot's privacy notice (~/dev/tally/PRIVACY.md, version 4), with tally for Afua.
            shortcut: the highlighted blanks are still open in the notice itself; fill them when it is final,
            and keep this in step with PRIVACY.md. -->
