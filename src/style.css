@@ -7,24 +7,24 @@
   --color-mute: #6e6e73;
   --color-line: #e8e8ed;
   --color-soft: #f5f5f7;
-  /* The brand colours: Latte (gentle brown). The button, the logo, your chat messages and the glow. */
-  --color-page: #fcf9f5;
-  --color-brand: #8a6449; /* the Try now button */
+  /* The brand colours: Sage (gentle green). The button, the logo, your chat messages and the glow. */
+  --color-page: #f7faf7;
+  --color-brand: #3d7a5b; /* the Try now button and the logo */
   --color-on-brand: #ffffff;
-  --color-glow: #f3e6d8; /* the glow behind the phone */
-  --color-bubble: #f1e5d8; /* your messages in the chat */
-  --color-tick: #8a6449; /* their time and read ticks */
+  --color-glow: #e0efe5; /* the glow behind the phone */
+  --color-bubble: #e2efe6; /* your messages in the chat */
+  --color-tick: #3d7a5b; /* their time and read ticks */
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans);
 }
 
-/* Sage (gentle green), the runner-up: open the page with ?theme=sage to compare. */
-:root[data-theme="sage"] {
-  --color-page: #f7faf7;
-  --color-brand: #3d7a5b;
-  --color-glow: #e0efe5;
-  --color-bubble: #e2efe6;
-  --color-tick: #3d7a5b;
+/* Latte (gentle brown), the runner-up: open the page with ?theme=latte to compare. */
+:root[data-theme="latte"] {
+  --color-page: #fcf9f5;
+  --color-brand: #8a6449;
+  --color-glow: #f3e6d8;
+  --color-bubble: #f1e5d8;
+  --color-tick: #8a6449;
 }
 
 body {
