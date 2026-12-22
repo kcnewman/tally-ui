@@ -69,9 +69,10 @@
     overflow: hidden;
     margin-bottom: -0.2em;
     padding-bottom: 0.2em;
+    padding-inline: 0.06em;
     vertical-align: bottom;
+    font-style: italic;
     color: var(--color-brand);
-    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .word-swap::before {
     content: "\200b";
@@ -81,14 +82,17 @@
     top: 0;
     left: 50%;
     white-space: nowrap;
-    translate: -50% 110%;
+    translate: -50% -110%;
     transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .word-swap > span:not(.is-active, .is-leaving) {
+    transition: none;
   }
   .word-swap > .is-active {
     translate: -50% 0;
   }
   .word-swap > .is-leaving {
-    translate: -50% -110%;
+    translate: -50% 110%;
   }
 
   /* Payment types under the actions, desktop only */
@@ -322,47 +326,57 @@
   }
 
   .chat {
+    --side: 240px;
     --gap: 14px;
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: calc(-1 * (var(--side) + var(--gap)));
+    bottom: 32%;
+    left: calc(-1 * (var(--side) + var(--gap)));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.625rem;
     font-size: 13px;
     line-height: 1.375;
     text-align: left;
     pointer-events: none;
     user-select: none;
-    opacity: 0.9;
-  }
-  .chat-compact {
-    --gap: 6px;
-    font-size: 11px;
-    opacity: 0.75;
-  }
-  .chat-message {
-    position: absolute;
-    animation: drift 10s ease-in-out infinite alternate;
     transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--my, 0) * 4px), 0);
     transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .chat-message:nth-child(3n + 1) {
-    animation-duration: 9s;
+  .chat-compact {
+    --side: 100px;
+    --gap: 6px;
+    font-size: 11px;
   }
-  .chat-message:nth-child(3n + 2) {
-    animation-duration: 11s;
+  .chat-message {
+    width: var(--side);
+    transition:
+      opacity 0.5s,
+      filter 0.5s;
+  }
+  .chat-message[data-age="1"] {
+    opacity: 0.8;
+  }
+  .chat-message[data-age="2"] {
+    opacity: 0.4;
+    filter: blur(1.5px);
+  }
+  .chat-message.is-leaving {
+    opacity: 0;
+    filter: blur(4px);
   }
   .from-bot {
-    right: calc(100% + var(--gap));
-    width: 232px;
+    align-self: flex-start;
   }
   .from-me {
-    left: calc(100% + var(--gap));
+    align-self: flex-end;
     width: max-content;
-    max-width: 270px;
-  }
-  .chat-compact .from-bot {
-    width: 100px;
+    max-width: var(--side);
   }
   .chat-compact .from-me {
-    width: 98px;
+    width: var(--side);
   }
 
   .bubble {
@@ -411,17 +425,12 @@
     color: color-mix(in srgb, var(--color-ink) 60%, transparent);
   }
   .typing {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: flex;
+    display: inline-flex;
     gap: 0.25rem;
     border-radius: 1rem;
     background: #fff;
     padding: 0.75rem 0.875rem;
     box-shadow: var(--shadow-card);
-    opacity: 0;
-    transition: opacity 0.2s;
   }
   .typing i {
     width: 6px;
@@ -435,22 +444,6 @@
   }
   .typing i:nth-child(3) {
     animation-delay: 0.3s;
-  }
-
-  /* chat.js adds .is-live, then .is-typing and .is-shown per message */
-  .chat.is-live .chat-message > :not(.typing) {
-    opacity: 0;
-    transform: translateY(12px) scale(0.94);
-    transition:
-      opacity 0.45s ease-out,
-      transform 0.45s ease-out;
-  }
-  .chat.is-live .chat-message.is-shown > :not(.typing) {
-    opacity: 1;
-    transform: none;
-  }
-  .chat-message.is-typing .typing {
-    opacity: 1;
   }
 
   /* Dialogs: privacy notice and phone QR */
@@ -635,11 +628,6 @@
       opacity: 0;
     }
   }
-  @keyframes drift {
-    to {
-      translate: 0 -14px;
-    }
-  }
   @keyframes draw {
     from {
       stroke-dashoffset: 1;
@@ -671,12 +659,8 @@
     .word-swap > span {
       transition: none;
     }
-    .chat-message,
     .shine::after {
       animation: none;
-    }
-    .chat.is-live .chat-message > :not(.typing) {
-      transform: none;
     }
     .dialog,
     .dialog::backdrop {

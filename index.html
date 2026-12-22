@@ -60,46 +60,8 @@
           <div class="demo-glow" aria-hidden="true"></div>
           <div class="demo-pattern" aria-hidden="true"><div class="tally-marks"></div></div>
           <div class="phone-frame">
-            <div class="chat chat-full max-md:hidden short:hidden" aria-hidden="true">
-          <div class="chat-message from-bot" style="top: 2%">
-            <div class="typing"><i></i><i></i><i></i></div>
-            <div class="bubble"><p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p><p class="text-mute italic">Paid · 1:12 PM</p></div>
-            <div class="bubble-action">🏷 What for?</div>
-          </div>
-          <div class="chat-message from-me" style="top: 13%">
-            <div class="bubble bubble-mine">food, lunch with Kofi<span class="bubble-time">1:13<svg><use href="#tick" /></svg></span></div>
-          </div>
-          <div class="chat-message from-me" style="top: 30%">
-            <div class="bubble bubble-mine">How much did I spend on food this month?<span class="bubble-time">1:14<svg><use href="#tick" /></svg></span></div>
-          </div>
-          <div class="chat-message from-bot" style="top: 36%">
-            <div class="typing"><i></i><i></i><i></i></div>
-            <div class="bubble">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div>
-          </div>
-          <div class="chat-message from-me" style="top: 56%">
-            <div class="bubble bubble-mine">Show me this month's summary<span class="bubble-time">1:15<svg><use href="#tick" /></svg></span></div>
-          </div>
-          <div class="chat-message from-bot" style="top: 60%">
-            <div class="typing"><i></i><i></i><i></i></div>
-            <div class="bubble"><p class="font-semibold">Your money 📊 December</p><p class="mt-1 text-mute">In <b class="text-ink">GH₵4,250</b> · Out <b class="text-ink">GH₵2,918</b></p><p class="text-mute">Fees <b class="text-ink">GH₵23</b></p></div>
-          </div>
-            </div>
-            <div class="chat chat-compact md:tall:hidden" aria-hidden="true">
-          <div class="chat-message from-me" style="top: 3%">
-            <div class="bubble bubble-mine">/summary<span class="bubble-time">1:15<svg><use href="#tick" /></svg></span></div>
-          </div>
-          <div class="chat-message from-bot" style="top: 15%">
-            <div class="typing"><i></i><i></i><i></i></div>
-            <div class="bubble"><p class="font-semibold">Your money</p><p class="mt-0.5 text-mute">Balance</p><p class="text-[12.5px] font-bold">GH₵1,332</p><p class="text-[10px] text-mute">MoMo GH₵980<br />Bank GH₵352</p></div>
-          </div>
-          <div class="chat-message from-me" style="top: 44%">
-            <div class="bubble bubble-mine">How much on food this month?<span class="bubble-time">1:16<svg><use href="#tick" /></svg></span></div>
-          </div>
-          <div class="chat-message from-bot" style="top: 64%">
-            <div class="typing"><i></i><i></i><i></i></div>
-            <div class="bubble">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div>
-          </div>
-            </div>
+            <div class="chat chat-full max-md:hidden short:hidden" aria-hidden="true"></div>
+            <div class="chat chat-compact md:tall:hidden" aria-hidden="true"></div>
 
             <!-- TODO: replace the placeholder with <video src="..." autoplay muted loop playsinline class="size-full object-cover"></video> -->
             <div class="phone">
@@ -116,6 +78,27 @@
         </div>
       </section>
     </main>
+
+    <template id="chat-script">
+      <div class="chat-message from-bot"><div class="bubble"><p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p><p class="text-mute italic">Paid · 1:12 PM</p></div><div class="bubble-action">🏷 What for?</div></div>
+      <div class="chat-message from-me"><div class="bubble bubble-mine">food, lunch with Kofi<span class="bubble-time">1:13<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot"><div class="bubble">Filed under 🍲 Food ✅</div></div>
+      <div class="chat-message from-bot"><div class="bubble"><p><span class="text-mute">#43 · </span>💸 <b>GH₵32.00</b> – Bolt</p><p class="text-mute italic">Paid · 2:05 PM</p></div><div class="bubble-action">🏷 What for?</div></div>
+      <div class="chat-message from-me"><div class="bubble bubble-mine">transport<span class="bubble-time">2:06<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot"><div class="bubble">Filed under 🚕 Transport ✅</div></div>
+      <div class="chat-message from-me"><div class="bubble bubble-mine">How much did I spend on food this month?<span class="bubble-time">2:10<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot"><div class="bubble">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div></div>
+      <div class="chat-message from-me"><div class="bubble bubble-mine">set my food budget to 500<span class="bubble-time">2:11<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot"><div class="bubble">Budget set: 🍲 Food, <b>GH₵500.00</b> 💰</div><div class="bubble-action">↩️ Undo</div></div>
+      <div class="chat-message from-bot"><div class="bubble"><p><span class="text-mute">#44 · </span>💰 <b>GH₵1,200.00</b> – Kwame Mensah</p><p class="text-mute italic">Received · 4:30 PM</p></div></div>
+      <div class="chat-message from-me"><div class="bubble bubble-mine">What was my biggest payment last week?<span class="bubble-time">4:41<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot"><div class="bubble"><b>Biggest:</b> Melcom – GH₵640.00 on 14 Dec</div></div>
+      <div class="chat-message from-bot"><div class="bubble">Heads up 👀 You've used 80% of your 🍲 Food budget: GH₵400.00 of GH₵500.00.</div></div>
+      <div class="chat-message from-me"><div class="bubble bubble-mine">/owed<span class="bubble-time">6:02<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Who owes you 🤝</p><p><b>Ama</b> owes you GH₵50.00</p></div></div>
+      <div class="chat-message from-me"><div class="bubble bubble-mine">/summary<span class="bubble-time">6:03<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Your money 📊</p><p><b>Money in:</b> GH₵4,250.00</p><p><b>Money out:</b> GH₵2,918.00</p><p><b>Balance:</b> GH₵1,332.00</p></div></div>
+    </template>
 
     <div id="phone-qr" popover class="dialog dialog-small">
       <button type="button" popovertarget="phone-qr" popovertargetaction="hide" aria-label="Close" class="dialog-close">
