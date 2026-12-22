@@ -1,5 +1,4 @@
 const TYPING_MS = 1200;
-const VISIBLE = 3;
 const FADE_MS = 800;
 const SPRING_MS = 900;
 const SPRING = springCurve({ damping: 0.82, frequency: 1.6 });
@@ -12,9 +11,8 @@ export async function playChat(chat, script) {
   track.className = "chat-track";
   chat.append(track);
 
-  const visible = Number(chat.dataset.visible ?? VISIBLE);
   const messages = [...script.content.children];
-  const conversation = { track, visible, offset: 0, slide: null };
+  const conversation = { chat, track, offset: 0, slide: null };
 
   for (let i = 0; ; i = (i + 1) % messages.length) {
     const message = messages[i].cloneNode(true);
@@ -38,16 +36,14 @@ function typingBubble() {
 }
 
 function add(conversation, message, change) {
-  const { track, visible } = conversation;
+  const { chat, track } = conversation;
   const heightBefore = track.offsetHeight;
   change();
   const rise = track.offsetHeight - heightBefore;
 
   const current = [...track.children].filter((el) => !el.classList.contains("is-leaving")).reverse();
-  current.forEach((el, age) => {
-    el.dataset.age = age;
-    if (age >= visible) fadeOut(el);
-  });
+  current.forEach((el, age) => (el.dataset.age = Math.min(age, 2)));
+  makeRoom(current, chat.clientHeight, parseFloat(getComputedStyle(track).rowGap));
 
   message.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "ease-out" });
   if (!reducedMotion && rise) slide(conversation, rise);
@@ -68,6 +64,14 @@ function currentOffset({ slide, offset, startedAt }) {
   if (!slide || slide.playState === "finished") return 0;
   const step = Math.min(SPRING.length - 1, Math.round(((performance.now() - startedAt) / SPRING_MS) * (SPRING.length - 1)));
   return offset * (1 - SPRING[step]);
+}
+
+function makeRoom(newestFirst, room, gap) {
+  let used = -gap;
+  for (const el of newestFirst) {
+    used += el.offsetHeight + gap;
+    if (used > room && el !== newestFirst[0]) fadeOut(el);
+  }
 }
 
 function fadeOut(el) {

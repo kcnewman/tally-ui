@@ -61,40 +61,6 @@
     stroke-width: 0.045em;
   }
 
-  /* Headline */
-
-  .word-swap {
-    position: relative;
-    display: inline-block;
-    overflow: hidden;
-    margin-bottom: -0.2em;
-    padding-bottom: 0.2em;
-    padding-inline: 0.06em;
-    vertical-align: bottom;
-    font-style: italic;
-    color: var(--color-brand);
-  }
-  .word-swap::before {
-    content: "\200b";
-  }
-  .word-swap > span {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    white-space: nowrap;
-    translate: -50% -160%;
-    transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .word-swap > span:not(.is-active, .is-leaving) {
-    transition: none;
-  }
-  .word-swap > .is-active {
-    translate: -50% 0;
-  }
-  .word-swap > .is-leaving {
-    translate: -50% 160%;
-  }
-
   /* Payment types under the actions, desktop only */
 
   .payment-types {
@@ -378,12 +344,11 @@
     align-self: flex-start;
   }
   .from-me {
+    display: flex;
     align-self: flex-end;
-    width: max-content;
-    max-width: var(--side);
   }
-  .chat-compact .from-me {
-    width: var(--side);
+  .chat-compact .from-me > .bubble {
+    flex: 1;
   }
 
   .bubble {
@@ -662,10 +627,6 @@
   @media (prefers-reduced-motion: reduce) {
     .reveal {
       animation-name: fade-in;
-    }
-    .word-swap,
-    .word-swap > span {
-      transition: none;
     }
     .shine::after {
       animation: none;
