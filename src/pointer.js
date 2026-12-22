@@ -1,4 +1,4 @@
-const CLICKABLE = ".chip";
+const CLICKABLE = "a, button";
 
 export function setUpTracker(tracker, spotlight) {
   const moveTo = (element, x, y) => {
@@ -11,6 +11,7 @@ export function setUpTracker(tracker, spotlight) {
     moveTo(tracker, clientX, clientY);
     const page = spotlight.getBoundingClientRect();
     moveTo(spotlight, clientX - page.left, clientY - page.top);
+    tracker.getBoundingClientRect(); // place the ring before it can glide, so it appears at the mouse
     tracker.classList.add("is-visible");
     spotlight.classList.add("is-visible");
     tracker.classList.toggle("is-clickable", Boolean(target.closest?.(CLICKABLE)));

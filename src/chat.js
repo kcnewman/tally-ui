@@ -61,7 +61,7 @@ async function reply(conversation, message, signal) {
 }
 
 async function showNotice(screen, notice, signal) {
-  const hidden = reducedMotion ? { opacity: 0 } : { opacity: 0, transform: "translateY(-120%) scale(0.92)" };
+  const hidden = reducedMotion ? { opacity: 0 } : { opacity: 0, transform: "translateY(-1.75rem) scale(0.3, 0.2)" };
   const shown = { opacity: 1, transform: "none" };
   screen.append(notice);
   notice.animate([hidden, shown], { duration: NOTICE_MS, easing: "cubic-bezier(0.2, 0.9, 0.3, 1.1)" });

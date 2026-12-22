@@ -20,6 +20,14 @@ export function setUpThemeToggle(button, { animate }) {
     const { left, top, width, height } = button.getBoundingClientRect();
     root.style.setProperty("--reveal-x", `${left + width / 2}px`);
     root.style.setProperty("--reveal-y", `${top + height / 2}px`);
-    document.startViewTransition(toggle);
+    // A quick second click cuts the first spread short, which rejects its promise
+    document.startViewTransition(toggle).ready.catch(() => {});
+  });
+
+  // While the new theme spreads, clicks land on <html> instead of the button under them
+  root.addEventListener("click", ({ target, clientX, clientY }) => {
+    if (target !== root) return;
+    const { left, right, top, bottom } = button.getBoundingClientRect();
+    if (clientX >= left && clientX <= right && clientY >= top && clientY <= bottom) button.click();
   });
 }

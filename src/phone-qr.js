@@ -7,12 +7,8 @@ export function setUpPhoneQr(dialog, tryNowLink) {
   link.textContent = url.replace("https://", "");
 
   const opener = document.querySelector(`[popovertarget="${dialog.id}"]`);
-  opener.addEventListener(
-    "click",
-    async () => {
-      const { renderSVG } = await import("uqr");
-      dialog.querySelector(".qr-code").innerHTML = renderSVG(url, { border: 0, blackColor: "#0c0c0d" });
-    },
-    { once: true },
-  );
+  if (!opener.offsetWidth) return; // phones open Telegram directly
+  import("uqr").then(({ renderSVG }) => {
+    dialog.querySelector(".qr-code").innerHTML = renderSVG(url, { border: 0, blackColor: "#0c0c0d" });
+  });
 }
