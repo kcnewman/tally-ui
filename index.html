@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tally · Know where your money goes</title>
+    <meta name="description" content="tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
+    <meta name="theme-color" content="#f7faf7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="tally · Know where your money goes" />
+    <meta property="og:description" content="tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
+    <!-- TODO: use the absolute URL once the site has a domain -->
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="tick" viewBox="0 0 14.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 5 4 8 9.5 1.5" />
+        <path d="M6.2 6.2 8 8 13.5 1.5" />
+      </symbol>
+    </svg>
+
+    <main class="relative flex h-svh min-h-[560px] flex-col overflow-hidden">
+      <header class="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
+        <span class="logo text-[30px] text-brand" role="img" aria-label="tally">
+          <span aria-hidden="true">ta</span><span aria-hidden="true" class="logo-ll">ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span aria-hidden="true">y</span>
+        </span>
+      </header>
+
+      <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] text-center md:px-10">
+        <h1 class="reveal text-[44px] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-[64px] lg:text-[clamp(56px,9.4svh,84px)]" style="--delay: 100ms">
+          Know where your <span class="text-brand italic">money</span> goes.
+        </h1>
+        <p class="reveal mt-4 max-w-[520px] text-[17px] leading-relaxed text-mute sm:text-[19px] lg:max-w-[860px]" style="--delay: 220ms">
+          tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram.
+        </p>
+
+        <div class="reveal relative z-30 mt-6 flex items-center gap-6 lg:mt-7" style="--delay: 340ms">
+          <!-- TODO: set href to the bot's t.me link -->
+          <a href="#" class="button-primary shine">Try now</a>
+          <button type="button" popovertarget="phone-qr" class="icon-button" aria-label="Open on your phone" title="Open on your phone">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18v2M18 14h2" /></svg>
+          </button>
+          <button type="button" popovertarget="privacy" class="link-button">Privacy</button>
+        </div>
+
+        <p class="reveal mt-3 text-[12px] whitespace-nowrap text-mute sm:text-[13.5px]" style="--delay: 420ms">
+          Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">Ecobank</b>
+        </p>
+        <ul class="reveal payment-types short:hidden" style="--delay: 440ms" aria-label="Payment types tally reads"><li>💸 Payments</li><li>💸 Transfers</li><li>💰 Money in</li><li>🧾 Airtime &amp; bills</li><li>🏧 Cash in and out</li><li>🔁 Own transfers</li><li>💸 Fees</li></ul>
+
+        <div class="reveal demo" style="--delay: 460ms; --rise-distance: 80px">
+          <div class="demo-glow" aria-hidden="true"></div>
+          <div class="demo-pattern" aria-hidden="true"><div class="tally-marks"></div></div>
+          <div class="phone-frame">
+            <div class="chat chat-full max-md:hidden short:hidden" aria-hidden="true"></div>
+            <div class="chat chat-compact md:tall:hidden" aria-hidden="true"></div>
+
+            <!-- TODO: replace the placeholder with <video src="..." autoplay muted loop playsinline class="size-full object-cover"></video> -->
+            <div class="phone">
+              <div class="phone-screen grid place-items-center text-center">
+                <div>
+                  <span class="mx-auto grid size-12 place-items-center rounded-full bg-soft">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="ml-0.5 size-5" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+                  </span>
+                  <p class="mt-3 px-4 text-[14px] text-mute">Demo video coming soon</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="chat-script">
+      <div class="chat-message from-bot" data-pause="2500"><div class="bubble"><p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p><p class="text-mute italic">Paid · 1:12 PM</p></div><div class="bubble-action">🏷 What for?</div></div>
+      <div class="chat-message from-me" data-pause="2600"><div class="bubble bubble-mine">food, lunch with Kofi<span class="bubble-time">1:13<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot" data-pause="500" data-typing><div class="bubble">Filed under 🍲 Food ✅</div></div>
+      <div class="chat-message from-bot" data-pause="4200"><div class="bubble"><p><span class="text-mute">#43 · </span>💸 <b>GH₵32.00</b> – Bolt</p><p class="text-mute italic">Paid · 2:05 PM</p></div><div class="bubble-action">🏷 What for?</div></div>
+      <div class="chat-message from-me" data-pause="2200"><div class="bubble bubble-mine">transport<span class="bubble-time">2:06<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot" data-pause="500" data-typing><div class="bubble">Filed under 🚕 Transport ✅</div></div>
+      <div class="chat-message from-me" data-pause="3800"><div class="bubble bubble-mine">How much did I spend on food this month?<span class="bubble-time">2:10<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot" data-pause="600" data-typing><div class="bubble">You spent <b>GH₵412.50</b> on 🍲 Food this month.</div></div>
+      <div class="chat-message from-me" data-pause="3000"><div class="bubble bubble-mine">set my food budget to 500<span class="bubble-time">2:11<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot" data-pause="600" data-typing><div class="bubble">Budget set: 🍲 Food, <b>GH₵500.00</b> 💰</div><div class="bubble-action">↩️ Undo</div></div>
+      <div class="chat-message from-bot" data-pause="4500"><div class="bubble"><p><span class="text-mute">#44 · </span>💰 <b>GH₵1,200.00</b> – Kwame Mensah</p><p class="text-mute italic">Received · 4:30 PM</p></div></div>
+      <div class="chat-message from-me" data-pause="3400"><div class="bubble bubble-mine">What was my biggest payment last week?<span class="bubble-time">4:41<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot" data-pause="700" data-typing><div class="bubble"><b>Biggest:</b> Melcom – GH₵640.00 on 14 Dec</div></div>
+      <div class="chat-message from-bot" data-pause="4600"><div class="bubble">Heads up 👀 You've used 80% of your 🍲 Food budget: GH₵400.00 of GH₵500.00.</div></div>
+      <div class="chat-message from-me" data-pause="3600"><div class="bubble bubble-mine">/owed<span class="bubble-time">6:02<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot" data-pause="500" data-typing><div class="bubble"><p class="font-semibold">Who owes you 🤝</p><p><b>Ama</b> owes you GH₵50.00</p></div></div>
+      <div class="chat-message from-me" data-pause="3000"><div class="bubble bubble-mine">/summary<span class="bubble-time">6:03<svg><use href="#tick" /></svg></span></div></div>
+      <div class="chat-message from-bot" data-pause="600" data-typing><div class="bubble"><p class="font-semibold">Your money 📊</p><p><b>Money in:</b> GH₵4,250.00</p><p><b>Money out:</b> GH₵2,918.00</p><p><b>Balance:</b> GH₵1,332.00</p></div></div>
+    </template>
+
+    <div id="phone-qr" popover class="dialog dialog-small">
+      <button type="button" popovertarget="phone-qr" popovertargetaction="hide" aria-label="Close" class="dialog-close">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <h2 class="text-[22px] leading-tight font-bold">Open on your phone</h2>
+      <p class="mt-1 text-[15px] text-mute">tally reads the SMS on your phone, so it lives there.</p>
+      <div class="qr-code" aria-hidden="true"></div>
+      <p class="text-[13px] text-mute">Scan with your camera, or open the link</p>
+      <a class="qr-link"></a>
+    </div>
+
+    <div id="privacy" popover class="dialog">
+      <button type="button" popovertarget="privacy" popovertargetaction="hide" aria-label="Close" class="dialog-close">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <h2 class="text-[32px] leading-tight font-bold">Privacy</h2>
+      <!-- Mirrors PRIVACY.md in the bot repo. TODO: fill the highlighted blanks when the notice is final. -->
+      <p class="mt-1 text-[14px] text-mute">Version 4</p>
+      <ul class="privacy-summary">
+        <li><b>Only you see your money.</b> No ads, never sold, never shared with other users.</li>
+        <li><b>Your amounts stay on our server.</b> Payees, notes, balances and SMS are never sent with a question.</li>
+        <li><b>Nothing changes without a Yes.</b> You see every change first.</li>
+        <li><b>Export or delete everything</b> any time, from /help in the bot.</li>
+      </ul>
+      <div class="privacy-text">
+      <h3>Who runs tally</h3>
+        <p>tally is operated by <mark class="todo">operator name</mark>. You can contact the operator at <mark class="todo">contact</mark>.</p>
+        <p>Data Protection Commission registration: <mark class="todo">registration number, if registered</mark></p>
+      <h3>What tally collects</h3>
+        <p>The bank and MoMo SMS your phone forwards, your Telegram name and account ID, and anything you tell tally, such as spending reasons, cash logs and questions.</p>
+      <h3>Why tally uses your data</h3>
+        <p>Only to track and explain your own spending to you. tally has no ads. Your financial data is never sold or shared with other users.</p>
+        <p>If someone invites you and agrees, you see their first name. If you invite someone and agree, they see yours. Nothing else about inviters is stored.</p>
+      <h3>Where your data is kept</h3>
+        <p>In a private database on a server at <mark class="todo">provider, country</mark>. Backups are encrypted and kept for 30 days.</p>
+      <h3>Who can access it</h3>
+        <p>Only you can view your data in tally. When helping with a problem you report, <mark class="todo">operator name</mark> can see your account details, when your transactions happened and what type they were, and whether your SMS arrived and were read, but never amounts, who you paid, your notes, your balances, your SMS text or your keys.</p>
+        <p>Support access is scoped to the user being helped. Every look is recorded in the server logs, kept 90 days. The database also records every login (who and when), kept with the server logs for 90 days.</p>
+        <p>The server administrator retains the technical ability to obtain broader access.</p>
+      <h3>AI and the chat service</h3>
+        <p>When a forwarded SMS is not in a known format, tally sends the relevant SMS text to Google's Gemini API to read it. tally currently uses the free, unpaid tier, so Google may use that content to improve its products. Read Google's current terms before deciding whether to use tally.</p>
+        <p>When you type a message, such as a question or a request to change something, tally sends Gemini the message, the date, your currency, the names of your categories and of the budgets you named yourself (such as Food or Christmas), and a description of how tally organises payment data. The names help it understand typos and everyday words. For a follow-up, it also sends your previous question and the query made from it. tally then looks up the answer in your data on its own server. Your amounts, payees, notes, balances and SMS are never sent with a message. The same free-tier terms apply, so Google may use your messages to improve its products.</p>
+        <p>When you ask tally to change something, such as a budget or the category of a payment, it shows you the change first and changes nothing until you tap Yes.</p>
+        <p><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google's Gemini API terms</a></p>
+        <p>Telegram carries your chat with tally, including the messages and replies you send through it.</p>
+      <h3>How long tally keeps your data</h3>
+        <p>Raw SMS text is deleted after 90 days. Transactions are kept until you delete them. Messages you type, the query made from each, and any change you asked for are kept until you delete your account, so you can show the working, ask again or undo. tally allows 30 questions a day. Backups are kept for 30 days.</p>
+        <p>When an SMS comes from a sender tally doesn't know, or in a format it can't read, tally keeps a hidden outline of it: every number and capitalised word (such as names and references) is replaced, and only the sender and the remaining small words are kept. tally never records a transaction from an unknown sender or sends its SMS to the AI. <mark class="todo">operator name</mark> uses these outlines, counted across users, only to add support for new banks and formats. SMS from phone numbers are not kept at all. Outlines are deleted after 90 days.</p>
+      <h3>Your choices</h3>
+        <p>Use ⏸ Pause in /settings to stop tracking for a while. Nothing from your SMS is stored during a pause.</p>
+        <p>Use 📤 Export in /help to get all your data. Use 🗑 Delete all in /help to delete your account and all your data. Copies in backups expire within 30 days. tally keeps a one-way fingerprint of your Telegram ID so a restored backup can't bring your account back. Someone who has your Telegram ID could check it against the fingerprint, but it holds nothing else about you.</p>
+        <p>Under Ghana's Data Protection Act, 2012 (Act 843), you have rights of access, correction and deletion. Contact <mark class="todo">contact</mark> for help exercising those rights.</p>
+      <h3>Consent and changes</h3>
+        <p>tally asks you to agree to this version before processing your SMS. If the notice changes, it asks for your agreement again before continuing.</p>
+      </div>
+    </div>
+  </body>
+</html>
