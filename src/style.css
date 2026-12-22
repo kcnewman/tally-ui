@@ -669,7 +669,7 @@
     position: absolute;
     top: 2.2cqw;
     left: 50%;
-    z-index: 2;
+    z-index: 3;
     width: 31cqw;
     height: 9.2cqw;
     translate: -50% 0;
@@ -768,7 +768,7 @@
   .notice {
     position: absolute;
     inset: 13cqw 0.5rem auto;
-    z-index: 3;
+    z-index: 2;
     transform-origin: top;
     border-radius: 1.125rem;
     background: var(--color-surface);

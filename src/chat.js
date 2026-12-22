@@ -5,6 +5,8 @@ const TYPING_MS = 900;
 const NOTICE_READ_AFTER_MS = 650;
 const NOTICE_STAYS_MS = 1500;
 const NOTICE_MS = 450;
+const NOTICE_LEAVES_MS = 520;
+const NOTICE_SHADOW_PX = 40;
 const SPRING_MS = 900;
 const SPRING = springCurve({ damping: 0.82, frequency: 1.6 });
 
@@ -70,7 +72,10 @@ async function showNotice(screen, notice, signal) {
     notice.classList.add("is-read");
     await wait(NOTICE_STAYS_MS, signal);
   } finally {
-    notice.animate([shown, hidden], { duration: NOTICE_MS * 0.7, easing: "ease-in", fill: "forwards" }).onfinish = () => notice.remove();
+    // Like iOS: solid, straight up and out behind the camera pill
+    const up = notice.offsetTop + notice.offsetHeight + NOTICE_SHADOW_PX;
+    const gone = reducedMotion ? hidden : { opacity: 1, transform: `translateY(${-up}px)` };
+    notice.animate([shown, gone], { duration: NOTICE_LEAVES_MS, easing: "cubic-bezier(0.45, 0, 0.35, 1)", fill: "forwards" }).onfinish = () => notice.remove();
   }
 }
 
