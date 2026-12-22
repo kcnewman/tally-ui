@@ -197,15 +197,20 @@ body {
 #privacy {
   scale: 0.96;
 }
+/* Only the popup scales; the backdrop just fades (scaling it would flash the page edges). */
 #privacy:popover-open,
 #privacy:popover-open::backdrop {
   opacity: 1;
+}
+#privacy:popover-open {
   scale: 1;
 }
 @starting-style {
   #privacy:popover-open,
   #privacy:popover-open::backdrop {
     opacity: 0;
+  }
+  #privacy:popover-open {
     scale: 0.96;
   }
 }
