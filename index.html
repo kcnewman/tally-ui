@@ -53,17 +53,18 @@
           </button>
         </div>
 
-        <!-- The demo board: the biggest thing on the page. The phone is sized to the space left,
+        <!-- The demo: the biggest thing on the page. The phone is sized to the space left,
              so the whole recording is always in view; nothing is cropped. -->
         <div style="--d: 460ms; --rise: 80px" class="reveal relative mt-7 mb-5 min-h-0 w-full max-w-[1040px] flex-1 lg:mt-10">
-          <div aria-hidden="true" class="absolute inset-x-[8%] -top-10 h-3/4 rounded-full bg-[radial-gradient(closest-side,#ececef,transparent)] blur-2xl"></div>
-          <div class="relative flex h-full justify-center overflow-hidden rounded-[36px] border border-line bg-soft py-4 sm:py-6">
+          <div aria-hidden="true" class="absolute inset-x-[10%] top-[8%] bottom-0 rounded-full bg-[radial-gradient(closest-side,#ededf0,transparent)] blur-2xl"></div>
+          <div class="relative flex h-full justify-center py-2">
             <div class="relative aspect-[9/19.5] h-full">
               <!-- The chat spilling out from behind the phone, in story order: Afua on the left, you on the right
                    (as in Telegram). They arrive one by one like a live chat (Afua types first), then leave oldest
-                   first and the story replays. Positioned from the phone, so it holds at every size. Desktop and tablet
-                   only: on phones there is no room beside it, and the video shows these messages anyway. -->
-              <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-left text-[13px] leading-snug select-none max-md:hidden">
+                   first and the story replays. Positioned from the phone, so it holds at every size. On phones they are
+                   fainter and peek out from behind it, so they never cover the video.
+                   Later these can become user feedback. -->
+              <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-left text-[13px] leading-snug select-none max-md:text-[11px] max-md:opacity-40">
                 <div class="float right-[calc(100%-16px)] top-[2%] w-[228px] opacity-85" style="--at: 1.6s; --t: 9s">
                   <div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div>
                   <div class="msg">
@@ -71,7 +72,7 @@
                       <p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p>
                       <p class="text-mute italic">Paid · 1:12 PM</p>
                     </div>
-                    <div class="mt-1 rounded-xl bg-white/70 py-1.5 pr-4 text-center text-[12px] font-medium text-ink/60">🏷 What for?</div>
+                    <div class="mt-1 rounded-xl bg-[#ececef] py-1.5 pr-4 text-center text-[12px] font-medium text-ink/60">🏷 What for?</div>
                   </div>
                 </div>
                 <div class="float left-[calc(100%-16px)] top-[17%] w-max opacity-85" style="--at: 2.8s; --t: 10s; --drift: 12px">
@@ -102,14 +103,14 @@
                   <div class="typing absolute left-0 top-0 flex gap-1 rounded-2xl bg-white px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]"><i></i><i></i><i></i></div>
                   <div class="msg">
                     <div class="rounded-2xl bg-white py-2.5 pl-3.5 pr-7 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.3)]">Budget set: 🍲 Food, <b>GH₵500.00</b> 💰</div>
-                    <div class="mt-1 rounded-xl bg-white/70 py-1.5 pr-4 text-center text-[12px] font-medium text-ink/60">↩️ Undo</div>
+                    <div class="mt-1 rounded-xl bg-[#ececef] py-1.5 pr-4 text-center text-[12px] font-medium text-ink/60">↩️ Undo</div>
                   </div>
                 </div>
               </div>
 
               <!-- shortcut: placeholder until the recording exists. Swap the inner div for
                    <video src="..." autoplay muted loop playsinline class="size-full object-cover"></video> -->
-              <div class="phone absolute inset-0 z-10 overflow-hidden rounded-[36px] border-[6px] border-ink bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)]">
+              <div class="phone absolute inset-0 z-10 overflow-hidden rounded-[36px] border-[6px] border-ink bg-white shadow-[0_50px_90px_-30px_rgba(0,0,0,0.45),0_18px_36px_-18px_rgba(0,0,0,0.3)]">
                 <div class="grid h-full place-items-center text-center">
                   <div>
                     <span class="mx-auto grid size-12 place-items-center rounded-full bg-soft">
