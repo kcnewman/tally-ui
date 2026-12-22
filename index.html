@@ -144,7 +144,7 @@
     <div
       id="privacy"
       popover
-      class="m-auto max-h-[85svh] w-[min(640px,calc(100vw-32px))] overflow-y-auto rounded-3xl bg-white p-8 text-ink shadow-2xl backdrop:bg-black/40 sm:p-10"
+      class="m-auto max-h-[85svh] w-[min(680px,calc(100vw-32px))] overflow-y-auto overscroll-contain rounded-3xl bg-white p-7 text-ink shadow-2xl backdrop:bg-black/40 sm:p-10"
     >
       <div class="flex items-start justify-between gap-6">
         <h2 class="font-display text-[32px] font-bold leading-tight">Privacy</h2>
@@ -153,15 +153,54 @@
           popovertarget="privacy"
           popovertargetaction="hide"
           aria-label="Close"
-          class="grid size-10 shrink-0 place-items-center rounded-full bg-soft outline-none transition hover:bg-line focus-visible:ring-2 focus-visible:ring-ink"
+          class="sticky top-0 z-10 grid size-10 shrink-0 place-items-center rounded-full bg-soft shadow-[0_0_0_6px_#fff] outline-none transition hover:bg-line focus-visible:ring-2 focus-visible:ring-ink"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
       </div>
-      <!-- shortcut: placeholder until the privacy notice is finalised. -->
-      <p class="mt-4 text-[16px] leading-relaxed text-mute">The full privacy notice will be here once it is finalised.</p>
+      <!-- The bot's privacy notice (~/dev/tally/PRIVACY.md, version 4), with tally for Afua.
+           shortcut: the highlighted blanks are still open in the notice itself; fill them when it is final,
+           and keep this in step with PRIVACY.md. -->
+      <p class="mt-1 text-[14px] text-mute">Version 4</p>
+      <ul class="mt-6 grid gap-2.5 rounded-2xl bg-bubble/70 p-5 text-[15px] leading-snug sm:grid-cols-2">
+        <li><b>Only you see your money.</b> No ads, never sold, never shared with other users.</li>
+        <li><b>Your amounts stay on our server.</b> Payees, notes, balances and SMS are never sent with a question.</li>
+        <li><b>Nothing changes without a Yes.</b> You see every change first.</li>
+        <li><b>Export or delete everything</b> any time, from /help in the bot.</li>
+      </ul>
+      <div class="privacy-text">
+      <h3>Who runs tally</h3>
+        <p>tally is operated by <mark class="todo">operator name</mark>. You can contact the operator at <mark class="todo">contact</mark>.</p>
+        <p>Data Protection Commission registration: <mark class="todo">registration number, if registered</mark></p>
+      <h3>What tally collects</h3>
+        <p>The bank and MoMo SMS your phone forwards, your Telegram name and account ID, and anything you tell tally, such as spending reasons, cash logs and questions.</p>
+      <h3>Why tally uses your data</h3>
+        <p>Only to track and explain your own spending to you. tally has no ads. Your financial data is never sold or shared with other users.</p>
+        <p>If someone invites you and agrees, you see their first name. If you invite someone and agree, they see yours. Nothing else about inviters is stored.</p>
+      <h3>Where your data is kept</h3>
+        <p>In a private database on a server at <mark class="todo">provider, country</mark>. Backups are encrypted and kept for 30 days.</p>
+      <h3>Who can access it</h3>
+        <p>Only you can view your data in tally. When helping with a problem you report, <mark class="todo">operator name</mark> can see your account details, when your transactions happened and what type they were, and whether your SMS arrived and were read, but never amounts, who you paid, your notes, your balances, your SMS text or your keys.</p>
+        <p>Support access is scoped to the user being helped. Every look is recorded in the server logs, kept 90 days. The database also records every login (who and when), kept with the server logs for 90 days.</p>
+        <p>The server administrator retains the technical ability to obtain broader access.</p>
+      <h3>AI and the chat service</h3>
+        <p>When a forwarded SMS is not in a known format, tally sends the relevant SMS text to Google's Gemini API to read it. tally currently uses the free, unpaid tier, so Google may use that content to improve its products. Read Google's current terms before deciding whether to use tally.</p>
+        <p>When you type a message, such as a question or a request to change something, tally sends Gemini the message, the date, your currency, the names of your categories and of the budgets you named yourself (such as Food or Christmas), and a description of how tally organises payment data. The names help it understand typos and everyday words. For a follow-up, it also sends your previous question and the query made from it. tally then looks up the answer in your data on its own server. Your amounts, payees, notes, balances and SMS are never sent with a message. The same free-tier terms apply, so Google may use your messages to improve its products.</p>
+        <p>When you ask tally to change something, such as a budget or the category of a payment, it shows you the change first and changes nothing until you tap Yes.</p>
+        <p><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google's Gemini API terms</a></p>
+        <p>Telegram carries your chat with tally, including the messages and replies you send through it.</p>
+      <h3>How long tally keeps your data</h3>
+        <p>Raw SMS text is deleted after 90 days. Transactions are kept until you delete them. Messages you type, the query made from each, and any change you asked for are kept until you delete your account, so you can show the working, ask again or undo. tally allows 30 questions a day. Backups are kept for 30 days.</p>
+        <p>When an SMS comes from a sender tally doesn't know, or in a format it can't read, tally keeps a hidden outline of it: every number and capitalised word (such as names and references) is replaced, and only the sender and the remaining small words are kept. tally never records a transaction from an unknown sender or sends its SMS to the AI. <mark class="todo">operator name</mark> uses these outlines, counted across users, only to add support for new banks and formats. SMS from phone numbers are not kept at all. Outlines are deleted after 90 days.</p>
+      <h3>Your choices</h3>
+        <p>Use ⏸ Pause in /settings to stop tracking for a while. Nothing from your SMS is stored during a pause.</p>
+        <p>Use 📤 Export in /help to get all your data. Use 🗑 Delete all in /help to delete your account and all your data. Copies in backups expire within 30 days. tally keeps a one-way fingerprint of your Telegram ID so a restored backup can't bring your account back. Someone who has your Telegram ID could check it against the fingerprint, but it holds nothing else about you.</p>
+        <p>Under Ghana's Data Protection Act, 2012 (Act 843), you have rights of access, correction and deletion. Contact <mark class="todo">contact</mark> for help exercising those rights.</p>
+      <h3>Consent and changes</h3>
+        <p>tally asks you to agree to this version before processing your SMS. If the notice changes, it asks for your agreement again before continuing.</p>
+      </div>
     </div>
   </body>
 </html>
