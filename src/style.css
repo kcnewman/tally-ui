@@ -53,3 +53,82 @@ body {
   stroke: currentColor;
   stroke-width: 0.045em;
 }
+
+/* ---------- Motion. All CSS; everything is shown still for reduced motion. ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 16px));
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 var(--drift, -14px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Page content rises into place one piece after another (--d sets each delay). */
+.reveal {
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Afua's messages floating behind the page: faint, some blurred for depth, each drifting at its own pace.
+   transform is used by the entrance, translate by the drift, rotate for the tilt, so they don't clash. */
+.float {
+  position: absolute;
+  animation:
+    rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    drift var(--t, 9s) ease-in-out infinite alternate;
+  animation-delay: var(--d, 0ms), 0ms;
+}
+
+/* The logo slash draws itself once, like a pen making the tally mark. */
+.logo-ll path {
+  stroke-dasharray: 1;
+  animation: draw 0.5s 0.6s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+/* The privacy popup fades and scales in, and out. */
+#privacy,
+#privacy::backdrop {
+  transition:
+    opacity 0.25s ease,
+    scale 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+  opacity: 0;
+}
+#privacy {
+  scale: 0.96;
+}
+#privacy:popover-open,
+#privacy:popover-open::backdrop {
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  #privacy:popover-open,
+  #privacy:popover-open::backdrop {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .float,
+  .logo-ll path {
+    animation: none;
+  }
+  #privacy,
+  #privacy::backdrop {
+    transition: none;
+  }
+}

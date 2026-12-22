@@ -9,28 +9,64 @@
   </head>
   <body>
     <!-- One screen, no scroll: logo, the hook, one action, then the demo board filling the rest. -->
-    <main class="flex h-svh min-h-[560px] flex-col overflow-hidden">
-      <header class="mx-auto w-full max-w-[1200px] px-6 py-6 md:px-10">
+    <main class="relative flex h-svh min-h-[560px] flex-col overflow-hidden">
+      <!-- Afua's real replies floating faintly behind the page. Decoration only.
+           Near ones are clearer; far ones smaller and blurred. -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-left text-[13px] leading-snug select-none">
+        <div class="float left-[8%] top-[31%] w-[230px] rotate-[-5deg] opacity-50 max-lg:left-auto max-lg:right-[-110px] max-lg:top-[5%] max-lg:opacity-25" style="--d: 700ms; --t: 9s">
+          <div class="rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.3)]">
+            <p><span class="text-mute">#42 · </span>💸 <b>GH₵85.00</b> – KFC Osu</p>
+            <p class="text-mute italic">Paid · 1:12 PM</p>
+          </div>
+          <div class="mt-1 rounded-xl bg-ink/8 py-1.5 text-center text-[12px] font-medium text-ink/70">🏷 What for?</div>
+        </div>
+
+        <div class="float right-[10%] top-[27%] scale-90 opacity-35 blur-[1.5px] max-lg:hidden" style="--d: 850ms; --t: 11s; --drift: 12px">
+          <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] px-3.5 py-2.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.25)]">food, lunch with Kofi <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
+        </div>
+
+        <div class="float left-[1%] top-[57%] w-[250px] rotate-[3deg] scale-90 opacity-35 blur-[1.5px] max-lg:hidden" style="--d: 1000ms; --t: 10s; --drift: 10px">
+          <div class="rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.3)]">
+            <p class="font-semibold">How much did you spend on food this month? 💬</p>
+            <p class="mt-0.5 font-semibold">GH₵412.50</p>
+          </div>
+        </div>
+
+        <div class="float right-[6%] top-[39%] w-[240px] rotate-[4deg] opacity-50 max-lg:hidden" style="--d: 1150ms; --t: 8s">
+          <div class="rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.3)]">Budget set: 🍲 Food, <b>GH₵500.00</b> 💰</div>
+          <div class="mt-1 rounded-xl bg-ink/8 py-1.5 text-center text-[12px] font-medium text-ink/70">↩️ Undo</div>
+        </div>
+
+        <div class="float left-[-1%] top-[82%] rotate-[-2deg] opacity-45 max-lg:hidden" style="--d: 1300ms; --t: 12s; --drift: 12px">
+          <div class="rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.3)]">Your money 📊 In <b>GH₵4,250</b> · Out <b>GH₵2,918</b></div>
+        </div>
+
+        <div class="float right-[1%] top-[68%] scale-90 opacity-35 blur-[1.5px] max-lg:hidden" style="--d: 1450ms; --t: 10s">
+          <div class="rounded-2xl rounded-br-md bg-[#e6f6d9] px-3.5 py-2.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.25)]">Who owes me money? <span class="text-[11px] text-[#4fae4e]">✓✓</span></div>
+        </div>
+      </div>
+
+      <header class="relative mx-auto w-full max-w-[1200px] px-6 py-6 md:px-10">
         <span class="logo text-[30px]" role="img" aria-label="tally"
           ><span aria-hidden="true">ta</span
           ><span aria-hidden="true" class="logo-ll"
-            >ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" /><path d="M0 100 100 0" /></svg></span
+            >ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span
           ><span aria-hidden="true">y</span></span
         >
       </header>
 
-      <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[6svh] text-center md:px-10">
-        <h1 class="font-display text-[44px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] sm:text-[64px] lg:text-[84px]">
+      <section class="relative mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[6svh] text-center md:px-10">
+        <h1 style="--d: 100ms" class="reveal font-display text-[44px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] sm:text-[64px] lg:text-[84px]">
           Know where your money goes.
         </h1>
-        <p class="mt-5 max-w-[520px] text-[17px] leading-relaxed text-mute sm:text-[19px]">
+        <p style="--d: 220ms" class="reveal mt-5 max-w-[520px] text-[17px] leading-relaxed text-mute sm:text-[19px]">
           Afua reads your MoMo and bank SMS and tells you where it all went, right inside Telegram.
         </p>
-        <div class="mt-8 flex items-center gap-6">
+        <div style="--d: 340ms" class="reveal mt-8 flex items-center gap-6">
           <!-- shortcut: the bot link is not ready yet. Set href to the t.me link of the Afua bot. -->
           <a
             href="#"
-            class="inline-flex h-14 items-center rounded-full bg-ink px-9 text-[17px] font-semibold text-white outline-none transition hover:bg-ink/85 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 active:scale-[0.98]"
+            class="inline-flex h-14 items-center rounded-full bg-ink px-9 text-[17px] font-semibold text-white outline-none transition hover:-translate-y-0.5 hover:bg-ink/85 hover:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 active:scale-[0.98]"
             >Try now</a
           >
           <button
@@ -44,7 +80,7 @@
 
         <!-- The demo board: the biggest thing on the page, running off the bottom edge.
              The phone-shaped slot holds the screen recording of Afua in Telegram. -->
-        <div class="relative mt-10 w-full max-w-[1040px] flex-1 lg:mt-14">
+        <div style="--d: 460ms; --rise: 80px" class="reveal relative mt-10 w-full max-w-[1040px] flex-1 lg:mt-14">
           <div aria-hidden="true" class="absolute inset-x-[8%] -top-10 h-3/4 rounded-full bg-[radial-gradient(closest-side,#ececef,transparent)] blur-2xl"></div>
           <div class="relative h-full overflow-hidden rounded-t-[36px] border border-b-0 border-line bg-soft">
             <!-- shortcut: placeholder until the recording exists. Swap the inner div for
