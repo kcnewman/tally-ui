@@ -9,21 +9,21 @@ export function setUpDemo(demo, scenes) {
   const play = createChat(chat, scenes);
   let run = new AbortController();
 
-  const start = async (names, pause) => {
+  const start = async (names, pause, tapped) => {
     run.abort();
     run = new AbortController();
     const { signal } = run;
     try {
       for (const name of names) {
         await wait(pause, signal);
-        const chip = demo.querySelector(`.chip[data-play="${name}"]`);
-        const flies = chip && !reducedMotion;
-        demo.querySelector(".is-playing")?.classList.remove("is-playing");
-        if (flies) sendToPhone(chip.firstElementChild, demo.querySelector(".phone"));
-        chip?.classList.add("is-playing");
-        if (flies) await wait(FLIGHT_MS, signal);
+        const chips = [...demo.querySelectorAll(`.chip[data-play="${name}"]`)];
+        const source = tapped ?? chips.find(isOnScreen);
+        for (const chip of demo.querySelectorAll(".is-playing")) chip.classList.remove("is-playing");
+        if (source && !reducedMotion) sendToPhone(source.firstElementChild, demo.querySelector(".phone"));
+        for (const chip of chips) chip.classList.add("is-playing");
+        if (source && !reducedMotion) await wait(FLIGHT_MS, signal);
         await play(name, signal);
-        chip?.classList.remove("is-playing");
+        for (const chip of chips) chip.classList.remove("is-playing");
       }
     } catch (error) {
       if (!signal.aborted) throw error;
@@ -34,9 +34,14 @@ export function setUpDemo(demo, scenes) {
     const button = event.target.closest("[data-play]");
     if (!button) return;
     chat.setAttribute("aria-live", "polite");
-    start([button.dataset.play], 0);
+    start([button.dataset.play], 0, button.closest(".chip"));
   });
   start(INTRO, INTRO_PAUSE_MS);
+}
+
+function isOnScreen(chip) {
+  const { left, right, width } = chip.getBoundingClientRect();
+  return width > 0 && left >= 0 && right <= innerWidth;
 }
 
 function sendToPhone(icon, phone) {

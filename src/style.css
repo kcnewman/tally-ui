@@ -186,14 +186,17 @@
 
   .button-primary {
     display: inline-flex;
-    height: 2.5rem;
+    height: 3.25rem;
     align-items: center;
     border-radius: 9999px;
     background: var(--color-brand);
-    padding-inline: 1.375rem;
-    font-size: 14px;
-    font-weight: 600;
+    padding-inline: 2rem;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
     color: var(--color-on-brand);
+    cursor: pointer;
+    box-shadow: 0 10px 22px -6px color-mix(in srgb, var(--color-brand) 45%, transparent);
     outline: none;
     transition:
       translate 0.2s,
@@ -201,15 +204,34 @@
       box-shadow 0.2s;
   }
   .button-primary:hover {
-    translate: 0 -2px;
-    background: color-mix(in srgb, var(--color-brand), #000 15%);
-    box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.45);
+    translate: 0 -1px;
+    background: color-mix(in srgb, var(--color-brand), #000 8%);
+    box-shadow: 0 14px 28px -6px color-mix(in srgb, var(--color-brand) 60%, transparent);
   }
   .button-primary:active {
     scale: 0.98;
   }
+  .privacy-note {
+    font-size: 12.5px;
+    color: var(--color-mute);
+  }
+  .privacy-note button {
+    position: relative;
+    border-radius: 4px;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
+    text-underline-offset: 3px;
+    outline: none;
+  }
+  .privacy-note button::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+  }
   .button-primary:focus-visible,
-  .button-secondary:focus-visible,
+  .privacy-note button:focus-visible,
   .link-button:focus-visible {
     box-shadow:
       0 0 0 2px var(--color-page),
@@ -229,33 +251,16 @@
     text-decoration-color: var(--color-ink);
   }
 
-  .button-secondary {
+  /* Desktops get the QR code first; phones go straight to Telegram */
+  .on-desktop {
     display: none;
-    height: 2.5rem;
-    align-items: center;
-    border-radius: 9999px;
-    background: var(--color-surface);
-    padding-inline: 1.25rem;
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, transparent);
-    outline: none;
-    transition:
-      translate 0.2s,
-      box-shadow 0.2s;
-  }
-  .button-secondary:hover {
-    translate: 0 -2px;
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--color-ink) 30%, transparent),
-      0 10px 24px -12px rgb(0 0 0 / 0.35);
-  }
-  .button-secondary:active {
-    scale: 0.98;
   }
   @media (pointer: fine) {
-    .button-secondary {
+    .on-desktop {
       display: inline-flex;
+    }
+    .on-touch {
+      display: none;
     }
   }
 
@@ -289,8 +294,28 @@
     max-width: 100vw;
     gap: 0.5rem;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     padding: 0.25rem 1.5rem;
     scrollbar-width: none;
+  }
+  .chips-track {
+    display: flex;
+    flex: none;
+    width: max-content;
+    gap: inherit;
+  }
+  /* Nine copies of the chips (chip-drift.js): moving by one copy loops without a seam */
+  .chips-track.is-looping {
+    animation: chips-drift 45s linear infinite;
+  }
+  .chips-track.is-held,
+  .chips-track:has(:focus-visible) {
+    animation-play-state: paused;
+  }
+  @keyframes chips-drift {
+    to {
+      transform: translateX(calc((100% + 0.5rem) / -9));
+    }
   }
   .chips-side {
     display: contents;
@@ -348,7 +373,8 @@
       align-items: stretch;
       gap: 3.5rem;
     }
-    .chips {
+    .chips,
+    .chips-track {
       display: contents;
     }
     .chips-side {
@@ -360,10 +386,10 @@
       gap: 1rem;
       padding-bottom: 2rem;
     }
-    .chips-side:first-child {
+    .chips-left {
       --lean: 10px;
     }
-    .chips-side:last-child {
+    .chips-right {
       --lean: -10px;
       --fill-from: 100%;
       grid-column: 3;
@@ -377,11 +403,14 @@
       padding-inline: 1.25rem;
       font-size: 16px;
     }
-    .chips-side:first-child .chip:nth-child(even) {
+    .chips-left .chip:nth-child(even) {
       margin-right: 2.5rem;
     }
-    .chips-side:last-child .chip:nth-child(even) {
+    .chips-right .chip:nth-child(even) {
       margin-left: 2.5rem;
+    }
+    .chips-side[aria-hidden] {
+      display: none;
     }
   }
   @media (hover: hover) {
@@ -415,6 +444,9 @@
     z-index: -1;
     mask-image: linear-gradient(transparent 28%, #000 55%);
   }
+  .pattern > .tally-marks {
+    opacity: 0.04;
+  }
   .spotlight {
     opacity: 0;
     mask-image: radial-gradient(circle 240px at var(--x, 50%) var(--y, 50%), #000, transparent);
@@ -432,6 +464,9 @@
   @media (width < 48rem) {
     .tally-marks {
       mask-size: 105px 77px;
+    }
+    .pattern > .tally-marks {
+      opacity: 0.1;
     }
   }
   .phone-frame {
@@ -1046,6 +1081,9 @@
       transition-property: opacity;
     }
     .dialog:is(:popover-open, .is-open) {
+      animation: none;
+    }
+    .chips-track.is-looping {
       animation: none;
     }
   }

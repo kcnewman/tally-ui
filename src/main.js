@@ -1,3 +1,4 @@
+import { setUpChipDrift } from "./chip-drift.js";
 import { setUpDemo } from "./demo.js";
 import { redrawOnHover } from "./logo.js";
 import { polyfillPopovers, supportsPopover } from "./popover-fallback.js";
@@ -15,6 +16,8 @@ setUpThemeToggle(document.querySelector(".theme-toggle"), { animate: !reducedMot
 setUpDemo(document.querySelector(".demo"), document.getElementById("scenes"));
 
 setUpPhoneQr(document.getElementById("phone-qr"), document.querySelector(".button-primary"));
+
+setUpChipDrift(document.querySelector(".chips"));
 
 if (!reducedMotion) setUpRipples();
 if (finePointer && !reducedMotion) {
