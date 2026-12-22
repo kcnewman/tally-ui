@@ -16,6 +16,7 @@ npm run build    # static site in dist/
 - `src/style.css`: theme tokens, components and motion
 - `src/main.js`: wires up the modules below
   - `chat.js`: plays the chat around the phone as a conversation
+  - `word-swap.js`: rotates the highlighted word in the headline
   - `pointer-depth.js`: tilt on mouse move, logo redraw on hover
   - `phone-qr.js`: QR code dialog to open the bot on a phone (desktop)
   - `popover-fallback.js`: privacy notice in browsers without popover

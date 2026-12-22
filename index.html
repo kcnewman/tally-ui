@@ -31,12 +31,11 @@
         <span class="logo text-[30px] text-brand" role="img" aria-label="tally">
           <span aria-hidden="true">ta</span><span aria-hidden="true" class="logo-ll">ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span aria-hidden="true">y</span>
         </span>
-        <span class="rounded-full border border-brand/15 bg-white/70 px-3 py-1 text-[12.5px] font-medium text-brand max-sm:hidden">Early testing, invite only</span>
       </header>
 
       <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] text-center md:px-10">
-        <h1 class="reveal text-[44px] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-[64px] lg:text-[clamp(56px,9.4svh,84px)]" style="--delay: 100ms">
-          Know where your money goes.
+        <h1 class="reveal text-[44px] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-[64px] lg:text-[clamp(56px,9.4svh,84px)]" style="--delay: 100ms" aria-label="Know where your money goes.">
+          Know where your <span class="whitespace-nowrap max-sm:block"><span class="word-swap" aria-hidden="true"><span class="is-active">money</span><span>MoMo</span><span>salary</span></span> goes.</span>
         </h1>
         <p class="reveal mt-4 max-w-[520px] text-[17px] leading-relaxed text-mute sm:text-[19px] lg:max-w-[860px]" style="--delay: 220ms">
           tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram.
@@ -51,9 +50,11 @@
           <button type="button" popovertarget="privacy" class="link-button">Privacy</button>
         </div>
 
-        <p class="reveal mt-4 text-[12px] whitespace-nowrap text-mute sm:text-[13.5px] lg:mt-5" style="--delay: 420ms">
+        <p class="reveal mt-3 text-[13px] text-mute" style="--delay: 380ms">Invite only for now. Ask a friend who uses tally for a link.</p>
+        <p class="reveal mt-3 text-[12px] whitespace-nowrap text-mute sm:text-[13.5px]" style="--delay: 420ms">
           Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">Ecobank</b>
         </p>
+        <ul class="reveal payment-types short:hidden" style="--delay: 440ms" aria-label="Payment types tally reads"><li>💸 Payments</li><li>💸 Transfers</li><li>💰 Money in</li><li>🧾 Airtime &amp; bills</li><li>🏧 Cash in and out</li><li>🔁 Own transfers</li><li>💸 Fees</li></ul>
 
         <div class="reveal demo" style="--delay: 460ms; --rise-distance: 80px">
           <div class="demo-glow" aria-hidden="true"></div>
@@ -102,7 +103,7 @@
 
             <!-- TODO: replace the placeholder with <video src="..." autoplay muted loop playsinline class="size-full object-cover"></video> -->
             <div class="phone">
-              <div class="grid h-full place-items-center text-center">
+              <div class="phone-screen grid place-items-center text-center">
                 <div>
                   <span class="mx-auto grid size-12 place-items-center rounded-full bg-soft">
                     <svg aria-hidden="true" viewBox="0 0 24 24" class="ml-0.5 size-5" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
