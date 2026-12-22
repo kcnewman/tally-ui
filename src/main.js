@@ -1,5 +1,6 @@
 import { setUpChipDrift } from "./chip-drift.js";
 import { setUpDemo } from "./demo.js";
+import { introOver } from "./intro.js";
 import { redrawOnHover } from "./logo.js";
 import { polyfillPopovers, supportsPopover } from "./popover-fallback.js";
 import { setUpPhoneQr } from "./phone-qr.js";
@@ -13,7 +14,7 @@ if (!supportsPopover()) polyfillPopovers();
 
 setUpThemeToggle(document.querySelector(".theme-toggle"), { animate: !reducedMotion });
 
-setUpDemo(document.querySelector(".demo"), document.getElementById("scenes"));
+setUpDemo(document.querySelector(".demo"), document.getElementById("scenes"), introOver(document.querySelector(".headline"), document.querySelector("main")));
 
 setUpPhoneQr(document.getElementById("phone-qr"), document.querySelector(".button-primary"));
 

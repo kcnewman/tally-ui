@@ -1,5 +1,20 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+
+/* Not @fontsource's own CSS: it swaps fonts mid-view, which makes the text jump */
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-display: block;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-display: block;
+  font-weight: 200 800;
+  src: url("../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 
 @custom-variant tall (@media (min-height: 760px));
 @custom-variant short (@media (max-height: 759px));
@@ -27,6 +42,13 @@
 @layer base {
   :root {
     color-scheme: light;
+    --page-in: 0ms;
+  }
+  :root[data-intro] {
+    --intro: 3200ms; /* the rolling lines leave */
+    --headline-in: calc(var(--intro) + 300ms);
+    --settle: calc(var(--headline-in) + 1050ms);
+    --page-in: calc(var(--settle) + 450ms);
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -152,7 +174,7 @@
 
   .word {
     display: inline-block;
-    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 60ms) both;
+    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--page-in) + var(--delay, 60ms)) both;
     --rise-distance: 0.5em;
     transition: color 0.6s;
   }
@@ -186,7 +208,120 @@
     background: currentColor;
     rotate: -2deg;
     transform-origin: 0 50%;
-    animation: grow 0.5s 0.9s cubic-bezier(0.6, 0, 0.3, 1) both;
+    animation: grow 0.5s calc(var(--page-in) + 0.9s) cubic-bezier(0.6, 0, 0.3, 1) both;
+  }
+
+  /* Intro, once per visit: three lines roll through the middle of an empty page. The real headline
+     rolls in as the fourth, then glides up to its place while the page appears around it. */
+
+  .headline-lines {
+    display: block;
+  }
+  [data-intro="waiting"] * {
+    animation-play-state: paused !important;
+  }
+  [data-intro] {
+    --travel: calc(48svh - 6.6rem);
+    @media (width >= 64rem) {
+      --travel: calc(45.5svh - 6.2rem);
+    }
+  }
+  [data-intro] .headline {
+    animation:
+      headline-clip calc(var(--headline-in) + 0.75s) step-end both,
+      headline-settle 1s var(--settle) cubic-bezier(0.65, 0, 0.15, 1) both;
+  }
+  [data-intro] .headline-lines {
+    animation: line-in 0.75s var(--headline-in) cubic-bezier(0.3, 0.7, 0.1, 1) both;
+  }
+  [data-intro] .word {
+    animation: none;
+  }
+  .intro {
+    display: none;
+  }
+  [data-intro] .intro {
+    position: absolute;
+    inset: 0 -50vw;
+    z-index: 60;
+    display: grid;
+    grid-auto-rows: max-content;
+    place-content: center;
+    white-space: nowrap;
+    animation: hide 1ms var(--page-in) both;
+  }
+  /* Keeps clicks off the page while it is still invisible */
+  .intro::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+  }
+  .intro p {
+    overflow: hidden;
+    padding: 0.1em 0.15em;
+    font-size: 1.3em;
+    line-height: 1.15;
+    transform: translateY(var(--travel));
+  }
+  .intro-text {
+    display: block;
+    animation:
+      fade-in 0.5s both,
+      line-out 0.6s var(--intro) cubic-bezier(0.6, 0, 0.6, 1) forwards;
+  }
+  .intro-lines {
+    display: grid;
+    justify-items: center;
+    overflow: hidden;
+    padding-inline: 0.15em;
+    padding-bottom: 0.12em;
+    font-style: italic;
+    color: var(--color-brand);
+  }
+  .intro-lines span {
+    --at: 0.2s;
+    grid-area: 1 / 1;
+    animation:
+      line-in 0.65s var(--at) cubic-bezier(0.3, 0.7, 0.1, 1) both,
+      line-out 0.65s calc(var(--at) + 1s) cubic-bezier(0.3, 0.7, 0.1, 1) forwards;
+  }
+  .intro-lines span:nth-child(2) {
+    --at: 1.2s;
+  }
+  .intro-lines span:nth-child(3) {
+    --at: 2.2s;
+    animation: line-in 0.65s var(--at) cubic-bezier(0.3, 0.7, 0.1, 1) both;
+  }
+  .after-intro {
+    animation: fade-in 0.7s var(--page-in) both;
+  }
+  @keyframes line-in {
+    from {
+      transform: translateY(-125%);
+    }
+  }
+  @keyframes line-out {
+    to {
+      transform: translateY(125%);
+    }
+  }
+  @keyframes headline-clip {
+    from {
+      clip-path: inset(-0.08em -1em -0.16em);
+    }
+    to {
+      clip-path: none;
+    }
+  }
+  @keyframes headline-settle {
+    from {
+      transform: translateY(var(--travel));
+    }
+  }
+  @keyframes hide {
+    to {
+      visibility: hidden;
+    }
   }
 
   /* Actions */
@@ -1038,10 +1173,10 @@
   /* Motion */
 
   .reveal {
-    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both;
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--page-in) + var(--delay, 0ms)) both;
   }
   .logo-ll path {
-    animation: draw 0.5s 0.6s cubic-bezier(0.6, 0, 0.3, 1) both;
+    animation: draw 0.5s calc(var(--page-in) + 0.6s) cubic-bezier(0.6, 0, 0.3, 1) both;
   }
 
   @keyframes rise {

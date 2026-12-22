@@ -5,7 +5,7 @@ const chipRow = matchMedia("(width < 64rem)").matches;
 const INTRO = ["payments", "file", chipRow ? "summary" : "food"];
 const INTRO_PAUSE_MS = 1200;
 
-export function setUpDemo(demo, scenes) {
+export function setUpDemo(demo, scenes, ready) {
   const chat = demo.querySelector(".chat");
   const play = createChat(chat, scenes);
   let run = new AbortController();
@@ -40,7 +40,7 @@ export function setUpDemo(demo, scenes) {
     chat.setAttribute("aria-live", "polite");
     start([button.dataset.play], 0, button.closest(".chip"));
   });
-  start(INTRO, INTRO_PAUSE_MS);
+  ready.then(() => start(INTRO, INTRO_PAUSE_MS));
 }
 
 function isOnScreen(chip) {
