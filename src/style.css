@@ -359,6 +359,119 @@ body {
   opacity: 1;
 }
 
+/* Telegram screen inside the phone. Sized in em off the phone width, so it scales with it. */
+
+.phone {
+  container-type: size;
+}
+.tg-screen {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--color-glow) 55%, #fff);
+  font-size: 4.2cqw;
+  line-height: 1.35;
+  text-align: left;
+}
+.tg-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: #fff;
+  padding: 2.2em 1em 0.7em;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
+}
+.tg-avatar img {
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 50%;
+}
+.tg-status {
+  display: block;
+  font-size: 0.85em;
+  color: var(--color-mute);
+}
+.tg-chat:has(.is-typing) .tg-status {
+  font-size: 0;
+}
+.tg-chat:has(.is-typing) .tg-status::after {
+  content: "typing…";
+  font-size: 0.85rem;
+  color: var(--color-brand);
+}
+.tg-chat {
+  position: static;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 0.6em 0.7em;
+  font-size: 1em;
+  line-height: inherit;
+  opacity: 1;
+}
+.tg-chat .chat-message {
+  position: static;
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: none;
+  transform: none;
+}
+.tg-chat.is-live .chat-message {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease-out;
+}
+.tg-chat.is-live .chat-message.is-shown {
+  grid-template-rows: 1fr;
+}
+.tg-chat .typing {
+  display: none;
+}
+.tg-row {
+  min-height: 0;
+  max-width: 82%;
+  padding-top: 0.45em;
+}
+.tg-mine {
+  margin-left: auto;
+}
+.tg-bubble {
+  border-radius: 1em 1em 1em 0.3em;
+  background: #fff;
+  padding: 0.5em 0.75em;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.06);
+}
+.tg-mine .tg-bubble {
+  border-radius: 1em 1em 0.3em 1em;
+  background: var(--color-bubble);
+}
+.tg-bubble .bubble-time {
+  margin: 0.5em 0 0 0.6em;
+  font-size: 0.72em;
+}
+.tg-note {
+  font-style: italic;
+  color: var(--color-mute);
+}
+.tg-button {
+  margin-top: 0.25em;
+  border-radius: 0.7em;
+  background: rgb(255 255 255 / 0.65);
+  padding: 0.4em;
+  text-align: center;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+.tg-composer {
+  margin: 0 0.7em 1.4em;
+  border-radius: 9999px;
+  background: #fff;
+  padding: 0.6em 1em;
+  color: var(--color-mute);
+}
+
 /* Dialogs: privacy notice and phone QR */
 
 .dialog {
