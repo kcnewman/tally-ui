@@ -86,14 +86,14 @@ body {
   position: absolute;
   animation: drift var(--t, 9s) ease-in-out infinite alternate;
   /* Mouse depth (src/main.js sets --mx/--my): --z is how far a card moves; near cards move more. */
-  transform: translate3d(calc(var(--mx, 0) * var(--z, 9px)), calc(var(--my, 0) * var(--z, 9px)), 0);
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translate3d(calc(var(--mx, 0) * var(--z, 4px)), calc(var(--my, 0) * var(--z, 4px)), 0);
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* The phone tilts a little toward the mouse. */
 .phone {
-  transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 6deg)) rotateX(calc(var(--my, 0) * -4deg));
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 2deg)) rotateX(calc(var(--my, 0) * -1.5deg));
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* A soft light sweeps across Try now every few seconds, to draw the eye to the one action. */
