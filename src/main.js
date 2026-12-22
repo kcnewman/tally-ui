@@ -2,6 +2,7 @@ import { setUpDemo } from "./demo.js";
 import { redrawOnHover } from "./logo.js";
 import { polyfillPopovers, supportsPopover } from "./popover-fallback.js";
 import { setUpPhoneQr } from "./phone-qr.js";
+import { setUpRipples, setUpTracker } from "./pointer.js";
 import { setUpThemeToggle } from "./theme.js";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,6 +16,8 @@ setUpDemo(document.querySelector(".demo"), document.getElementById("scenes"));
 
 setUpPhoneQr(document.getElementById("phone-qr"), document.querySelector(".button-primary"));
 
+if (!reducedMotion) setUpRipples();
 if (finePointer && !reducedMotion) {
+  setUpTracker(document.querySelector(".tracker"), document.querySelector(".spotlight"));
   for (const logo of document.querySelectorAll(".logo")) redrawOnHover(logo);
 }

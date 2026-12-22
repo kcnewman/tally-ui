@@ -31,9 +31,13 @@
       </symbol>
     </svg>
 
-    <main class="relative flex h-svh min-h-[620px] flex-col overflow-hidden">
+    <main class="relative isolate flex h-svh min-h-[620px] flex-col overflow-hidden">
+      <div class="pattern" aria-hidden="true">
+        <div class="spotlight"><div class="tally-marks"></div></div>
+      </div>
+
       <header class="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
-        <span class="logo text-[30px] text-brand" role="img" aria-label="tally">
+        <span class="logo text-[26px] text-brand" role="img" aria-label="tally">
           <span aria-hidden="true">ta</span><span aria-hidden="true" class="logo-ll">ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span aria-hidden="true">y</span>
         </span>
         <button type="button" class="theme-toggle" aria-label="Dark mode" title="Switch theme">
@@ -43,15 +47,15 @@
       </header>
 
       <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] text-center md:px-10">
-        <h1 class="text-[min(44px,10.4vw)] leading-[1.02] font-bold tracking-[-0.03em] text-balance sm:text-[64px] lg:text-[clamp(56px,9.4svh,84px)]">
+        <h1 class="text-[min(36px,9vw)] leading-[1.05] font-bold tracking-[-0.03em] text-balance sm:text-[46px] lg:text-[clamp(42px,6.6svh,60px)]">
           <span class="word">Know</span> <span class="word">where</span> <span class="word">your</span>
           <span class="word struck text-brand italic">money</span> <span class="word">goes.</span>
         </h1>
-        <p class="reveal mt-4 max-md:short:mt-3 max-w-[520px] text-[16px] leading-normal text-mute sm:text-[19px] lg:max-w-[860px]" style="--delay: 420ms">
+        <p class="reveal mt-3 max-w-[440px] text-[14.5px] leading-normal text-mute sm:text-[16px] lg:max-w-[860px]" style="--delay: 420ms">
           tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram.
         </p>
 
-        <div class="reveal relative z-30 mt-6 max-md:short:mt-4 flex items-center gap-6 lg:mt-7" style="--delay: 520ms">
+        <div class="reveal relative z-30 mt-4 flex items-center gap-5 lg:mt-5" style="--delay: 520ms">
           <!-- TODO: set href to the bot's t.me link -->
           <a href="#" class="button-primary shine">Try now</a>
           <button type="button" popovertarget="phone-qr" class="icon-button" aria-label="Open on your phone" title="Open on your phone">
@@ -60,12 +64,19 @@
           <button type="button" popovertarget="privacy" class="link-button">Privacy</button>
         </div>
 
-        <p class="reveal mt-3 max-md:short:hidden text-[12px] whitespace-nowrap text-mute sm:text-[13.5px]" style="--delay: 600ms">
+        <p class="reveal mt-3 max-md:short:hidden text-[11.5px] whitespace-nowrap text-mute sm:text-[12.5px]" style="--delay: 600ms">
           Works with <b class="font-semibold text-ink/80">MTN MoMo</b>, <b class="font-semibold text-ink/80">Telecel Cash</b> and <b class="font-semibold text-ink/80">Ecobank</b>
         </p>
         <div class="reveal demo" style="--delay: 680ms; --rise-distance: 80px">
           <div class="demo-glow" aria-hidden="true"></div>
-          <div class="demo-pattern" aria-hidden="true"><div class="tally-marks"></div></div>
+          <div class="sms-stream" aria-hidden="true">
+            <p><span>Payment made for GHS 50.00 to AMA OWUSU. Current Balance: GHS 1,282.00. Fee charged: GHS0.00. Payment received for GHS 1,200.00 from KWAME MENSAH. Reference: rent. TRANSACTION FEE: 0.00 </span><span>Payment made for GHS 50.00 to AMA OWUSU. Current Balance: GHS 1,282.00. Fee charged: GHS0.00. Payment received for GHS 1,200.00 from KWAME MENSAH. Reference: rent. TRANSACTION FEE: 0.00 </span></p>
+            <p><span>Your payment of GHS 85.00 to KFC OSU has been completed. Your new balance: GHS 1,332.00. Payment for GHS20.00 to MTN BUNDLE. Transaction Id: 4820020417. Tax Charged 0. </span><span>Your payment of GHS 85.00 to KFC OSU has been completed. Your new balance: GHS 1,332.00. Payment for GHS20.00 to MTN BUNDLE. Transaction Id: 4820020417. Tax Charged 0. </span></p>
+            <p><span>Cash Out made for GHS300.00 to ADOM VENTURES. Financial Transaction Id: 4820021588. Payment made for GHS 500.00 to YAW BOATENG. Reference: supplies. Fee charged: GHS3.75. </span><span>Cash Out made for GHS300.00 to ADOM VENTURES. Financial Transaction Id: 4820021588. Payment made for GHS 500.00 to YAW BOATENG. Reference: supplies. Fee charged: GHS3.75. </span></p>
+            <p><span>Payment received for GHS 1,200.00 from KWAME MENSAH. Reference: rent. TRANSACTION FEE: 0.00 Payment made for GHS 50.00 to AMA OWUSU. Current Balance: GHS 1,282.00. Fee charged: GHS0.00. </span><span>Payment received for GHS 1,200.00 from KWAME MENSAH. Reference: rent. TRANSACTION FEE: 0.00 Payment made for GHS 50.00 to AMA OWUSU. Current Balance: GHS 1,282.00. Fee charged: GHS0.00. </span></p>
+            <p><span>Payment for GHS20.00 to MTN BUNDLE. Transaction Id: 4820020417. Tax Charged 0. Your payment of GHS 85.00 to KFC OSU has been completed. Your new balance: GHS 1,332.00. </span><span>Payment for GHS20.00 to MTN BUNDLE. Transaction Id: 4820020417. Tax Charged 0. Your payment of GHS 85.00 to KFC OSU has been completed. Your new balance: GHS 1,332.00. </span></p>
+            <p><span>Payment made for GHS 500.00 to YAW BOATENG. Reference: supplies. Fee charged: GHS3.75. Cash Out made for GHS300.00 to ADOM VENTURES. Financial Transaction Id: 4820021588. </span><span>Payment made for GHS 500.00 to YAW BOATENG. Reference: supplies. Fee charged: GHS3.75. Cash Out made for GHS300.00 to ADOM VENTURES. Financial Transaction Id: 4820021588. </span></p>
+          </div>
 
           <div class="chips" role="group" aria-label="See how tally reads each kind of payment">
             <div class="chips-side">
@@ -84,7 +95,16 @@
           <div class="phone-frame">
             <div class="phone">
               <div class="phone-screen">
+                <div class="chat-header" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+                  <span class="chat-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 6v12M10.5 6v12M14 6v12M17.5 6v12M4 15.5 20.5 8.5" /></svg></span>
+                  <span><b>tally</b><small class="status-idle">bot</small><small class="status-typing">typing…</small></span>
+                </div>
                 <div class="chat" role="log" aria-live="off" aria-relevant="additions" aria-label="Example chat with tally"></div>
+                <div class="chat-input" aria-hidden="true">
+                  <span>Message</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg>
+                </div>
                 <div class="quick-replies" role="group" aria-label="Ask tally">
                   <button type="button" data-play="food">Food spend</button>
                   <button type="button" data-play="summary">/summary</button>
@@ -96,6 +116,8 @@
         </div>
       </section>
     </main>
+
+    <div class="tracker" aria-hidden="true"><span>Click</span></div>
 
     <template id="scenes">
       <div data-scene="payments">

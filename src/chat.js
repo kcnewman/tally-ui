@@ -8,7 +8,7 @@ const FOLD_MS = 550;
 const SPRING_MS = 900;
 const SPRING = springCurve({ damping: 0.82, frequency: 1.6 });
 
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function createChat(chat, scenes) {
   const track = document.createElement("div");
