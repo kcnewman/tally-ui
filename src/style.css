@@ -1,0 +1,55 @@
+@import "tailwindcss";
+/* Self-hosted, one variable file: weight and optical size (big text gets the chunkier cut). */
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+
+@theme {
+  --color-ink: #0c0c0d;
+  --color-mute: #6e6e73;
+  --color-line: #e8e8ed;
+  --color-soft: #f5f5f7;
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The tally logo: the wordmark with the double l crossed like a tally mark.
+   One color (currentColor). --logo-bg is the color behind it: the slash gets a halo in it,
+   so it reads as crossing in front of the l's. */
+.logo {
+  --logo-bg: #fff;
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.logo-ll {
+  position: relative;
+}
+.logo-ll svg {
+  position: absolute;
+  left: 0%;
+  top: 31%;
+  width: 104%;
+  height: 37%;
+  overflow: visible;
+}
+.logo-ll path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.logo-ll path:first-child {
+  stroke: var(--logo-bg);
+  stroke-width: 0.1em;
+}
+.logo-ll path:last-child {
+  stroke: currentColor;
+  stroke-width: 0.045em;
+}

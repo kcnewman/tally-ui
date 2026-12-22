@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tally · Know where your money goes</title>
+    <meta name="description" content="Afua reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- One screen, no scroll: logo, the hook, one action. The demo board goes below the action (next step). -->
+    <main class="flex h-svh min-h-[560px] flex-col overflow-hidden">
+      <header class="mx-auto w-full max-w-[1200px] px-6 py-6 md:px-10">
+        <span class="logo text-[30px]" role="img" aria-label="tally"
+          ><span aria-hidden="true">ta</span
+          ><span aria-hidden="true" class="logo-ll"
+            >ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" /><path d="M0 100 100 0" /></svg></span
+          ><span aria-hidden="true">y</span></span
+        >
+      </header>
+
+      <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[6svh] text-center md:px-10">
+        <h1 class="font-display text-[44px] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance] sm:text-[64px] lg:text-[84px]">
+          Know where your money goes.
+        </h1>
+        <p class="mt-5 max-w-[520px] text-[17px] leading-relaxed text-mute sm:text-[19px]">
+          Afua reads your MoMo and bank SMS and tells you where it all went, right inside Telegram.
+        </p>
+        <div class="mt-8 flex items-center gap-6">
+          <!-- shortcut: the bot link is not ready yet. Set href to the t.me link of the Afua bot. -->
+          <a
+            href="#"
+            class="inline-flex h-14 items-center rounded-full bg-ink px-9 text-[17px] font-semibold text-white outline-none transition hover:bg-ink/85 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 active:scale-[0.98]"
+            >Try now</a
+          >
+          <button
+            type="button"
+            popovertarget="privacy"
+            class="rounded text-[15px] font-medium underline decoration-ink/30 underline-offset-4 outline-none transition hover:decoration-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+          >
+            Privacy
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- The full privacy notice. The Telegram bot will link here too. -->
+    <div
+      id="privacy"
+      popover
+      class="m-auto max-h-[85svh] w-[min(640px,calc(100vw-32px))] overflow-y-auto rounded-3xl bg-white p-8 text-ink shadow-2xl backdrop:bg-black/40 sm:p-10"
+    >
+      <div class="flex items-start justify-between gap-6">
+        <h2 class="font-display text-[32px] font-bold leading-tight">Privacy</h2>
+        <button
+          type="button"
+          popovertarget="privacy"
+          popovertargetaction="hide"
+          aria-label="Close"
+          class="grid size-10 shrink-0 place-items-center rounded-full bg-soft outline-none transition hover:bg-line focus-visible:ring-2 focus-visible:ring-ink"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <!-- shortcut: placeholder until the privacy notice is finalised. -->
+      <p class="mt-4 text-[16px] leading-relaxed text-mute">The full privacy notice will be here once it is finalised.</p>
+    </div>
+  </body>
+</html>
