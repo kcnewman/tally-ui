@@ -8,12 +8,14 @@ import { setUpRipples, setUpTracker } from "./page/pointer.js";
 import { setUpThemeToggle } from "./page/theme.js";
 import { setUpTryButton } from "./page/try-button.js";
 import { setUpFaq } from "./popups/faq.js";
+import { setUpPopupFocus } from "./popups/focus.js";
 import { setUpPhoneQr } from "./popups/phone-qr.js";
 import { setUpPopoverFallback } from "./popups/popover-fallback.js";
 
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 setUpPopoverFallback();
+setUpPopupFocus();
 setUpThemeToggle(document.querySelector(".theme-toggle"));
 setUpFaq(document.querySelector(".faq"));
 setUpPhoneQr(document.getElementById("phone-qr"), document.querySelector(".try-button"));
