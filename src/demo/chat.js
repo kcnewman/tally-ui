@@ -44,7 +44,8 @@ export function createChat(chat, scenes) {
     try {
       await wait(REPLY_AFTER_MS, signal);
       show(typing);
-      await wait(TYPING_MS, signal);
+      await Promise.all([wait(TYPING_MS, signal), cediSign()]);
+      signal.throwIfAborted();
     } catch (error) {
       typing.remove();
       throw error;
@@ -85,6 +86,11 @@ function prepare(template) {
   const botNow = now.replace(/\s/, "").toLowerCase();
   for (const time of message.querySelectorAll("time")) time.textContent = message.classList.contains("from-bot") ? botNow : now;
   return message;
+}
+
+/** The cedi sign has its own font file; tally keeps typing until it is here, so amounts never change shape. */
+function cediSign() {
+  return document.fonts.load('1em "Bricolage Grotesque Variable"', "₵").catch(() => {});
 }
 
 function createTyping() {
