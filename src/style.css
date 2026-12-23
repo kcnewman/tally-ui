@@ -34,8 +34,6 @@
   --color-tick: #356b50;
   --color-sent: #dcf0e2;
   --color-wallpaper: #cfe1d5;
-  --color-todo: #fff1c2;
-  --color-on-todo: #7a5b00;
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -67,8 +65,6 @@
     --color-tick: #8fd3b0;
     --color-sent: #1f4a36;
     --color-wallpaper: #0f1713;
-    --color-todo: #46380f;
-    --color-on-todo: #ffdc85;
     }
 }
 
@@ -851,6 +847,9 @@
   .bubble mark ~ mark {
     animation-delay: 1s;
   }
+  .bubble p + p mark {
+    animation-delay: 1.3s;
+  }
   [data-count] {
     display: inline-block;
     font-variant-numeric: tabular-nums;
@@ -1100,7 +1099,7 @@
     margin: auto;
     max-height: 85svh;
     width: min(680px, calc(100vw - 32px));
-    overflow-y: auto;
+    overflow-y: scroll;
     overscroll-behavior: contain;
     border-radius: 1.5rem;
     background: var(--color-surface);
@@ -1112,6 +1111,32 @@
   @media (width >= 40rem) {
     .dialog {
       padding: 2.5rem;
+    }
+  }
+  /* A slim bar that stays clear of the round corners; its space is always kept, so
+     opening an answer never shifts the text */
+  .dialog {
+    scrollbar-gutter: stable both-edges;
+  }
+  .dialog::-webkit-scrollbar {
+    width: 12px;
+  }
+  .dialog::-webkit-scrollbar-track {
+    margin-block: 1.25rem;
+    background: transparent;
+  }
+  .dialog::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-ink) 22%, transparent) content-box;
+  }
+  .dialog::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .dialog {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--color-ink) 22%, transparent) transparent;
     }
   }
   .dialog-small {
@@ -1194,6 +1219,9 @@
       grid-template-columns: 1fr 1fr;
     }
   }
+  .privacy-text {
+    margin-top: 1.5rem;
+  }
   .privacy-text h3 {
     margin-top: 1.75rem;
     font-size: 17px;
@@ -1209,11 +1237,80 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .todo {
-    border-radius: 6px;
-    background: var(--color-todo);
-    padding: 0 4px;
-    color: var(--color-on-todo);
+  .privacy-text ul {
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.375rem;
+    list-style: disc;
+    padding-left: 1.25rem;
+    font-size: 15px;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-ink) 75%, transparent);
+  }
+  .faq {
+    margin-top: 1rem;
+    interpolate-size: allow-keywords;
+  }
+  /* Short enough to scroll back up, and a sticky button would cover the arrows */
+  #faq .dialog-close {
+    position: relative;
+  }
+  .faq details + details {
+    border-top: 1px solid var(--color-line);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: 0.5rem;
+    padding-block: 0.875rem;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "";
+    flex: none;
+    margin-right: 0.25rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid var(--color-mute);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    transition: rotate 0.2s;
+  }
+  .faq [open] summary::after {
+    rotate: 225deg;
+  }
+  .faq summary:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+  .faq p {
+    margin: 0;
+    padding: 0 2rem 1rem 0;
+  }
+  .faq p + p {
+    margin-top: -0.375rem;
+  }
+  .faq p button {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .faq details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      content-visibility 0.25s allow-discrete;
+  }
+  .faq details[open]::details-content {
+    height: auto;
   }
 
   /* Closing only fades opacity on two layers, so nothing repaints. Dialogs stay
@@ -1327,6 +1424,10 @@
     .bubble mark,
     .struck::after {
       animation: none;
+    }
+    .faq summary::after,
+    .faq details::details-content {
+      transition: none;
     }
     .theme-toggle svg {
       transition-property: opacity;
