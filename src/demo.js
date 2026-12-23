@@ -25,7 +25,7 @@ export function setUpDemo(demo, scenes, ready) {
         const chips = [...demo.querySelectorAll(`.chip[data-play="${name}"]`)];
         const source = tapped ?? chips.find(isOnScreen);
         for (const chip of demo.querySelectorAll(".is-playing")) chip.classList.remove("is-playing");
-        const isPayment = scenes.content.querySelector(`[data-scene="${name}"] .notice`);
+        const isPayment = scenes.content.querySelector(`[data-scene="${name}"] > .notice:first-child`);
         const landed = isPayment && source && !reducedMotion && throwIcon(source.firstElementChild, demo.querySelector(".phone-screen"), signal);
         for (const chip of chips) chip.classList.add("is-playing");
         await landed;

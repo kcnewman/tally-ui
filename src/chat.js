@@ -8,6 +8,7 @@ const NOTICE_MS = 450;
 const NOTICE_LEAVES_MS = 520;
 const NOTICE_SHADOW_PX = 40;
 const KEY_MS = [35, 85];
+const READ_MS = 1300;
 const PAUSE_MS = 400;
 const TAP_MS = 420;
 const SLOW_TAP_MS = 1100;
@@ -25,6 +26,8 @@ export function createChat(chat, scenes) {
   return async function play(name, signal, { byItself }) {
     const messages = [...scenes.content.querySelector(`[data-scene="${name}"]`).children].map(prepare);
     for (const message of messages) {
+      // Time to read the last message before the next thing happens; replies bring their own pause
+      if (message !== messages[0] && !message.classList.contains("from-bot")) await wait(READ_MS, signal);
       if (message.classList.contains("notice")) await showNotice(chat.parentElement, message, signal);
       else if (message.classList.contains("from-bot")) await reply(conversation, message, signal);
       else {
