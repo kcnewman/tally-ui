@@ -7,6 +7,10 @@ const NOTICE_STAYS_MS = 1500;
 const NOTICE_MS = 450;
 const NOTICE_LEAVES_MS = 520;
 const NOTICE_SHADOW_PX = 40;
+const KEY_MS = [35, 85];
+const PAUSE_MS = 400;
+const TAP_MS = 420;
+const SLOW_TAP_MS = 1100;
 const SPRING_MS = 900;
 const SPRING = springCurve({ damping: 0.82, frequency: 1.6 });
 
@@ -18,12 +22,18 @@ export function createChat(chat, scenes) {
   chat.append(track);
   const conversation = { chat, track, offset: 0, startedAt: 0, slide: null };
 
-  return async function play(name, signal) {
+  return async function play(name, signal, { byItself }) {
     const messages = [...scenes.content.querySelector(`[data-scene="${name}"]`).children].map(prepare);
     for (const message of messages) {
       if (message.classList.contains("notice")) await showNotice(chat.parentElement, message, signal);
       else if (message.classList.contains("from-bot")) await reply(conversation, message, signal);
-      else add(conversation, message, () => track.append(message));
+      else {
+        if (message.hasAttribute("data-typed") && !reducedMotion) {
+          if (byItself) await tap(track.querySelector(".chat-message:last-child > .bubble-action"), signal, SLOW_TAP_MS);
+          await typeOut(chat.parentElement.querySelector(".chat-input"), message, signal);
+        }
+        add(conversation, message, () => track.append(message));
+      }
     }
   };
 }
@@ -39,8 +49,45 @@ export function wait(ms, signal) {
 function prepare(template) {
   const message = template.cloneNode(true);
   const now = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  for (const time of message.querySelectorAll("time")) time.textContent = now;
+  for (const time of message.querySelectorAll("time")) time.textContent = time.closest(".from-bot") ? now.replace(/\s/, "").toLowerCase() : now;
   return message;
+}
+
+/** Writes a message in the Message box and taps send, so it is clear a person sends it */
+async function typeOut(input, message, signal) {
+  const field = input.firstElementChild;
+  const placeholder = field.textContent;
+  const text = message.querySelector(".bubble").firstChild.textContent;
+  try {
+    input.classList.add("is-writing");
+    field.textContent = "";
+    await wait(PAUSE_MS, signal);
+    input.classList.add("has-text");
+    for (let end = 1; end <= text.length; end++) {
+      field.textContent = text.slice(0, end);
+      await wait(KEY_MS[0] + Math.random() * (KEY_MS[1] - KEY_MS[0]), signal);
+    }
+    await wait(PAUSE_MS, signal);
+    await tap(input.querySelector(".send"), signal);
+  } finally {
+    input.classList.remove("is-writing", "has-text");
+    field.textContent = placeholder;
+  }
+}
+
+/** Shows a fingertip pressing something */
+async function tap(target, signal, duration = TAP_MS) {
+  if (!target) return;
+  const finger = document.createElement("i");
+  finger.className = "finger";
+  target.append(finger);
+  finger.animate({ opacity: [0, 1, 1, 0], scale: [1.6, 1, 1, 1.5] }, { duration, easing: "ease-out", fill: "forwards" });
+  target.animate({ scale: [1, 0.95, 0.95, 1] }, { duration, easing: "ease-out" });
+  try {
+    await wait(duration, signal);
+  } finally {
+    finger.remove();
+  }
 }
 
 async function reply(conversation, message, signal) {

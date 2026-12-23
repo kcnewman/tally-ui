@@ -1,8 +1,7 @@
 import { createChat, reducedMotion, wait } from "./chat.js";
 import { throwIcon } from "./throw.js";
 
-const chipRow = matchMedia("(width < 64rem)").matches;
-const INTRO = ["payments", "file", chipRow ? "summary" : "food"];
+const INTRO = ["payments", "file", "where"];
 const INTRO_PAUSE_MS = 1200;
 
 export function setUpDemo(demo, scenes, ready) {
@@ -25,7 +24,7 @@ export function setUpDemo(demo, scenes, ready) {
         const landed = isPayment && source && !reducedMotion && throwIcon(source.firstElementChild, demo.querySelector(".phone-screen"), signal);
         for (const chip of chips) chip.classList.add("is-playing");
         await landed;
-        await play(name, signal);
+        await play(name, signal, { byItself: names === INTRO });
         for (const chip of chips) chip.classList.remove("is-playing");
       }
       demo.classList.remove("is-talking");
