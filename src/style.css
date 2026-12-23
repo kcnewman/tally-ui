@@ -698,6 +698,33 @@
     background: #0b0b0c;
   }
 
+  /* Time, signal, Wi-Fi and battery, centred in the space each side of the camera pill */
+  .status-bar {
+    position: absolute;
+    inset: 2.2cqw 0 auto;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    height: 9.2cqw;
+    padding-inline: 5cqw 4cqw;
+    font-size: 4.5cqw;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--color-ink);
+  }
+  .status-bar > span {
+    display: flex;
+    width: 25cqw;
+    align-items: center;
+    justify-content: center;
+  }
+  .status-icons {
+    gap: 1.3cqw;
+  }
+  .status-icons svg {
+    height: 3.1cqw;
+  }
   .chat-header {
     z-index: 1;
     display: flex;

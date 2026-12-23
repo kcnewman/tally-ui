@@ -9,6 +9,11 @@ export function setUpDemo(demo, scenes, ready) {
   const play = createChat(chat, scenes);
   let run = new AbortController();
 
+  const clock = demo.querySelector(".status-time");
+  const tellTime = () => (clock.textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, ""));
+  tellTime();
+  setInterval(tellTime, 5000);
+
   const start = async (names, pause, tapped) => {
     run.abort();
     run = new AbortController();
