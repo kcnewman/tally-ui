@@ -1,1 +1,1 @@
-# tally landing page:
+# tally landing page
