@@ -45,7 +45,7 @@
     --page-in: 0ms;
   }
   :root[data-intro] {
-    --leave: 4.9s; /* the logo sets off for its corner */
+    --leave: 4.5s; /* the logo sets off for its corner */
     --headline-in: calc(var(--leave) + 0.45s);
     --settle: calc(var(--headline-in) + 1.45s); /* the headline sets off for its place */
     --page-in: calc(var(--settle) + 0.5s);
@@ -200,6 +200,9 @@
   .word:nth-child(5) {
     --delay: 340ms;
   }
+  .word:nth-child(6) {
+    --delay: 410ms;
+  }
   .struck {
     position: relative;
   }
@@ -215,8 +218,8 @@
     animation: grow 0.5s calc(var(--page-in) + 0.9s) cubic-bezier(0.6, 0, 0.3, 1) both;
   }
 
-  /* Intro, once per visit: the logo draws itself and says what it knows, then flies to its corner.
-     The headline has the last word in the middle and glides up to its place as the page arrives.
+  /* Intro, once per visit: the logo draws itself, small spends pass by, then it flies to its corner.
+     The headline asks its question in the middle and glides up to its place as the page arrives.
      src/intro.js measures both trips before anything plays. */
 
   [data-intro="waiting"] * {
@@ -237,11 +240,6 @@
     white-space: nowrap;
     animation: hide 1ms var(--settled) both;
   }
-  .intro-says {
-    display: flex;
-    align-items: baseline;
-    gap: 0.24em;
-  }
   .intro-flight {
     display: flex;
     transform-origin: 0 0;
@@ -249,17 +247,10 @@
   }
   .intro .logo {
     font-variation-settings: "opsz" 26; /* the header logo's letter shapes, so the swap is invisible */
-    animation:
-      fade-in 0.5s both,
-      logo-aside 0.9s 0.95s cubic-bezier(0.65, 0, 0.15, 1) backwards;
+    animation: fade-in 0.5s both;
   }
   .intro .logo path {
     animation-delay: 0.35s;
-  }
-  .intro-knows {
-    animation:
-      flow-in 0.8s 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-      flow-out 0.45s var(--leave) cubic-bezier(0.5, 0, 0.75, 0.4) forwards;
   }
   .intro-lines {
     display: grid;
@@ -268,16 +259,16 @@
     color: var(--color-brand);
   }
   .intro-lines > span {
-    --at: 1.5s;
-    --until: 2.4s;
+    --at: 1s;
+    --until: 1.95s;
     grid-area: 1 / 1;
   }
   .intro-lines > span:nth-child(2) {
-    --at: 2.7s;
-    --until: 3.6s;
+    --at: 2.2s;
+    --until: 3.15s;
   }
   .intro-lines > span:nth-child(3) {
-    --at: 3.85s;
+    --at: 3.4s;
     --until: var(--leave);
   }
   .intro-lines span span {
@@ -293,6 +284,9 @@
   }
   .intro-lines span span:nth-child(3) {
     --turn: 140ms;
+  }
+  .intro-lines span span:nth-child(4) {
+    --turn: 210ms;
   }
   [data-intro] header .logo {
     animation: fade-in 1ms var(--settled) both;
@@ -311,11 +305,6 @@
   }
   .after-intro {
     animation: fade-in 0.7s var(--page-in) both;
-  }
-  @keyframes logo-aside {
-    from {
-      transform: translateX(var(--aside));
-    }
   }
   @keyframes logo-fly {
     to {
@@ -627,9 +616,9 @@
     --counting: 0.17;
     fill: none;
     stroke: var(--color-brand);
-    stroke-width: 2.2;
+    stroke-width: 2.8;
     stroke-linecap: round;
-    opacity: 0.05;
+    opacity: 0.07;
     transition: opacity 0.5s;
   }
   @media (width < 48rem) {
@@ -642,7 +631,17 @@
     opacity: 0.25;
   }
   .mark path {
+    scale: 0.65;
     stroke-dasharray: 1;
+    transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .mark.is-near path {
+    scale: 0.78;
+  }
+  @media (width < 48rem) {
+    .mark path {
+      scale: 0.93;
+    }
   }
   .phone-frame {
     position: relative;

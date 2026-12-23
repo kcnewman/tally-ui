@@ -28,13 +28,11 @@ function aim(intro, page) {
   const headline = page.querySelector(".headline");
 
   // Everything is held on its first frame here, so clear earlier values to read untouched positions
-  for (const name of ["--aside", "--travel"]) set(name, "0px");
+  set("--travel", "0px");
   const from = flight.getBoundingClientRect();
   const to = page.querySelector("header .logo").getBoundingClientRect();
   const place = headline.getBoundingClientRect();
 
-  // Alone, the logo stands in the middle; "knows" then makes it move over
-  set("--aside", `${(flight.parentElement.offsetWidth - from.width) / 2}px`);
   set("--fly-x", `${to.left - from.left}px`);
   set("--fly-y", `${to.top - from.top}px`);
   set("--fly-scale", to.width / from.width);
