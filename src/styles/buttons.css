@@ -1,33 +1,80 @@
 /* Actions */
 
-.button-primary {
+/* Try now: five tally marks and the line from under "money". They draw in as the page arrives,
+   and try-button.js plays them again */
+.try-button {
+  --marks-in: calc(var(--page-in) + 0.9s);
+  position: relative;
   display: inline-flex;
-  height: 3.25rem;
+  height: 3rem;
   align-items: center;
-  border-radius: 9999px;
-  background: var(--color-brand);
-  padding-inline: 2rem;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--color-on-brand);
+  gap: 0.75rem;
+  border-radius: 0.5rem;
+  padding-inline: 0.75rem;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   cursor: pointer;
-  box-shadow: 0 10px 22px -6px color-mix(in srgb, var(--color-brand) 45%, transparent);
   outline: none;
   transition:
-    translate 0.2s,
-    background-color 0.2s,
-    box-shadow 0.2s;
+    color 0.2s,
+    scale 0.15s;
 }
-.button-primary:hover {
-  translate: 0 -1px;
-  background: color-mix(in srgb, var(--color-brand), #000 8%);
-  box-shadow: 0 14px 28px -6px color-mix(in srgb, var(--color-brand) 60%, transparent);
+@media (hover: hover) {
+  .try-button:hover {
+    color: var(--color-brand);
+  }
 }
-.button-primary:active {
-  scale: 0.98;
+.try-button:active {
+  scale: 0.97;
 }
-.button-primary:focus-visible,
+.try-button svg {
+  width: 1.875rem;
+  height: 1.4375rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.try-button path {
+  stroke-dasharray: 1;
+  animation: mark 0.17s calc(var(--marks-in) + var(--turn, 0s)) cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+.try-button path:nth-child(2) {
+  --turn: 0.11s;
+}
+.try-button path:nth-child(3) {
+  --turn: 0.22s;
+}
+.try-button path:nth-child(4) {
+  --turn: 0.33s;
+}
+.try-button path:nth-child(5) {
+  --turn: 0.53s;
+  animation-duration: 0.3s;
+}
+.try-button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.5rem 0.375rem;
+  height: 2.5px;
+  border-radius: 1em;
+  background: var(--color-brand);
+  rotate: -2deg;
+  transform-origin: 0 50%;
+  animation: grow 0.42s calc(var(--marks-in) + 0.6s) cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+@keyframes mark {
+  from {
+    opacity: 0; /* hides the round cap until it draws */
+    stroke-dashoffset: 1;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+.try-button:focus-visible,
 .setup-note button:focus-visible,
 .link-button:focus-visible {
   box-shadow:

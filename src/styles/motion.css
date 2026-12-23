@@ -32,7 +32,9 @@
   }
   .bubble mark,
   .reaction,
-  .struck::after {
+  .struck::after,
+  .try-button path,
+  .try-button::after {
     animation: none;
   }
   .faq summary::after {
