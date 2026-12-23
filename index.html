@@ -115,7 +115,7 @@
                 <button type="button" class="chip chip-ask" data-play="food"><svg class="icon" aria-hidden="true"><use href="#icon-food" /></svg><span>Food spend</span></button>
               </div>
               <div class="chips-side chips-right">
-                <button type="button" class="chip" data-play="cash"><svg class="icon" aria-hidden="true"><use href="#icon-cash" /></svg><span>Cash in and out</span></button>
+                <button type="button" class="chip" data-play="cash"><svg class="icon" aria-hidden="true"><use href="#icon-cash" /></svg><span>Cash out</span></button>
                 <button type="button" class="chip" data-play="owed"><svg class="icon" aria-hidden="true"><use href="#icon-owed" /></svg><span>Who owes you</span></button>
                 <button type="button" class="chip chip-ask" data-play="budget"><svg class="icon" aria-hidden="true"><use href="#icon-budget" /></svg><span>Set budget</span></button>
                 <button type="button" class="chip" data-play="fees"><svg class="icon" aria-hidden="true"><use href="#icon-fees" /></svg><span>Fees</span></button>
@@ -188,7 +188,9 @@
       </div>
       <div data-scene="cash">
         <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p><mark>Cash Out</mark> made for <mark>GHS300.00</mark> to <mark>ADOM VENTURES</mark>. Current Balance: GHS 1,032.00. Financial Transaction Id: 4820021588. Fee charged: GHS3.00.</p></div>
-        <div class="chat-message from-bot"><div class="bubble"><p>🏧 <mark><b data-count>GH₵300</b></mark> at <mark>Adom Ventures</mark></p><p class="text-mute italic"><mark>Cash out</mark> at <time></time>, fee GH₵3</p></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p>🏧 <mark><b data-count>GH₵300</b></mark> at <mark>Adom Ventures</mark></p><p class="text-mute italic"><mark>Cash out</mark> at <time></time>, fee GH₵3</p><p>💵 GH₵300 not logged yet</p><p class="mt-2">Reply with what it went on.</p></div></div>
+        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">20 trotro, 50 waakye<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span></div></div>
+        <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Cash logged 💵</p><p class="mt-2">🚕 <b data-count>GH₵20</b> Transport, trotro</p><p>🍲 <b data-count>GH₵50</b> Food, waakye</p><p class="mt-2"><mark><b data-count>GH₵230</b></mark> of your GH₵300 cash isn't logged yet.</p></div></div>
       </div>
       <div data-scene="owed">
         <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p><mark>Payment made</mark> for <mark>GHS 60.00</mark> to <mark>MAAME KITCHEN</mark> Current Balance: GHS 1,272.00. Reference: lunch. Transaction ID: 4820023316. Fee charged: GHS0.00.</p></div>
@@ -224,7 +226,7 @@
       <button type="button" popovertarget="phone-qr" popovertargetaction="hide" aria-label="Close" class="dialog-close">
         <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
-      <div class="try-now">
+      <div class="dialog-body try-now">
         <div>
           <div class="qr-code" aria-hidden="true"></div>
           <a class="qr-link"></a>
@@ -245,40 +247,42 @@
       <button type="button" popovertarget="faq" popovertargetaction="hide" aria-label="Close" class="dialog-close">
         <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
-      <h2 class="text-[32px] leading-tight font-bold">Questions</h2>
+      <h2 class="dialog-title">Questions</h2>
+      <div class="dialog-body">
       <div class="faq privacy-text">
         <details name="faq">
           <summary>Can tally move my money?</summary>
-          <p>No. It only reads the SMS your bank and MoMo already send you. It never asks for your PIN or a bank login.</p>
+          <div class="answer"><p>No. It only reads the SMS your bank and MoMo already send you. It never asks for your PIN or a bank login.</p></div>
         </details>
         <details name="faq">
           <summary>Who can see my money?</summary>
-          <p>Only you can see it in tally. If you report a problem, support can see when payments happened and their type, never amounts or names.</p><p>SMS that tally can't read, amounts included, and messages you type go to Google Gemini, which may use them to improve its products. The <button type="button" popovertarget="privacy">privacy notice</button> has the details.</p>
+          <div class="answer"><p>Only you can see it in tally. If you report a problem, support can see when payments happened and their type, never amounts or names.</p><p>SMS that tally can't read, amounts included, and messages you type go to Google Gemini, which may use them to improve its products. The <button type="button" popovertarget="privacy">privacy notice</button> has the details.</p></div>
         </details>
         <details name="faq">
           <summary>Does it read all my messages?</summary>
-          <p>No. Your phone is set up to pass on only SMS that mention money in cedis. tally doesn't keep any from personal numbers.</p>
+          <div class="answer"><p>No. Your phone is set up to pass on only SMS that mention money in cedis. tally doesn't keep any from personal numbers.</p></div>
         </details>
         <details name="faq">
           <summary>Which banks and wallets work?</summary>
-          <p>MTN MoMo, Telecel Cash and Ecobank for now. Payments from other banks aren't recorded yet.</p>
+          <div class="answer"><p>MTN MoMo, Telecel Cash and Ecobank for now. Payments from other banks aren't recorded yet.</p></div>
         </details>
         <details name="faq">
           <summary>Does it work on iPhone and Android?</summary>
-          <p>Yes. Android uses a small app called Sms Forwarder. iPhone uses a shortcut and needs iOS 17 or newer. You set it up once, in about five minutes.</p>
+          <div class="answer"><p>Yes. Android uses a small app called Sms Forwarder. iPhone uses a shortcut and needs iOS 17 or newer. You set it up once, in about five minutes.</p></div>
         </details>
         <details name="faq">
           <summary>What if it gets something wrong?</summary>
-          <p>Tap Fix on the payment to correct it. You can also ask in the chat: tally shows you the change first, and nothing changes until you tap Yes.</p>
+          <div class="answer"><p>Tap Fix on the payment to correct it. You can also ask in the chat: tally shows you the change first, and nothing changes until you tap Yes.</p></div>
         </details>
         <details name="faq">
           <summary>How do I stop or delete everything?</summary>
-          <p>Pause in /settings stops tracking for a while. Delete all in /help removes your account and your data, and copies in backups are gone within 30 days.</p>
+          <div class="answer"><p>Pause in /settings stops tracking for a while. Delete all in /help removes your account and your data, and copies in backups are gone within 30 days.</p></div>
         </details>
         <details name="faq">
           <summary>Can I join now?</summary>
-          <p>tally is invite-only while we test it with friends, so you need an invite link to start.</p>
+          <div class="answer"><p>tally is invite-only while we test it with friends, so you need an invite link to start.</p></div>
         </details>
+      </div>
       </div>
     </div>
 
@@ -286,9 +290,10 @@
       <button type="button" popovertarget="privacy" popovertargetaction="hide" aria-label="Close" class="dialog-close">
         <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
-      <h2 class="text-[32px] leading-tight font-bold">Privacy</h2>
+      <h2 class="dialog-title">Privacy</h2>
+      <div class="dialog-body">
       <!-- Mirrors PRIVACY.md in the bot repo, with "tally" for "Afua" -->
-      <p class="mt-1 text-[14px] text-mute">Version 5</p>
+      <p class="text-[14px] text-mute">Version 5</p>
       <ul class="privacy-summary">
         <li><b>Only you see your money.</b> No ads, never sold, never shown to other users.</li>
         <li><b>Google Gemini helps read.</b> It gets SMS tally can't read, amounts included, and messages you type.</li>
@@ -337,6 +342,7 @@
         </ul>
       <h3>8. Changes</h3>
         <p>If this notice changes, tally asks you to agree again before reading any new SMS.</p>
+      </div>
       </div>
     </div>
     </div>

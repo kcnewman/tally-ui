@@ -1,5 +1,6 @@
 import { setUpChipDrift } from "./chip-drift.js";
 import { setUpDemo } from "./demo.js";
+import { setUpFaq } from "./faq.js";
 import { introOver } from "./intro.js";
 import { redrawOnHover } from "./logo.js";
 import { setUpMarks } from "./marks.js";
@@ -20,6 +21,8 @@ setUpDemo(document.querySelector(".demo"), document.getElementById("scenes"), in
 
 let marks;
 intro.then(() => (marks = setUpMarks(document.querySelector(".pattern"), { animate: !reducedMotion })));
+
+setUpFaq(document.querySelector(".faq"), { animate: !reducedMotion });
 
 setUpPhoneQr(document.getElementById("phone-qr"), document.querySelector(".button-primary"));
 
