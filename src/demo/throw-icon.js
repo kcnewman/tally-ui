@@ -1,4 +1,4 @@
-import { wait } from "./chat.js";
+import { wait } from "../motion.js";
 
 const WIND_UP_MS = 130;
 const FLIGHT_MS = 620;

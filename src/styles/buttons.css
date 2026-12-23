@@ -1,0 +1,73 @@
+/* Actions */
+
+.button-primary {
+  display: inline-flex;
+  height: 3.25rem;
+  align-items: center;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  padding-inline: 2rem;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-on-brand);
+  cursor: pointer;
+  box-shadow: 0 10px 22px -6px color-mix(in srgb, var(--color-brand) 45%, transparent);
+  outline: none;
+  transition:
+    translate 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.button-primary:hover {
+  translate: 0 -1px;
+  background: color-mix(in srgb, var(--color-brand), #000 8%);
+  box-shadow: 0 14px 28px -6px color-mix(in srgb, var(--color-brand) 60%, transparent);
+}
+.button-primary:active {
+  scale: 0.98;
+}
+.button-primary:focus-visible,
+.setup-note button:focus-visible,
+.link-button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-page),
+    0 0 0 4px var(--color-ink);
+}
+.link-button {
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  outline: none;
+  transition: text-decoration-color 0.2s;
+}
+.link-button:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+/* Desktops get the QR code first; phones go straight to Telegram */
+.on-desktop {
+  display: none;
+}
+@media (pointer: fine) {
+  .on-desktop {
+    display: inline-flex;
+  }
+  .on-touch {
+    display: none;
+  }
+}
+
+.icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

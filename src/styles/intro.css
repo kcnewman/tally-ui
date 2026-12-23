@@ -1,0 +1,115 @@
+/* Intro, once per visit: the logo draws itself, small spends pass by, then it flies to its corner.
+   The headline asks its question in the middle and glides up to its place as the page arrives.
+   src/page/intro.js measures both trips before anything plays. */
+
+[data-intro="waiting"] * {
+  animation-play-state: paused !important;
+}
+.intro {
+  display: none;
+}
+[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* also keeps clicks off the page while it is still invisible */
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  font-size: 1.3em;
+  line-height: 1.15;
+  white-space: nowrap;
+  animation: hide 1ms var(--settled) both;
+}
+.intro-flight {
+  display: flex;
+  transform-origin: 0 0;
+  animation: logo-fly 1.2s var(--leave) cubic-bezier(0.65, 0, 0.15, 1) forwards;
+}
+.intro .logo {
+  font-variation-settings: "opsz" 26; /* the header logo's letter shapes, so the swap is invisible */
+  animation: fade-in 0.5s both;
+}
+.intro .logo path {
+  animation-delay: 0.35s;
+}
+.intro-lines {
+  display: grid;
+  justify-items: center;
+  font-style: italic;
+  color: var(--color-brand);
+}
+.intro-lines > span {
+  --at: 1s;
+  --until: 1.95s;
+  grid-area: 1 / 1;
+}
+.intro-lines > span:nth-child(2) {
+  --at: 2.2s;
+  --until: 3.15s;
+}
+.intro-lines > span:nth-child(3) {
+  --at: 3.4s;
+  --until: var(--leave);
+}
+.intro-lines span span {
+  display: inline-block;
+  margin-inline: -0.15em; /* with the padding: room for slanted letters, which Safari cuts off */
+  padding-inline: 0.15em;
+  animation:
+    flow-in 0.7s calc(var(--at) + var(--turn, 0s)) var(--glide-out) both,
+    flow-out 0.3s calc(var(--until) + var(--turn, 0s) / 2) cubic-bezier(0.5, 0, 0.75, 0.4) forwards;
+}
+.intro-lines span span:nth-child(2) {
+  --turn: 70ms;
+}
+.intro-lines span span:nth-child(3) {
+  --turn: 140ms;
+}
+.intro-lines span span:nth-child(4) {
+  --turn: 210ms;
+}
+[data-intro] header .logo {
+  animation: fade-in 1ms var(--settled) both;
+}
+[data-intro] header .logo path {
+  animation-delay: 0s;
+}
+[data-intro] .headline {
+  animation: headline-settle 1.1s var(--settle) cubic-bezier(0.65, 0, 0.15, 1) both;
+}
+[data-intro] .word {
+  animation: flow-in 0.8s calc(var(--headline-in) + var(--delay, 60ms)) var(--glide-out) both;
+}
+[data-intro] .struck::after {
+  animation-delay: calc(var(--headline-in) + 0.85s);
+}
+.after-intro {
+  animation: fade-in 0.7s var(--page-in) both;
+}
+@keyframes logo-fly {
+  to {
+    transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-scale));
+  }
+}
+@keyframes headline-settle {
+  from {
+    transform: translateY(var(--travel));
+  }
+}
+@keyframes flow-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em);
+  }
+}
+@keyframes flow-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.45em);
+  }
+}
+@keyframes hide {
+  to {
+    visibility: hidden;
+  }
+}

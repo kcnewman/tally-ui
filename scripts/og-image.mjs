@@ -22,7 +22,7 @@ function tally(count) {
 
 const card = `<!doctype html>
 <html data-theme="dark">
-<link rel="stylesheet" href="${origin}/src/style.css">
+<link rel="stylesheet" href="${origin}/src/styles/index.css">
 <body style="margin:0">
   <div style="box-sizing:border-box;width:1200px;height:630px;padding:64px 76px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 82% 62%,var(--color-glow),transparent 52%),var(--color-page)">
     <span class="logo text-brand" style="font-size:60px"><span>ta</span><span class="logo-ll">ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1"/><path d="M0 100 100 0" pathLength="1"/></svg></span><span>y</span></span>

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
+
+@import "./page.css" layer(components);
+@import "./logo.css" layer(components);
+@import "./theme-toggle.css" layer(components);
+@import "./headline.css" layer(components);
+@import "./intro.css" layer(components);
+@import "./buttons.css" layer(components);
+@import "./demo.css" layer(components);
+@import "./marks.css" layer(components);
+@import "./phone.css" layer(components);
+@import "./chat.css" layer(components);
+@import "./message-box.css" layer(components);
+@import "./notice.css" layer(components);
+@import "./pointer.css" layer(components);
+@import "./popups.css" layer(components);
+@import "./phone-qr.css" layer(components);
+@import "./faq.css" layer(components);
+@import "./motion.css" layer(components);
+
+@custom-variant short (@media (max-height: 759px));

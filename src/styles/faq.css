@@ -1,0 +1,61 @@
+/* FAQ */
+
+/* Opens in the centre; faq.js then holds --top, so answers grow it downwards and the
+   close button stays put */
+#faq {
+  margin-top: var(--top, auto);
+  max-height: min(85svh, 92.5svh - var(--top, 0px));
+}
+.faq.dialog-text {
+  margin-top: 0;
+}
+.faq details + details {
+  border-top: 1px solid var(--color-line);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 0.5rem;
+  padding-block: 0.875rem;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "";
+  flex: none;
+  margin-right: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--color-mute);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 0.2s;
+}
+.faq .is-open summary::after {
+  rotate: 225deg;
+}
+.faq summary:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+.faq p {
+  margin: 0;
+  padding: 0 2rem 1rem 0;
+}
+.faq p + p {
+  margin-top: -0.375rem;
+}
+.faq p button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.faq-answer {
+  overflow: hidden;
+}

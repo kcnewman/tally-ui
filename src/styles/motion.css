@@ -1,0 +1,50 @@
+/* Entrances shared by the whole page, and what reduced motion turns off */
+
+.reveal {
+  animation: rise 0.9s var(--glide-out) calc(var(--page-in) + var(--delay, 0ms)) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-distance, 16px));
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion keeps the fades and drops all movement */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .word {
+    animation-name: fade-in;
+  }
+  .chip.is-playing .icon {
+    opacity: 1;
+    color: inherit;
+    scale: 1;
+  }
+  .chip.is-playing:not(.chip-ask) span {
+    translate: none;
+  }
+  .bubble mark,
+  .reaction,
+  .struck::after {
+    animation: none;
+  }
+  .faq summary::after {
+    transition: none;
+  }
+  .theme-toggle svg {
+    transition-property: opacity;
+  }
+  .dialog:is(:popover-open, .is-open) {
+    animation: none;
+  }
+  .chips-track.is-looping {
+    animation: none;
+  }
+}

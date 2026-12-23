@@ -26,12 +26,12 @@
       } catch {}
     </script>
     <link rel="preload" href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/styles/index.css" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <script>
-      // src/intro.js starts the intro; never leave the page blank if that fails to load
+      // src/page/intro.js starts the intro; never leave the page blank if that fails to load
       setTimeout(() => document.documentElement.dataset.intro === "waiting" && delete document.documentElement.dataset.intro, 4000);
     </script>
     <svg hidden>
@@ -39,6 +39,7 @@
         <path d="M1 5 4 8 9.5 1.5" />
         <path d="M6.2 6.2 8 8 13.5 1.5" />
       </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></symbol>
       <symbol id="icon-payments" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12h-15zM8.5 8V7a3.5 3.5 0 0 1 7 0v1" /></symbol>
       <symbol id="icon-transfers" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4z" /></symbol>
       <symbol id="icon-money-in" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4 16v4h16v-4" /></symbol>
@@ -163,58 +164,58 @@
 
     <template id="scenes">
       <div data-scene="payments">
-        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Your <mark>payment</mark> of <mark>GHS 35.00</mark> to <mark>ESI ENTERPRISE</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820017763.</p></div>
+        <div class="notice"><p>Your <mark>payment</mark> of <mark>GHS 35.00</mark> to <mark>ESI ENTERPRISE</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820017763.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💸 <mark><b data-count>GH₵35</b></mark> to <mark>Esi Enterprise</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time></p></div><button type="button" class="bubble-action" data-play="file">🏷 What for?</button></div>
       </div>
       <div data-scene="file">
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">food, waakye with Kofi<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span></div></div>
+        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">food, waakye with Kofi</div></div>
         <div class="chat-message from-bot"><div class="bubble">Filed under 🍲 Food ✅</div></div>
       </div>
       <div data-scene="where">
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">Where did all my money go?<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span></div></div>
+        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">Where did all my money go?</div></div>
         <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Where did all your money go? 💬</p><p>Rent: <span data-count>GH₵1,200</span></p><p>Family: <span data-count>GH₵640</span></p><p>Food: <span data-count>GH₵412.50</span></p><p>Transport: <span data-count>GH₵365.50</span></p><p>Airtime/data: <span data-count>GH₵300</span></p></div></div>
       </div>
       <div data-scene="transfers">
-        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p><mark>Payment made</mark> for <mark>GHS 50.00</mark> to <mark>AMA OWUSU</mark> Current Balance: GHS 1,282.00. Reference: lunch. Transaction ID: 4820018124. Fee charged: GHS0.00.</p></div>
+        <div class="notice"><p><mark>Payment made</mark> for <mark>GHS 50.00</mark> to <mark>AMA OWUSU</mark> Current Balance: GHS 1,282.00. Reference: lunch. Transaction ID: 4820018124. Fee charged: GHS0.00.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💸 <mark><b data-count>GH₵50</b></mark> to <mark>Ama Owusu</mark></p><p class="text-mute italic"><mark>Sent</mark> at <time></time></p></div></div>
       </div>
       <div data-scene="money-in">
-        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p><mark>Payment received</mark> for <mark>GHS 1,200.00</mark> from <mark>KWAME MENSAH</mark>. Current Balance: GHS 2,532.00. Reference: rent. Transaction ID: 4820019350.</p></div>
+        <div class="notice"><p><mark>Payment received</mark> for <mark>GHS 1,200.00</mark> from <mark>KWAME MENSAH</mark>. Current Balance: GHS 2,532.00. Reference: rent. Transaction ID: 4820019350.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💰 <mark><b data-count>GH₵1,200</b></mark> from <mark>Kwame Mensah</mark></p><p class="text-mute italic"><mark>Received</mark> at <time></time></p></div></div>
       </div>
       <div data-scene="bills">
-        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p><mark>Payment</mark> for <mark>GHS20.00</mark> to <mark>MTN BUNDLE</mark>. Current Balance: GHS 1,312.00. Transaction Id: 4820020417. Fee charged: GHS0.00.</p></div>
+        <div class="notice"><p><mark>Payment</mark> for <mark>GHS20.00</mark> to <mark>MTN BUNDLE</mark>. Current Balance: GHS 1,312.00. Transaction Id: 4820020417. Fee charged: GHS0.00.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>🧾 <mark><b data-count>GH₵20</b></mark> to <mark>Data bundle</mark></p><p class="text-mute italic"><mark>Airtime &amp; bills</mark>, <time></time></p></div></div>
       </div>
       <div data-scene="cash">
-        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p><mark>Cash Out</mark> made for <mark>GHS300.00</mark> to <mark>ADOM VENTURES</mark>. Current Balance: GHS 1,032.00. Financial Transaction Id: 4820021588. Fee charged: GHS3.00.</p></div>
+        <div class="notice"><p><mark>Cash Out</mark> made for <mark>GHS300.00</mark> to <mark>ADOM VENTURES</mark>. Current Balance: GHS 1,032.00. Financial Transaction Id: 4820021588. Fee charged: GHS3.00.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>🏧 <mark><b data-count>GH₵300</b></mark> at <mark>Adom Ventures</mark></p><p class="text-mute italic"><mark>Cash out</mark> at <time></time>, fee GH₵3</p><p>💵 GH₵300 not logged yet</p><p class="mt-2">Reply with what it went on.</p></div></div>
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">20 trotro, 50 waakye<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span></div></div>
+        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">20 trotro, 50 waakye</div></div>
         <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Cash logged 💵</p><p class="mt-2">🚕 <b data-count>GH₵20</b> Transport, trotro</p><p>🍲 <b data-count>GH₵50</b> Food, waakye</p><p class="mt-2"><mark><b data-count>GH₵230</b></mark> of your GH₵300 cash isn't logged yet.</p></div></div>
       </div>
       <div data-scene="owed">
-        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p><mark>Payment made</mark> for <mark>GHS 60.00</mark> to <mark>MAAME KITCHEN</mark> Current Balance: GHS 1,272.00. Reference: lunch. Transaction ID: 4820023316. Fee charged: GHS0.00.</p></div>
+        <div class="notice"><p><mark>Payment made</mark> for <mark>GHS 60.00</mark> to <mark>MAAME KITCHEN</mark> Current Balance: GHS 1,272.00. Reference: lunch. Transaction ID: 4820023316. Fee charged: GHS0.00.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💸 <mark><b data-count>GH₵60</b></mark> to <mark>Maame Kitchen</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time></p></div></div>
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">for Ama<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span><span class="reaction">👍</span></div></div>
-        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">/owed<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span></div></div>
+        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">for Ama<span class="reaction">👍</span></div></div>
+        <div class="chat-message from-me" data-typed><div class="bubble bubble-mine">/owed</div></div>
         <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Who owes you 🤝</p><p class="mt-2"><mark><b>Ama</b> owes you <b data-count>GH₵60</b></mark></p><p class="text-mute italic">1 payment</p></div></div>
       </div>
       <div data-scene="fees">
-        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Payment made for <mark>GHS 500.00</mark> to <mark>YAW BOATENG</mark> Current Balance: GHS 828.25. Transaction ID: 4820022741. Fee charged: <mark>GHS3.75</mark>.</p></div>
+        <div class="notice"><p>Payment made for <mark>GHS 500.00</mark> to <mark>YAW BOATENG</mark> Current Balance: GHS 828.25. Transaction ID: 4820022741. Fee charged: <mark>GHS3.75</mark>.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💸 <b data-count>GH₵500</b> to Yaw Boateng</p><p class="text-mute italic">Sent at <time></time>, <mark>fee <b data-count>GH₵3.75</b></mark></p></div></div>
       </div>
       <div data-scene="food">
-        <div class="chat-message from-me"><div class="bubble bubble-mine">How much did I spend on food this month?<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span></div></div>
+        <div class="chat-message from-me"><div class="bubble bubble-mine">How much did I spend on food this month?</div></div>
         <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">How much did you spend on food this month? 💬</p><p><b data-count>GH₵412.50</b></p></div></div>
       </div>
       <div data-scene="summary">
-        <div class="chat-message from-me"><div class="bubble bubble-mine">/summary<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span></div></div>
+        <div class="chat-message from-me"><div class="bubble bubble-mine">/summary</div></div>
         <div class="chat-message from-bot"><div class="bubble"><p class="font-semibold">Your summary 📊</p><p class="text-mute italic">This month, 48 payments</p><p class="mt-2"><b>Money in:</b> <span data-count>GH₵4,250</span></p><p><b>Money out:</b> <span data-count>GH₵2,918</span></p><p class="mt-2"><b>Balance:</b> <span data-count>GH₵1,332</span></p></div></div>
       </div>
       <div data-scene="budget">
-        <div class="chat-message from-me"><div class="bubble bubble-mine">set my food budget to 500<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span></div></div>
+        <div class="chat-message from-me"><div class="bubble bubble-mine">set my food budget to 500</div></div>
         <div class="chat-message from-bot"><div class="bubble">Budget set: 🍲 Food, <b>GH₵500</b> 🎯</div></div>
-        <div class="notice"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg><p class="notice-from"><b>MobileMoney</b><span>now</span></p><p>Your <mark>payment</mark> of <mark>GHS 35.00</mark> to <mark>ESI ENTERPRISE</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820024102.</p></div>
+        <div class="notice"><p>Your <mark>payment</mark> of <mark>GHS 35.00</mark> to <mark>ESI ENTERPRISE</mark> has been completed. Your new balance: GHS 1,332.00. Fee was GHS 0.00. Financial Transaction Id: 4820024102.</p></div>
         <div class="chat-message from-bot"><div class="bubble"><p>💸 <mark><b data-count>GH₵35</b></mark> to <mark>Esi Enterprise</mark></p><p class="text-mute italic"><mark>Paid</mark> at <time></time>, 🍲 Food</p></div></div>
         <div class="chat-message from-bot"><div class="bubble">Heads up 👀 You've used <mark><b>82%</b></mark> of your 🍲 Food budget: GH₵412.50 of GH₵500.</div></div>
       </div>
@@ -224,7 +225,7 @@
 
     <div id="phone-qr" popover class="dialog dialog-small">
       <button type="button" popovertarget="phone-qr" popovertargetaction="hide" aria-label="Close" class="dialog-close">
-        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <svg class="size-4" aria-hidden="true"><use href="#icon-close" /></svg>
       </button>
       <div class="dialog-body try-now">
         <div>
@@ -238,113 +239,112 @@
             <li><b>Connect your phone once.</b> A small app on Android or a shortcut on iPhone.</li>
             <li><b>Spend as usual.</b> Every payment shows up in your chat.</li>
           </ol>
-          <p class="privacy-note mt-4">It takes about five minutes. Only you see your money. <button type="button" popovertarget="privacy">Privacy</button></p>
+          <p class="setup-note mt-4">It takes about five minutes. Only you see your money. <button type="button" popovertarget="privacy">Privacy</button></p>
         </div>
       </div>
     </div>
 
     <div id="faq" popover class="dialog">
       <button type="button" popovertarget="faq" popovertargetaction="hide" aria-label="Close" class="dialog-close">
-        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <svg class="size-4" aria-hidden="true"><use href="#icon-close" /></svg>
       </button>
       <h2 class="dialog-title">Questions</h2>
       <div class="dialog-body">
-      <div class="faq privacy-text">
-        <details name="faq">
-          <summary>Can tally move my money?</summary>
-          <div class="answer"><p>No. It only reads the SMS your bank and MoMo already send you. It never asks for your PIN or a bank login.</p></div>
-        </details>
-        <details name="faq">
-          <summary>Who can see my money?</summary>
-          <div class="answer"><p>Only you can see it in tally. If you report a problem, support can see when payments happened and their type, never amounts or names.</p><p>SMS that tally can't read, amounts included, and messages you type go to Google Gemini, which may use them to improve its products. The <button type="button" popovertarget="privacy">privacy notice</button> has the details.</p></div>
-        </details>
-        <details name="faq">
-          <summary>Does it read all my messages?</summary>
-          <div class="answer"><p>No. Your phone is set up to pass on only SMS that mention money in cedis. tally doesn't keep any from personal numbers.</p></div>
-        </details>
-        <details name="faq">
-          <summary>Which banks and wallets work?</summary>
-          <div class="answer"><p>MTN MoMo, Telecel Cash and Ecobank for now. Payments from other banks aren't recorded yet.</p></div>
-        </details>
-        <details name="faq">
-          <summary>Does it work on iPhone and Android?</summary>
-          <div class="answer"><p>Yes. Android uses a small app called Sms Forwarder. iPhone uses a shortcut and needs iOS 17 or newer. You set it up once, in about five minutes.</p></div>
-        </details>
-        <details name="faq">
-          <summary>What if it gets something wrong?</summary>
-          <div class="answer"><p>Tap Fix on the payment to correct it. You can also ask in the chat: tally shows you the change first, and nothing changes until you tap Yes.</p></div>
-        </details>
-        <details name="faq">
-          <summary>How do I stop or delete everything?</summary>
-          <div class="answer"><p>Pause in /settings stops tracking for a while. Delete all in /help removes your account and your data, and copies in backups are gone within 30 days.</p></div>
-        </details>
-        <details name="faq">
-          <summary>Can I join now?</summary>
-          <div class="answer"><p>tally is invite-only while we test it with friends, so you need an invite link to start.</p></div>
-        </details>
-      </div>
+        <div class="faq dialog-text">
+          <details name="faq">
+            <summary>Can tally move my money?</summary>
+            <div class="faq-answer"><p>No. It only reads the SMS your bank and MoMo already send you. It never asks for your PIN or a bank login.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Who can see my money?</summary>
+            <div class="faq-answer"><p>Only you can see it in tally. If you report a problem, support can see when payments happened and their type, never amounts or names.</p><p>SMS that tally can't read, amounts included, and messages you type go to Google Gemini, which may use them to improve its products. The <button type="button" popovertarget="privacy">privacy notice</button> has the details.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Does it read all my messages?</summary>
+            <div class="faq-answer"><p>No. Your phone is set up to pass on only SMS that mention money in cedis. tally doesn't keep any from personal numbers.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Which banks and wallets work?</summary>
+            <div class="faq-answer"><p>MTN MoMo, Telecel Cash and Ecobank for now. Payments from other banks aren't recorded yet.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Does it work on iPhone and Android?</summary>
+            <div class="faq-answer"><p>Yes. Android uses a small app called Sms Forwarder. iPhone uses a shortcut and needs iOS 17 or newer. You set it up once, in about five minutes.</p></div>
+          </details>
+          <details name="faq">
+            <summary>What if it gets something wrong?</summary>
+            <div class="faq-answer"><p>Tap Fix on the payment to correct it. You can also ask in the chat: tally shows you the change first, and nothing changes until you tap Yes.</p></div>
+          </details>
+          <details name="faq">
+            <summary>How do I stop or delete everything?</summary>
+            <div class="faq-answer"><p>Pause in /settings stops tracking for a while. Delete all in /help removes your account and your data, and copies in backups are gone within 30 days.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Can I join now?</summary>
+            <div class="faq-answer"><p>tally is invite-only while we test it with friends, so you need an invite link to start.</p></div>
+          </details>
+        </div>
       </div>
     </div>
 
     <div id="privacy" popover class="dialog">
       <button type="button" popovertarget="privacy" popovertargetaction="hide" aria-label="Close" class="dialog-close">
-        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <svg class="size-4" aria-hidden="true"><use href="#icon-close" /></svg>
       </button>
       <h2 class="dialog-title">Privacy</h2>
       <div class="dialog-body">
-      <!-- Mirrors PRIVACY.md in the bot repo, with "tally" for "Afua" -->
-      <p class="text-[14px] text-mute">Version 5</p>
-      <ul class="privacy-summary">
-        <li><b>Only you see your money.</b> No ads, never sold, never shown to other users.</li>
-        <li><b>Google Gemini helps read.</b> It gets SMS tally can't read, amounts included, and messages you type.</li>
-        <li><b>Raw SMS are deleted after 90 days.</b> Backups are kept for 30 days.</li>
-        <li><b>Export or delete everything</b> any time, from /help in the bot.</li>
-      </ul>
-      <div class="privacy-text">
-        <p>This notice explains what tally collects, why, who receives it, how long it is kept and what you can do about it. tally asks you to agree to it before reading any of your SMS.</p>
-      <h3>1. What tally collects</h3>
-        <ul>
-          <li>The bank and mobile money SMS your phone forwards to tally.</li>
-          <li>Your Telegram name and account ID.</li>
-          <li>What you tell tally: categories, notes, budgets, cash you log and messages you type.</li>
-          <li>Technical records needed to run the service: when SMS arrived and whether they were read.</li>
+        <!-- Mirrors PRIVACY.md in the bot repo, with "tally" for "Afua" -->
+        <p class="text-[14px] text-mute">Version 5</p>
+        <ul class="privacy-summary">
+          <li><b>Only you see your money.</b> No ads, never sold, never shown to other users.</li>
+          <li><b>Google Gemini helps read.</b> It gets SMS tally can't read, amounts included, and messages you type.</li>
+          <li><b>Raw SMS are deleted after 90 days.</b> Backups are kept for 30 days.</li>
+          <li><b>Export or delete everything</b> any time, from /help in the bot.</li>
         </ul>
-      <h3>2. Why it is used</h3>
-        <p>Your data is used only to record, organise and explain your own spending to you. tally has no ads. Your data is never sold, and it is never shown to other users. If you and a friend both agree when one invites the other, each of you sees the other's first name. Nothing else is shared between users.</p>
-      <h3>3. Who receives your data</h3>
-        <ul>
-          <li><b>tally's server</b> receives everything in section 1, to provide the service.</li>
-          <li><b>Google (Gemini API)</b> receives the text of an SMS tally cannot read, and messages you type, with the date, your currency, the names of your categories and budgets, and for a follow-up your previous message. This is to read the SMS or understand your message.</li>
-          <li><b>Telegram</b> receives your chat with tally, to carry the messages.</li>
-        </ul>
-        <p>Your amounts, payees, notes, balances and SMS are never sent with a message you type. tally uses Google's free tier, under which Google may use what it receives to improve its products: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google's Gemini API terms</a>.</p>
-      <h3>4. Who can view it</h3>
-        <p>Only you can view your data in tally.</p>
-        <p>When you report a problem, support staff can see limited details of your account: when your payments happened, their type, and whether your SMS arrived and were read. They never see amounts, payees, notes, balances, SMS text or your key. This access covers only the account being helped, and every access is logged. The server administrator has technical access to the server.</p>
-      <h3>5. How it is protected</h3>
-        <p>Your data is kept in a private database. Each account can reach only its own data, enforced by the database itself. Backups are encrypted. Your phone's key is stored only as a one-way hash.</p>
-      <h3>6. How long it is kept</h3>
-        <ul>
-          <li><b>Raw SMS text:</b> 90 days.</li>
-          <li><b>Outlines of SMS tally cannot read</b> (numbers and names removed): 90 days.</li>
-          <li><b>Payments, categories, notes, budgets and your messages to tally:</b> until you delete them or your account.</li>
-          <li><b>Access and login logs:</b> 90 days.</li>
-          <li><b>Backups:</b> 30 days.</li>
-        </ul>
-        <p>SMS from personal phone numbers are not kept. Outlines are used, counted across users, only to add support for new banks and SMS formats.</p>
-      <h3>7. Your rights</h3>
-        <ul>
-          <li><b>See and copy</b> your data: Export in /help.</li>
-          <li><b>Correct</b> it: Fix and What for? on any payment.</li>
-          <li><b>Pause</b> tracking: Pause in /settings. Nothing from your SMS is stored while paused.</li>
-          <li><b>Delete</b> everything: Delete all in /help. Copies in backups expire within 30 days. tally keeps only a one-way fingerprint of your Telegram ID, so a restored backup cannot bring your account back.</li>
-          <li><b>Withdraw consent:</b> decline an updated notice, or delete your account.</li>
-        </ul>
-      <h3>8. Changes</h3>
-        <p>If this notice changes, tally asks you to agree again before reading any new SMS.</p>
+        <div class="dialog-text">
+          <p>This notice explains what tally collects, why, who receives it, how long it is kept and what you can do about it. tally asks you to agree to it before reading any of your SMS.</p>
+          <h3>1. What tally collects</h3>
+          <ul>
+            <li>The bank and mobile money SMS your phone forwards to tally.</li>
+            <li>Your Telegram name and account ID.</li>
+            <li>What you tell tally: categories, notes, budgets, cash you log and messages you type.</li>
+            <li>Technical records needed to run the service: when SMS arrived and whether they were read.</li>
+          </ul>
+          <h3>2. Why it is used</h3>
+          <p>Your data is used only to record, organise and explain your own spending to you. tally has no ads. Your data is never sold, and it is never shown to other users. If you and a friend both agree when one invites the other, each of you sees the other's first name. Nothing else is shared between users.</p>
+          <h3>3. Who receives your data</h3>
+          <ul>
+            <li><b>tally's server</b> receives everything in section 1, to provide the service.</li>
+            <li><b>Google (Gemini API)</b> receives the text of an SMS tally cannot read, and messages you type, with the date, your currency, the names of your categories and budgets, and for a follow-up your previous message. This is to read the SMS or understand your message.</li>
+            <li><b>Telegram</b> receives your chat with tally, to carry the messages.</li>
+          </ul>
+          <p>Your amounts, payees, notes, balances and SMS are never sent with a message you type. tally uses Google's free tier, under which Google may use what it receives to improve its products: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google's Gemini API terms</a>.</p>
+          <h3>4. Who can view it</h3>
+          <p>Only you can view your data in tally.</p>
+          <p>When you report a problem, support staff can see limited details of your account: when your payments happened, their type, and whether your SMS arrived and were read. They never see amounts, payees, notes, balances, SMS text or your key. This access covers only the account being helped, and every access is logged. The server administrator has technical access to the server.</p>
+          <h3>5. How it is protected</h3>
+          <p>Your data is kept in a private database. Each account can reach only its own data, enforced by the database itself. Backups are encrypted. Your phone's key is stored only as a one-way hash.</p>
+          <h3>6. How long it is kept</h3>
+          <ul>
+            <li><b>Raw SMS text:</b> 90 days.</li>
+            <li><b>Outlines of SMS tally cannot read</b> (numbers and names removed): 90 days.</li>
+            <li><b>Payments, categories, notes, budgets and your messages to tally:</b> until you delete them or your account.</li>
+            <li><b>Access and login logs:</b> 90 days.</li>
+            <li><b>Backups:</b> 30 days.</li>
+          </ul>
+          <p>SMS from personal phone numbers are not kept. Outlines are used, counted across users, only to add support for new banks and SMS formats.</p>
+          <h3>7. Your rights</h3>
+          <ul>
+            <li><b>See and copy</b> your data: Export in /help.</li>
+            <li><b>Correct</b> it: Fix and What for? on any payment.</li>
+            <li><b>Pause</b> tracking: Pause in /settings. Nothing from your SMS is stored while paused.</li>
+            <li><b>Delete</b> everything: Delete all in /help. Copies in backups expire within 30 days. tally keeps only a one-way fingerprint of your Telegram ID, so a restored backup cannot bring your account back.</li>
+            <li><b>Withdraw consent:</b> decline an updated notice, or delete your account.</li>
+          </ul>
+          <h3>8. Changes</h3>
+          <p>If this notice changes, tally asks you to agree again before reading any new SMS.</p>
+        </div>
       </div>
-      </div>
-    </div>
     </div>
   </body>
 </html>

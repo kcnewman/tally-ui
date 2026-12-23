@@ -1,0 +1,52 @@
+/* The SMS arrives as a phone notification, never inside the chat */
+
+.notice {
+  position: absolute;
+  inset: 13cqw 0.5rem auto;
+  z-index: 2;
+  transform-origin: top;
+  border-radius: 1.125rem;
+  background: var(--color-surface);
+  padding: 0.625rem 0.75rem 0.6875rem 2.875rem;
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--color-mute);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-ink) 7%, transparent),
+    0 16px 32px -10px rgb(0 0 0 / 0.35);
+}
+.notice .icon {
+  position: absolute;
+  top: 0.6875rem;
+  left: 0.6875rem;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 0.4375rem;
+  background: var(--color-brand);
+  padding: 0.25rem;
+  color: var(--color-on-brand);
+}
+.notice-from {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-ink);
+}
+.notice-from span {
+  color: var(--color-mute);
+}
+.notice mark {
+  background: linear-gradient(var(--color-brand), var(--color-brand)) no-repeat 0 100% / 0% 1.5px;
+  padding-bottom: 1px;
+  color: inherit;
+  transition:
+    background-size 0.45s ease-out,
+    color 0.3s;
+}
+.notice mark ~ mark {
+  transition-delay: 0.3s;
+}
+.notice.is-read mark {
+  background-size: 100% 1.5px;
+  color: var(--color-ink);
+}

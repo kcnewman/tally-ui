@@ -1,10 +1,12 @@
+import { reducedMotion, wait } from "../motion.js";
+
 const SVG = "http://www.w3.org/2000/svg";
 const REACH = 190; // how far the mouse lights marks, in px
 
 const between = (low, high) => low + Math.random() * (high - low);
 
 /** Fills the background with hand-drawn tally groups; now and then one is wiped and counted again. */
-export function setUpMarks(pattern, { animate }) {
+export function setUpMarks(pattern) {
   const sheet = pattern.appendChild(document.createElementNS(SVG, "svg"));
   let marks = [];
   let drawn = [0, 0];
@@ -24,7 +26,7 @@ export function setUpMarks(pattern, { animate }) {
   draw();
   addEventListener("resize", draw);
 
-  if (animate) {
+  if (!reducedMotion) {
     pattern.animate({ opacity: [0, 1] }, { duration: 1200, easing: "ease-out" });
     keepCounting(pattern, () => marks);
   }
@@ -57,7 +59,7 @@ const strokes = () => [
 
 async function keepCounting(pattern, marks) {
   for (;;) {
-    await new Promise((resolve) => setTimeout(resolve, between(1500, 3500)));
+    await wait(between(1500, 3500));
     const { clientWidth: width, clientHeight: height } = pattern;
     const phone = document.querySelector(".phone").getBoundingClientRect();
     // Only where people can see it: on the page, below the fade, not behind the phone

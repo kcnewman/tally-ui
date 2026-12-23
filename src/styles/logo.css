@@ -1,0 +1,45 @@
+/* Logo */
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.logo-ll {
+  position: relative;
+}
+.logo-ll span {
+  display: inline-block;
+}
+.logo-ll svg {
+  position: absolute;
+  left: 0;
+  top: 31%;
+  width: 104%;
+  height: 37%;
+  overflow: visible;
+}
+.logo-ll path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+}
+.logo-ll path:first-child {
+  stroke: var(--color-page);
+  stroke-width: 0.1em;
+}
+.logo-ll path:last-child {
+  stroke: currentColor;
+  stroke-width: 0.045em;
+}
+.logo-ll path {
+  animation: draw 0.5s calc(var(--page-in) + 0.6s) cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

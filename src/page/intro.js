@@ -1,11 +1,14 @@
+import { wait } from "../motion.js";
+
+const FONT_WAIT_MS = 1500;
 const SKIP_ON = ["pointerdown", "keydown", "wheel", "resize"];
 const root = document.documentElement;
 
 /** Starts the intro and resolves once it is over or skipped. The motion itself is CSS. */
-export async function introOver(intro, page) {
+export async function playIntro(intro, page) {
   if (!root.dataset.intro) return;
   const font = document.fonts.load('650 1em "Bricolage Grotesque Variable"').catch(() => {});
-  await Promise.race([font, new Promise((resolve) => setTimeout(resolve, 1500))]);
+  await Promise.race([font, wait(FONT_WAIT_MS)]);
   if (!root.dataset.intro) return;
 
   // Measure before playing: browsers keep the path an animation starts with, even if its variables change later

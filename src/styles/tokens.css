@@ -1,0 +1,49 @@
+@theme {
+  --color-ink: #0c0c0d;
+  --color-mute: #6e6e73;
+  --color-line: #e8e8ed;
+  --color-soft: #f5f5f7;
+  --color-page: #f7faf7;
+  --color-surface: #ffffff;
+  --color-raised: #ececef;
+  --color-brand: #3d7a5b;
+  --color-on-brand: #ffffff;
+  --color-glow: #e0efe5;
+  --color-bubble: #e2efe6;
+  --color-tick: #356b50;
+  --color-sent: #dcf0e2;
+  --color-wallpaper: #cfe1d5;
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --glide-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --page-in: 0ms;
+  }
+  :root[data-intro] {
+    --leave: 4.5s; /* the logo sets off for its corner */
+    --headline-in: calc(var(--leave) + 0.45s);
+    --settle: calc(var(--headline-in) + 1.45s); /* the headline sets off for its place */
+    --page-in: calc(var(--settle) + 0.5s);
+    --settled: calc(var(--settle) + 1.1s);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-ink: #eef3ef;
+    --color-mute: #9aa69f;
+    --color-line: #2c3630;
+    --color-soft: #232b27;
+    --color-page: #0d1210;
+    --color-surface: #181f1b;
+    --color-raised: #232b27;
+    --color-brand: #7cc49d;
+    --color-on-brand: #0b1a12;
+    --color-glow: #17352a;
+    --color-bubble: #1f4030;
+    --color-tick: #8fd3b0;
+    --color-sent: #1f4a36;
+    --color-wallpaper: #0f1713;
+  }
+}

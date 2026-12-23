@@ -1,0 +1,88 @@
+/* The phone: frame, camera pill, status bar */
+
+.phone-frame {
+  position: relative;
+  width: clamp(280px, 38svh, 460px);
+  max-width: 100%;
+  min-height: 0;
+  flex: 1;
+  container-type: size;
+}
+.phone {
+  position: absolute;
+  inset: 0;
+  border-radius: 17.6cqw 17.6cqw 0 0;
+  padding: 0.7cqw 0.7cqw 0;
+  background: linear-gradient(135deg, #dcdce0, #8e8e93 28%, #f2f2f5 50%, #8e8e93 72%, #c9c9ce);
+  box-shadow: 0 0 70px -20px rgb(0 0 0 / 0.4);
+}
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  width: 1.1cqw;
+  border-radius: 1cqw;
+}
+.phone::before {
+  top: 36cqw;
+  left: -0.8cqw;
+  height: 70cqw;
+  background: linear-gradient(#a1a1a6 0 18%, transparent 18% 27%, #a1a1a6 27% 60%, transparent 60% 67%, #a1a1a6 67%);
+}
+.phone::after {
+  top: 60cqw;
+  right: -0.8cqw;
+  height: 36cqw;
+  background: #a1a1a6;
+}
+.phone-screen {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.8cqw solid #0b0b0c;
+  border-bottom: 0;
+  border-radius: 16.9cqw 16.9cqw 0 0;
+  background: var(--color-surface);
+}
+.phone-screen::before {
+  content: "";
+  position: absolute;
+  top: 2.2cqw;
+  left: 50%;
+  z-index: 3;
+  width: 31cqw;
+  height: 9.2cqw;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: #0b0b0c;
+}
+
+/* Time, signal, Wi-Fi and battery, centred in the space each side of the camera pill */
+.status-bar {
+  position: absolute;
+  inset: 2.2cqw 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  height: 9.2cqw;
+  padding-inline: 5cqw 4cqw;
+  font-size: 4.5cqw;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--color-ink);
+}
+.status-bar > span {
+  display: flex;
+  width: 25cqw;
+  align-items: center;
+  justify-content: center;
+}
+.status-icons {
+  gap: 1.3cqw;
+}
+.status-icons svg {
+  height: 3.1cqw;
+}

@@ -1,7 +1,7 @@
-const FALLBACK_URL = "https://t.me/";
+const TELEGRAM = "https://t.me/";
 
 export function setUpPhoneQr(dialog, tryNowLink) {
-  const url = tryNowLink.href.startsWith("https://t.me/") ? tryNowLink.href : FALLBACK_URL;
+  const url = tryNowLink.href.startsWith(TELEGRAM) ? tryNowLink.href : TELEGRAM;
   const link = dialog.querySelector(".qr-link");
   link.href = url;
   link.textContent = url.replace("https://", "");

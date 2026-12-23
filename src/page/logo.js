@@ -1,5 +1,5 @@
 /** On hover the two l's land one after the other, then the stroke crosses them. */
-export function redrawOnHover(logo) {
+export function setUpLogo(logo) {
   const letters = logo.querySelectorAll(".logo-ll span");
   const strokes = logo.querySelectorAll(".logo-ll path");
   let crossing;
