@@ -1,24 +1,18 @@
 const CLICKABLE = "a, button";
 
-export function setUpTracker(tracker, spotlight) {
-  const moveTo = (element, x, y) => {
-    element.style.setProperty("--x", `${x}px`);
-    element.style.setProperty("--y", `${y}px`);
-  };
-
+export function setUpTracker(tracker, light) {
   addEventListener("pointermove", ({ clientX, clientY, pointerType, target }) => {
     if (pointerType !== "mouse") return;
-    moveTo(tracker, clientX, clientY);
-    const page = spotlight.getBoundingClientRect();
-    moveTo(spotlight, clientX - page.left, clientY - page.top);
+    tracker.style.setProperty("--x", `${clientX}px`);
+    tracker.style.setProperty("--y", `${clientY}px`);
+    light(clientX, clientY);
     tracker.getBoundingClientRect(); // place the ring before it can glide, so it appears at the mouse
     tracker.classList.add("is-visible");
-    spotlight.classList.add("is-visible");
     tracker.classList.toggle("is-clickable", Boolean(target.closest?.(CLICKABLE)));
   });
   document.documentElement.addEventListener("pointerleave", () => {
     tracker.classList.remove("is-visible");
-    spotlight.classList.remove("is-visible");
+    light(Infinity, Infinity);
   });
   addEventListener("pointerdown", () => tracker.classList.add("is-pressed"));
   for (const end of ["pointerup", "pointercancel"]) addEventListener(end, () => tracker.classList.remove("is-pressed"));

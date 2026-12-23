@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tally: Know where your money goes</title>
     <meta name="description" content="tally reads your MoMo and bank SMS and tells you where it all went, right inside Telegram." />
-    <meta name="theme-color" content="#f7faf7" />
+    <meta name="theme-color" content="#0d1210" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="tally: Know where your money goes" />
@@ -17,7 +17,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       try {
-        document.documentElement.dataset.theme = localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "dark";
         // Once per visit: a refresh in the same tab skips it
         if (!sessionStorage.getItem("intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
           sessionStorage.setItem("intro", "seen");
@@ -31,13 +31,8 @@
   </head>
   <body>
     <script>
-      // Start the intro once its font is in, or after 1.5s regardless
-      {
-        const { dataset } = document.documentElement;
-        const play = () => dataset.intro && (dataset.intro = "playing");
-        document.fonts.load('650 1em "Bricolage Grotesque Variable"').then(play, play);
-        setTimeout(play, 1500);
-      }
+      // src/intro.js starts the intro; never leave the page blank if that fails to load
+      setTimeout(() => document.documentElement.dataset.intro === "waiting" && delete document.documentElement.dataset.intro, 4000);
     </script>
     <svg hidden>
       <symbol id="tick" viewBox="0 0 14.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -58,16 +53,13 @@
     </svg>
 
     <main class="relative isolate flex h-svh min-h-[620px] flex-col overflow-hidden">
-      <div class="pattern after-intro" aria-hidden="true">
-        <div class="tally-marks"></div>
-        <div class="spotlight"><div class="tally-marks"></div></div>
-      </div>
+      <div class="pattern" aria-hidden="true"></div>
 
-      <header class="after-intro mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
+      <header class="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
         <span class="logo text-[26px] text-brand" role="img" aria-label="tally">
-          <span aria-hidden="true">ta</span><span aria-hidden="true" class="logo-ll">ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span aria-hidden="true">y</span>
+          <span aria-hidden="true">ta</span><span aria-hidden="true" class="logo-ll"><span>l</span><span>l</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span aria-hidden="true">y</span>
         </span>
-        <div class="flex items-center gap-4">
+        <div class="after-intro flex items-center gap-4">
           <button type="button" popovertarget="privacy" class="link-button">Privacy</button>
           <button type="button" class="theme-toggle" aria-label="Dark mode" title="Switch theme">
             <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
@@ -79,15 +71,20 @@
       <section class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 pt-[2svh] lg:pt-[4.5svh] text-center md:px-10">
         <div class="relative text-[min(36px,9vw)] leading-[1.05] font-[650] tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[clamp(42px,6.6svh,60px)]">
           <h1 class="headline">
-            <span class="headline-lines">
-              <span class="word">Know</span> <span class="word">where</span> <span class="word">your</span>
-              <span class="word struck text-brand italic">money</span> <span class="word">goes.</span>
-            </span>
+            <span class="word">Know</span> <span class="word">where</span> <span class="word">your</span>
+            <span class="word struck text-brand italic">money</span> <span class="word">goes.</span>
           </h1>
           <div class="intro" aria-hidden="true">
-            <p>
-              <span class="intro-text">Always know
-              <span class="intro-lines"><span>what you spent</span><span>who got paid</span><span>where it went</span></span></span>
+            <p class="intro-says">
+              <span class="intro-flight"><span class="logo text-brand">
+                <span>ta</span><span class="logo-ll"><span>l</span><span>l</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1" /><path d="M0 100 100 0" pathLength="1" /></svg></span><span>y</span>
+              </span></span>
+              <span class="intro-knows">knows</span>
+            </p>
+            <p class="intro-lines">
+              <span><span>what</span> <span>you</span> <span>spent</span></span>
+              <span><span>who</span> <span>got</span> <span>paid</span></span>
+              <span><span>where</span> <span>it</span> <span>went</span></span>
             </p>
           </div>
         </div>

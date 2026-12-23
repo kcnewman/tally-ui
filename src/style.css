@@ -45,10 +45,11 @@
     --page-in: 0ms;
   }
   :root[data-intro] {
-    --intro: 3200ms; /* the rolling lines leave */
-    --headline-in: calc(var(--intro) + 300ms);
-    --settle: calc(var(--headline-in) + 1050ms);
-    --page-in: calc(var(--settle) + 450ms);
+    --leave: 4.9s; /* the logo sets off for its corner */
+    --headline-in: calc(var(--leave) + 0.45s);
+    --settle: calc(var(--headline-in) + 1.45s); /* the headline sets off for its place */
+    --page-in: calc(var(--settle) + 0.5s);
+    --settled: calc(var(--settle) + 1.1s);
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -89,6 +90,9 @@
   }
   .logo-ll {
     position: relative;
+  }
+  .logo-ll span {
+    display: inline-block;
   }
   .logo-ll svg {
     position: absolute;
@@ -211,111 +215,128 @@
     animation: grow 0.5s calc(var(--page-in) + 0.9s) cubic-bezier(0.6, 0, 0.3, 1) both;
   }
 
-  /* Intro, once per visit: three lines roll through the middle of an empty page. The real headline
-     rolls in as the fourth, then glides up to its place while the page appears around it. */
+  /* Intro, once per visit: the logo draws itself and says what it knows, then flies to its corner.
+     The headline has the last word in the middle and glides up to its place as the page arrives.
+     src/intro.js measures both trips before anything plays. */
 
-  .headline-lines {
-    display: block;
-  }
   [data-intro="waiting"] * {
     animation-play-state: paused !important;
-  }
-  [data-intro] {
-    --travel: calc(48svh - 6.6rem);
-    @media (width >= 64rem) {
-      --travel: calc(45.5svh - 6.2rem);
-    }
-  }
-  [data-intro] .headline {
-    animation:
-      headline-clip calc(var(--headline-in) + 0.75s) step-end both,
-      headline-settle 1s var(--settle) cubic-bezier(0.65, 0, 0.15, 1) both;
-  }
-  [data-intro] .headline-lines {
-    animation: line-in 0.75s var(--headline-in) cubic-bezier(0.3, 0.7, 0.1, 1) both;
-  }
-  [data-intro] .word {
-    animation: none;
   }
   .intro {
     display: none;
   }
   [data-intro] .intro {
-    position: absolute;
-    inset: 0 -50vw;
-    z-index: 60;
-    display: grid;
-    grid-auto-rows: max-content;
-    place-content: center;
-    white-space: nowrap;
-    animation: hide 1ms var(--page-in) both;
-  }
-  /* Keeps clicks off the page while it is still invisible */
-  .intro::before {
-    content: "";
     position: fixed;
     inset: 0;
-  }
-  .intro p {
-    overflow: hidden;
-    padding: 0.1em 0.15em;
+    z-index: 60; /* also keeps clicks off the page while it is still invisible */
+    display: grid;
+    place-content: center;
+    justify-items: center;
     font-size: 1.3em;
     line-height: 1.15;
-    transform: translateY(var(--travel));
+    white-space: nowrap;
+    animation: hide 1ms var(--settled) both;
   }
-  .intro-text {
-    display: block;
+  .intro-says {
+    display: flex;
+    align-items: baseline;
+    gap: 0.24em;
+  }
+  .intro-flight {
+    display: flex;
+    transform-origin: 0 0;
+    animation: logo-fly 1.2s var(--leave) cubic-bezier(0.65, 0, 0.15, 1) forwards;
+  }
+  .intro .logo {
+    font-variation-settings: "opsz" 26; /* the header logo's letter shapes, so the swap is invisible */
     animation:
       fade-in 0.5s both,
-      line-out 0.6s var(--intro) cubic-bezier(0.6, 0, 0.6, 1) forwards;
+      logo-aside 0.9s 0.95s cubic-bezier(0.65, 0, 0.15, 1) backwards;
+  }
+  .intro .logo path {
+    animation-delay: 0.35s;
+  }
+  .intro-knows {
+    animation:
+      flow-in 0.8s 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      flow-out 0.45s var(--leave) cubic-bezier(0.5, 0, 0.75, 0.4) forwards;
   }
   .intro-lines {
     display: grid;
     justify-items: center;
-    overflow: hidden;
-    padding-inline: 0.15em;
-    padding-bottom: 0.12em;
     font-style: italic;
     color: var(--color-brand);
   }
-  .intro-lines span {
-    --at: 0.2s;
+  .intro-lines > span {
+    --at: 1.5s;
+    --until: 2.4s;
     grid-area: 1 / 1;
+  }
+  .intro-lines > span:nth-child(2) {
+    --at: 2.7s;
+    --until: 3.6s;
+  }
+  .intro-lines > span:nth-child(3) {
+    --at: 3.85s;
+    --until: var(--leave);
+  }
+  .intro-lines span span {
+    display: inline-block;
+    margin-inline: -0.15em; /* with the padding: room for slanted letters, which Safari cuts off */
+    padding-inline: 0.15em;
     animation:
-      line-in 0.65s var(--at) cubic-bezier(0.3, 0.7, 0.1, 1) both,
-      line-out 0.65s calc(var(--at) + 1s) cubic-bezier(0.3, 0.7, 0.1, 1) forwards;
+      flow-in 0.7s calc(var(--at) + var(--turn, 0s)) cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      flow-out 0.3s calc(var(--until) + var(--turn, 0s) / 2) cubic-bezier(0.5, 0, 0.75, 0.4) forwards;
   }
-  .intro-lines span:nth-child(2) {
-    --at: 1.2s;
+  .intro-lines span span:nth-child(2) {
+    --turn: 70ms;
   }
-  .intro-lines span:nth-child(3) {
-    --at: 2.2s;
-    animation: line-in 0.65s var(--at) cubic-bezier(0.3, 0.7, 0.1, 1) both;
+  .intro-lines span span:nth-child(3) {
+    --turn: 140ms;
+  }
+  [data-intro] header .logo {
+    animation: fade-in 1ms var(--settled) both;
+  }
+  [data-intro] header .logo path {
+    animation-delay: 0s;
+  }
+  [data-intro] .headline {
+    animation: headline-settle 1.1s var(--settle) cubic-bezier(0.65, 0, 0.15, 1) both;
+  }
+  [data-intro] .word {
+    animation: flow-in 0.8s calc(var(--headline-in) + var(--delay, 60ms)) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  [data-intro] .struck::after {
+    animation-delay: calc(var(--headline-in) + 0.85s);
   }
   .after-intro {
     animation: fade-in 0.7s var(--page-in) both;
   }
-  @keyframes line-in {
+  @keyframes logo-aside {
     from {
-      transform: translateY(-125%);
+      transform: translateX(var(--aside));
     }
   }
-  @keyframes line-out {
+  @keyframes logo-fly {
     to {
-      transform: translateY(125%);
-    }
-  }
-  @keyframes headline-clip {
-    from {
-      clip-path: inset(-0.08em -1em -0.16em);
-    }
-    to {
-      clip-path: none;
+      transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-scale));
     }
   }
   @keyframes headline-settle {
     from {
       transform: translateY(var(--travel));
+    }
+  }
+  @keyframes flow-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.55em);
+    }
+  }
+  @keyframes flow-out {
+    to {
+      opacity: 0;
+      transform: translateY(-0.45em);
     }
   }
   @keyframes hide {
@@ -592,39 +613,36 @@
     background: radial-gradient(closest-side, var(--color-glow), transparent);
     filter: blur(40px);
   }
-  .pattern,
-  .spotlight {
+  .pattern {
     position: absolute;
     inset: 0;
-  }
-  .pattern {
     z-index: -1;
     mask-image: linear-gradient(transparent 28%, #000 55%);
   }
-  .pattern > .tally-marks {
-    opacity: 0.04;
-  }
-  .spotlight {
-    opacity: 0;
-    mask-image: radial-gradient(circle 240px at var(--x, 50%) var(--y, 50%), #000, transparent);
-    transition: opacity 0.4s;
-  }
-  .spotlight.is-visible {
-    opacity: 0.3;
-  }
-  .tally-marks {
+  .pattern svg {
     width: 100%;
     height: 100%;
-    background: var(--color-brand);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 14v26M22 14v26M30 14v26M38 14v26M8 36 44 18'/%3E%3Cpath d='M92 66v26M100 66v26M108 66v26M86 88l28-18' transform='rotate(-6 100 79)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 150px 110px;
+  }
+  .mark {
+    --counting: 0.17;
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    opacity: 0.05;
+    transition: opacity 0.5s;
   }
   @media (width < 48rem) {
-    .tally-marks {
-      mask-size: 105px 77px;
-    }
-    .pattern > .tally-marks {
+    .mark {
+      --counting: 0.26;
       opacity: 0.1;
     }
+  }
+  .mark.is-near {
+    opacity: 0.25;
+  }
+  .mark path {
+    stroke-dasharray: 1;
   }
   .phone-frame {
     position: relative;
