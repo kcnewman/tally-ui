@@ -2,12 +2,13 @@ import { reducedMotion, wait } from "../motion.js";
 import { countUp } from "./count-up.js";
 import { tap, typeOut } from "./message-box.js";
 import { showNotice } from "./notice.js";
-import { createSlide, SPRING_MS } from "./spring.js";
+import { createSlide } from "./spring.js";
 
 const REPLY_AFTER_MS = 350;
 const TYPING_MS = 900;
 const READ_MS = 1300;
 const SLOW_TAP_MS = 1100;
+const READING_PX = 24;
 
 const SENT_STAMP = '<span class="bubble-time"><time></time><svg aria-hidden="true"><use href="#tick" /></svg></span>';
 const NOTICE_HEADER =
@@ -18,14 +19,18 @@ export function createChat(chat, scenes) {
   const screen = chat.parentElement;
   const track = document.createElement("div");
   track.className = "chat-track";
-  chat.append(track);
+  const history = document.createElement("div");
+  history.className = "chat-history";
+  history.tabIndex = 0; // so the arrow keys can scroll it
+  history.append(track);
+  chat.append(history);
   const slideUp = createSlide(track);
 
-  const dropHidden = () => {
-    const { top } = chat.getBoundingClientRect();
-    for (const message of [...track.children]) {
-      if (message.getBoundingClientRect().bottom < top) message.remove();
-    }
+  const scrolledUp = () => -history.scrollTop; // the list is reversed: 0 is the newest message
+  const toNewest = (rise = 0) => {
+    const distance = scrolledUp() + rise;
+    history.scrollTop = 0;
+    if (!reducedMotion && distance) slideUp(distance);
   };
 
   const show = (message, placeholder) => {
@@ -35,8 +40,9 @@ export function createChat(chat, scenes) {
     const rise = track.offsetHeight - heightBefore;
 
     message.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
-    if (!reducedMotion && rise) slideUp(rise);
-    setTimeout(dropHidden, SPRING_MS);
+    // Someone reading older messages keeps their place
+    if (scrolledUp() > READING_PX) history.scrollTop -= rise;
+    else toNewest(rise);
   };
 
   const reply = async (message, signal) => {
@@ -63,6 +69,7 @@ export function createChat(chat, scenes) {
   };
 
   return async function play(name, signal, options) {
+    if (!options.byItself) toNewest();
     const messages = [...scenes.content.querySelector(`[data-scene="${name}"]`).children].map(prepare);
     for (const message of messages) {
       const fromBot = message.classList.contains("from-bot");

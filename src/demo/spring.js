@@ -1,4 +1,4 @@
-export const SPRING_MS = 900;
+const SPRING_MS = 900;
 const CURVE = springCurve({ damping: 0.82, frequency: 1.6 });
 
 /** Returns a function that springs the track up by a distance, carrying on from wherever it is now. */

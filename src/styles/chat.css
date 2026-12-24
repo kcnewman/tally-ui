@@ -50,13 +50,9 @@
   position: relative;
   isolation: isolate;
   background: var(--color-wallpaper);
-  display: flex;
   min-height: 0;
   flex: 1;
-  flex-direction: column;
-  justify-content: flex-end;
   overflow: hidden;
-  padding: 0 0.5rem 0.5rem;
   font-size: 12.5px;
   line-height: 1.375;
   text-align: left;
@@ -70,7 +66,26 @@
   opacity: 0.1;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 14v18M18 14v18M24 14v18M30 14v18M8 28 34 18'/%3E%3Ccircle cx='82' cy='24' r='11'/%3E%3Cpath d='M86 20a5.500 5.500 0 1 0 0 8M82 15v18'/%3E%3Cpath d='M18 66h20v26l-4-3-3 3-3-3-3 3-3-3-4 3zM23 73h10M23 79h10'/%3E%3Crect x='72' y='66' width='16' height='28' rx='3'/%3E%3Cpath d='M78 89h4M104 52l4 4 7-9M52 48l3 3M55 48l-3 3M54 104h.1M108 104c4-6 8 0 4 4l-4 3-4-3c-4-4 0-10 4-4z'/%3E%3C/svg%3E") 0 0 / 120px 120px;
 }
+/* Reversed, so it opens on the newest message and stays there */
+.chat-history {
+  display: flex;
+  height: 100%;
+  flex-direction: column-reverse;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  padding: 0.5rem;
+  outline: none;
+}
+.chat-history::-webkit-scrollbar {
+  display: none;
+}
+.chat-history:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-brand);
+}
 .chat-track {
+  flex: none;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
