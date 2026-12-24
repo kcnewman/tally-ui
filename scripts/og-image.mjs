@@ -27,7 +27,7 @@ const card = `<!doctype html>
   <div style="box-sizing:border-box;width:1200px;height:630px;padding:64px 76px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 82% 62%,var(--color-glow),transparent 52%),var(--color-page)">
     <span class="logo text-brand" style="font-size:60px"><span>ta</span><span class="logo-ll">ll<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 100 0" pathLength="1"/><path d="M0 100 100 0" pathLength="1"/></svg></span><span>y</span></span>
     <div style="display:flex;align-items:flex-end;justify-content:space-between">
-      <div style="font-size:112px;font-weight:700;line-height:1;letter-spacing:-0.035em">Where did<br>all your<br><i class="text-brand">money</i> go?</div>
+      <div style="font-size:112px;font-weight:700;line-height:1;letter-spacing:-0.035em">Where did<br>all your<br><span class="word struck">money</span> go?</div>
       <div style="display:grid;grid-template-columns:auto auto;gap:26px 30px;align-items:center;font-size:44px;font-weight:550;letter-spacing:-0.02em">
         ${Object.entries(SPENDS).map(([name, count]) => `<span style="text-align:right">${name}</span>${tally(count)}`).join("")}
       </div>

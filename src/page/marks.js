@@ -17,9 +17,9 @@ export function setUpMarks(pattern) {
     drawn = [width, height];
     const scale = width < 768 ? 0.7 : 1;
     marks = [];
-    for (let y = 27; y < height / scale + 40; y += 55) {
-      const indent = marks.length && marks.at(-1).indent === 0 ? 75 : 0;
-      for (let x = 27 + indent; x < width / scale + 40; x += 150) marks.push(newMark(x + between(-13, 13), y + between(-9, 9), scale, indent));
+    for (let y = 27; y < height / scale + 40; y += 100) {
+      const indent = marks.length && marks.at(-1).indent === 0 ? 120 : 0;
+      for (let x = 27 + indent; x < width / scale + 40; x += 240) marks.push(newMark(x + between(-13, 13), y + between(-9, 9), scale, indent));
     }
     sheet.replaceChildren(...marks.map(({ group }) => group));
   };
